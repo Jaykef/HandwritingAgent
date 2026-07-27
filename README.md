@@ -23,7 +23,7 @@ Install the additional evaluation dependencies when reproducing experiments:
 python3 -m pip install -r experiments/requirements.txt
 ```
 
-Copy `.env.example` to `.env` and configure at least one provider key. You can also just export your keys to supported provider variables: 
+Copy `.env.example` to `.env` and configure at least one provider key. You can also just export your keys to supported provider variables: OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY.
 
 ## Quick start
 
