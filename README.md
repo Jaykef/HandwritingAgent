@@ -145,7 +145,7 @@ hwagent.py             Supporting HandwritingAgent batch generator
 ```bibtex
 @article{handwritingagent,
   title   = {HandwritingAgent: Language-Driven Handwriting Synthesis in Scalable Vector Space},
-  authors  = {Sesay, Jaward and Yu, Yue and Karlsson, B{\"o}rje F.},
+  authors = {Sesay, Jaward and Yu, Yue and Karlsson, B{\"o}rje F.},
   journal = {arxiv: arXiv:2606.18788},
   year    = {2026}
 }
