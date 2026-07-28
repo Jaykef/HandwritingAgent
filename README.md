@@ -33,7 +33,7 @@ Start the web app:
 python3 web/app.py
 ```
 
-Access the app at [http://127.0.0.1:8090](http://127.0.0.1:8090) in your browser which should appear as shown in the image below. The app allows for easy use of the underlying framework providing user-friendly features for generating diverse handwriting styles.
+Access the app at [http://127.0.0.1:8090](http://127.0.0.1:8090) in your browser which should appear as shown in the image below. The app allows for easy use of the underlying framework providing user-friendly features for generating and previewing diverse handwriting styles.
 
 <img width="1335" height="956" alt="app" src="https://github.com/user-attachments/assets/81053400-fe84-4bb4-b583-a962c119af8f" />
 
