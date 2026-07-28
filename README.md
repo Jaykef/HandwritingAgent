@@ -117,7 +117,7 @@ generated ouput files inlcude the following:
 - `generated_llm_raw.xml`: unprocessed model response.
 - `generated_raw_svg.xml`: extracted model-authored SVG.
 - `generated_debug*.svg` and `generated_paper*.svg`: inspection and presentation variants.
-- `context/`: persisted reference assets used to reopen or inspect a generation.
+- `context/`: persisted reference assets of the given sample used as context during synthesis.
 
 ## Repo Structure
 
