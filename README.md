@@ -60,7 +60,7 @@ Generate handwriting directly from a reference image and target text:
 
 ```bash
 python3 hwagent.py \
-  --style /samples/lincoln.png \
+  --style samples/lincoln.png \
   --text "The pursuit of happiness." \
   --provider gemini \
   --model gemini-3.6-flash \
