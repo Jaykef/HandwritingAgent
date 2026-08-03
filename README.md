@@ -60,9 +60,12 @@ Generate handwriting directly from a reference image and target text:
 
 ```bash
 python3 hwagent.py \
-  --style samples/cursive.png \
-  --text "A calm and modest life" \
-  --output outputs/example.png
+  --style /samples/lincoln.png \
+  --text "The pursuit of happiness." \
+  --provider gemini \
+  --model gemini-3.6-flash \
+  --thinking low \
+  --output output
 ```
 
 Generate batched or ranged samples:
@@ -74,18 +77,6 @@ python3 hwagent.py --subject chinese --range 0-9
 python3 hwagent.py --subject math --range 0-9
 python3 hwagent.py --subject physics --range 0-9
 python3 hwagent.py --subject chemistry --range 0-9
-```
-
-Override generation settings when needed:
-
-```bash
-python3 hwagent.py \
-  --provider openai \
-  --model gpt-5.6-sol \
-  --thinking medium \
-  --subject iam_words \
-  --range 0-9 \
-  --overwrite
 ```
 
 Use `python3 hwagent.py --help` to view all available options.
