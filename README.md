@@ -35,7 +35,7 @@ python3 web/app.py
 
 Access the app at [http://127.0.0.1:8090](http://127.0.0.1:8090) in your browser which should appear as shown in the image below. The app allows for easy use of the underlying framework providing user-friendly features for generating and previewing diverse handwriting styles.
 
-<img width="1335" height="956" alt="app" src="https://github.com/user-attachments/assets/81053400-fe84-4bb4-b583-a962c119af8f" />
+<img width="1331" height="976" alt="hwagent-web" src="https://github.com/user-attachments/assets/d9945251-f0bc-4013-a280-d0c199bd6761" />
 
 
 ## Generate Via code
