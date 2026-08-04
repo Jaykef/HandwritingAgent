@@ -46,10 +46,11 @@ from core import HandwritingAgent
 agent = HandwritingAgent(seed=42)
 result = agent.generate(
     text="A calm and modest life",
-    out_prefix="outputs/example/generated",
-    provider="openai",
+    output="test",
+    provider="gemini",
+    model="gemini-3.6-flash",
     mode="non_conversational",
-    input_image={"path": "samples/cursive.png"},
+    input_image={"path": "samples/einstein.png"},
 )
 print(result.svg_path, result.png_path)
 ```
