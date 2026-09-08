@@ -1,0 +1,62 @@
+<llm provider="openai" model="gpt-5.6-sol" thinking="medium" mode="conversational">
+<diagram description="&lt;element i=&quot;0&quot; type=&quot;path&quot; d=&quot;M 103 170 L 103 390&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;1&quot; type=&quot;path&quot; d=&quot;M 103 180 L 83 205&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;2&quot; type=&quot;path&quot; d=&quot;M 103 210 L 83 235&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;3&quot; type=&quot;path&quot; d=&quot;M 103 240 L 83 265&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;4&quot; type=&quot;path&quot; d=&quot;M 103 270 L 83 295&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;5&quot; type=&quot;path&quot; d=&quot;M 103 300 L 83 325&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;6&quot; type=&quot;path&quot; d=&quot;M 103 330 L 83 355&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;7&quot; type=&quot;path&quot; d=&quot;M 103 360 L 83 385&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;8&quot; type=&quot;path&quot; d=&quot;M 103 170 L 83 195&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;9&quot; type=&quot;path&quot; d=&quot;M 103 380 L 83 405&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;10&quot; type=&quot;path&quot; d=&quot;M 103 280 L 143 280 L 163 295 L 178 285&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;11&quot; type=&quot;path&quot; d=&quot;M 178 285               C 195 300, 220 330, 245 325              C 270 320, 275 270, 260 240              C 245 210, 228 215, 225 245              C 220 285, 250 325, 290 328              C 330 331, 345 285, 335 245              C 325 210, 305 210, 302 245              C 298 290, 328 327, 368 328              C 408 329, 420 280, 412 245              C 402 210, 382 210, 380 245              C 376 290, 405 327, 445 328              C 485 329, 498 280, 490 245              C 480 210, 460 210, 458 245              C 454 290, 483 327, 523 328              C 563 329, 575 280, 568 245              C 558 210, 538 210, 536 245              C 532 290, 560 327, 600 328              C 615 328, 626 315, 630 290&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;12&quot; type=&quot;path&quot; d=&quot;M 630 290 L 685 285 L 730 260&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;13&quot; type=&quot;circle&quot; cx=&quot;765&quot; cy=&quot;225&quot; r=&quot;28&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;14&quot; type=&quot;path&quot; d=&quot;M 745 245 L 700 305&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;15&quot; type=&quot;path&quot; d=&quot;M 700 305 L 665 330 L 620 355&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;16&quot; type=&quot;path&quot; d=&quot;M 700 305 L 715 320 L 705 348 L 700 358&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-dark&quot;/&gt;
+&lt;element i=&quot;17&quot; type=&quot;path&quot; d=&quot;M 470 110 L 470 410&quot; stroke-width=&quot;8&quot; stroke-dasharray=&quot;1 18&quot; class=&quot;handwriting diagram-ink ink-blue&quot;/&gt;
+&lt;element i=&quot;18&quot; type=&quot;path&quot; d=&quot;M 390 170 L 260 170&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-green&quot;/&gt;
+&lt;element i=&quot;19&quot; type=&quot;path&quot; d=&quot;M 285 158 L 255 170 L 285 182&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-green&quot;/&gt;
+&lt;element i=&quot;20&quot; type=&quot;path&quot; d=&quot;M 473 490 L 610 490&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-blue&quot;/&gt;
+&lt;element i=&quot;21&quot; type=&quot;path&quot; d=&quot;M 585 478 L 615 490 L 585 502&quot; stroke-width=&quot;8&quot; class=&quot;handwriting diagram-ink ink-blue&quot;/&gt;">
+<element i="0" type="path" d="M 103 170 L 103 390" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="1" type="path" d="M 103 180 L 83 205" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="2" type="path" d="M 103 210 L 83 235" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="3" type="path" d="M 103 240 L 83 265" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="4" type="path" d="M 103 270 L 83 295" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="5" type="path" d="M 103 300 L 83 325" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="6" type="path" d="M 103 330 L 83 355" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="7" type="path" d="M 103 360 L 83 385" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="8" type="path" d="M 103 170 L 83 195" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="9" type="path" d="M 103 380 L 83 405" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="10" type="path" d="M 103 280 L 143 280 L 163 295 L 178 285" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="11" type="path" d="M 178 285               C 195 300, 220 330, 245 325              C 270 320, 275 270, 260 240              C 245 210, 228 215, 225 245              C 220 285, 250 325, 290 328              C 330 331, 345 285, 335 245              C 325 210, 305 210, 302 245              C 298 290, 328 327, 368 328              C 408 329, 420 280, 412 245              C 402 210, 382 210, 380 245              C 376 290, 405 327, 445 328              C 485 329, 498 280, 490 245              C 480 210, 460 210, 458 245              C 454 290, 483 327, 523 328              C 563 329, 575 280, 568 245              C 558 210, 538 210, 536 245              C 532 290, 560 327, 600 328              C 615 328, 626 315, 630 290" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="12" type="path" d="M 630 290 L 685 285 L 730 260" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="13" type="circle" cx="765" cy="225" r="28" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="14" type="path" d="M 745 245 L 700 305" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="15" type="path" d="M 700 305 L 665 330 L 620 355" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="16" type="path" d="M 700 305 L 715 320 L 705 348 L 700 358" stroke-width="8" class="handwriting diagram-ink ink-dark"/>
+<element i="17" type="path" d="M 470 110 L 470 410" stroke-width="8" stroke-dasharray="1 18" class="handwriting diagram-ink ink-blue"/>
+<element i="18" type="path" d="M 390 170 L 260 170" stroke-width="8" class="handwriting diagram-ink ink-green"/>
+<element i="19" type="path" d="M 285 158 L 255 170 L 285 182" stroke-width="8" class="handwriting diagram-ink ink-green"/>
+<element i="20" type="path" d="M 473 490 L 610 490" stroke-width="8" class="handwriting diagram-ink ink-blue"/>
+<element i="21" type="path" d="M 585 478 L 615 490 L 585 502" stroke-width="8" class="handwriting diagram-ink ink-blue"/>
+</diagram>
+<text>•</text>
+<prompt>Replicate the handwriting and hand-drawn diagram in the sample image.</prompt>
+<thinking>My task is to replicate the visible physics diagram of a stretched spring with handwritten notes and vectors.
+The original style features casual, natural handwriting in three distinct colors: dark charcoal for the main spring, wall, stick figure, and primary labels; teal-green for the force vector, its label, and the force equation; and blue for the reference dotted line, displacement arrow, and displacement variable.
+My plan is to trace the precise paths for each stroke of the spring, stick figure, wall, arrows, and every individual letter in the equations to capture their authentic handwritten character, using distinct colored groups to separate the physical elements and the labeled annotations.</thinking>
+<answer>
+<char i="0" ch="•" label="•">
+<target i="0" ch="•" />
+<strokes>
+<s1><points>x24y176 x24y160</points><t_values>0.00 1.00</t_values></s1>
+<s2><points>x24y176 x26y176</points><t_values>0.00 1.00</t_values></s2>
+<s3><points>x24y168 x26y168</points><t_values>0.00 1.00</t_values></s3>
+</strokes>
+</char>
+</answer>
+</llm>

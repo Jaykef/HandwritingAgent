@@ -1,0 +1,833 @@
+{
+  "text": "\u2022",
+  "strokes": [],
+  "words": [],
+  "style": {
+    "stroke_width": 5.5,
+    "letter_spacing": 1.0,
+    "word_spacing": 0.0,
+    "line_height": 0.8,
+    "glyph_style": "gauntly",
+    "font_family": "DejaVu Sans",
+    "font_size": 60.0,
+    "speed": 10.0,
+    "text_color": "#000000",
+    "paper_bg": "#ffffff",
+    "text_color_user_set": 0.0,
+    "paper_bg_user_set": 0.0,
+    "stroke_width_user_set": 0.0,
+    "letter_spacing_user_set": 0.0,
+    "word_spacing_user_set": 0.0,
+    "font_size_user_set": 0.0,
+    "max_strokes_per_char_user_set": 0.0,
+    "max_points_per_stroke_user_set": 0.0,
+    "context_cols_user_set": 0.0,
+    "context_rows_user_set": 0.0,
+    "max_strokes_per_char": 150.0,
+    "max_points_per_stroke": 200.0,
+    "context_cols": 180.0,
+    "context_rows": 210.0,
+    "control_points": 4.0,
+    "ocr_model": "llm_ocr",
+    "skew_x": 0.0,
+    "skew_x_user_set": 0.0,
+    "diagram_mode": "yes",
+    "expression_mode": "no",
+    "expression_latex": "",
+    "thinking_enabled": 1.0,
+    "native_source_style": {
+      "stroke_width": 5.5,
+      "letter_spacing": 1.0,
+      "word_spacing": 0.0,
+      "line_height": 0.8,
+      "glyph_style": "gauntly",
+      "font_family": "DejaVu Sans",
+      "font_size": 60.0,
+      "speed": 1500,
+      "text_color": "#22222b",
+      "paper_bg": "#ffffff",
+      "text_color_user_set": 0.0,
+      "paper_bg_user_set": 0.0,
+      "stroke_width_user_set": 0.0,
+      "letter_spacing_user_set": 0.0,
+      "word_spacing_user_set": 0.0,
+      "font_size_user_set": 0.0,
+      "max_strokes_per_char_user_set": 0.0,
+      "max_points_per_stroke_user_set": 0.0,
+      "context_cols_user_set": 0.0,
+      "context_rows_user_set": 0.0,
+      "max_strokes_per_char": 150.0,
+      "max_points_per_stroke": 200.0,
+      "context_cols": 180.0,
+      "context_rows": 210.0,
+      "control_points": 4.0,
+      "ocr_model": "llm_ocr",
+      "skew_x": 0.0,
+      "skew_x_user_set": 0.0,
+      "diagram_mode": "no",
+      "expression_mode": "no",
+      "expression_latex": ""
+    },
+    "generation_mode": "native_style_adaptation_llm",
+    "bezier_enabled": false,
+    "bezier_mode": "polyline",
+    "bezier_smoothness": 0.9583,
+    "bezier_step_px": 1.1167,
+    "bezier_source": "polyline_faithful",
+    "render_merge_layered_strokes": false,
+    "render_merge_connected_strokes": false,
+    "grid_cols": 180,
+    "grid_rows": 210,
+    "char_slots": [
+      {
+        "index": 0,
+        "x0": 23,
+        "x1": 27,
+        "y0": 159,
+        "y1": 176,
+        "line": 0,
+        "label": "\u2022"
+      }
+    ],
+    "debug_grid_mode": "fill",
+    "debug_grid_square_tiles": true,
+    "stroke_geometry_source": "generated_xml",
+    "native_source_svg_text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1642 564\" width=\"1642\" height=\"564\">\n<style>\n.handwriting {\n  --font-size: 60.0;\n  --letter-spacing: 1.00;\n  --word-spacing: 0.00;\n  --line-height: 0.80;\n  fill: none;\n  stroke: #22222b;\n  stroke-width: 5.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transform: skewX(0.00deg);\n}\n.paper-fill {\n  fill: #ffffff;\n  stroke: none;\n}\n.guideline {\n  --grid-cols: 180;\n  --grid-rows: 210;\n  stroke: #9fb7d5;\n  stroke-width: 1.20;\n  stroke-dasharray: 8 6;\n  fill: none;\n}\n.ink-green {\n  stroke: #0c6a54;\n}\n.ink-blue {\n  stroke: #1b4ca3;\n}\n.ink-dark {\n  stroke: #22222b;\n}\n</style>\n<rect class=\"paper-fill\" width=\"1642\" height=\"564\"/>\n\n<g class=\"handwriting\">\n  <!-- WALL ATTACHMENT -->\n  <g class=\"diagram-ink ink-dark\" stroke-width=\"6\">\n    <path d=\"M 103 170 L 103 390\" />\n    <path d=\"M 103 180 L 83 205\" />\n    <path d=\"M 103 210 L 83 235\" />\n    <path d=\"M 103 240 L 83 265\" />\n    <path d=\"M 103 270 L 83 295\" />\n    <path d=\"M 103 300 L 83 325\" />\n    <path d=\"M 103 330 L 83 355\" />\n    <path d=\"M 103 360 L 83 385\" />\n    <path d=\"M 103 170 L 83 195\" />\n    <path d=\"M 103 380 L 83 405\" />\n  </g>\n\n  <!-- SPRING CONNECTING PIECE -->\n  <g class=\"diagram-ink ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 103 280 L 143 280 L 163 295 L 178 285\" />\n  </g>\n\n  <!-- SPRING COILS (smooth continuous loops) -->\n  <g class=\"diagram-ink ink-dark\" stroke-width=\"6\">\n    <path d=\"M 178 285 \n             C 195 300, 220 330, 245 325\n             C 270 320, 275 270, 260 240\n             C 245 210, 228 215, 225 245\n             C 220 285, 250 325, 290 328\n             C 330 331, 345 285, 335 245\n             C 325 210, 305 210, 302 245\n             C 298 290, 328 327, 368 328\n             C 408 329, 420 280, 412 245\n             C 402 210, 382 210, 380 245\n             C 376 290, 405 327, 445 328\n             C 485 329, 498 280, 490 245\n             C 480 210, 460 210, 458 245\n             C 454 290, 483 327, 523 328\n             C 563 329, 575 280, 568 245\n             C 558 210, 538 210, 536 245\n             C 532 290, 560 327, 600 328\n             C 615 328, 626 315, 630 290\" />\n  </g>\n\n  <!-- STICK FIGURE -->\n  <g class=\"diagram-ink ink-dark\" stroke-width=\"5.5\">\n    <!-- Pulling Arm -->\n    <path d=\"M 630 290 L 685 285 L 715 260\" />\n    <!-- Head -->\n    <circle cx=\"765\" cy=\"225\" r=\"28\" />\n    <!-- Spine / Body -->\n    <path d=\"M 745 245 L 700 305\" />\n    <!-- Leg 1 -->\n    <path d=\"M 700 305 L 665 330 L 620 355\" />\n    <!-- Leg 2 -->\n    <path d=\"M 700 305 L 715 320 L 705 348 L 715 358\" />\n  </g>\n\n  <!-- BLUE DOTTED LINE -->\n  <g class=\"diagram-ink ink-blue\" stroke-width=\"5\" stroke-dasharray=\"1 18\">\n    <path d=\"M 470 110 L 470 410\" />\n  </g>\n\n  <!-- GREEN VECTOR (Force F) -->\n  <g class=\"diagram-ink ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 390 170 L 260 170\" />\n    <path d=\"M 285 158 L 255 170 L 285 182\" />\n  </g>\n\n  <!-- BLUE VECTOR (displacement x) -->\n  <g class=\"diagram-ink ink-blue\" stroke-width=\"5.5\">\n    <path d=\"M 473 490 L 610 490\" />\n    <path d=\"M 585 478 L 615 490 L 585 502\" />\n  </g>\n\n  <!-- GREEN LABEL 'F' (over left arrow) -->\n  <g class=\"char ink-green\" stroke-width=\"6\">\n    <!-- F -->\n    <path d=\"M 207 92 L 207 135\" />\n    <path d=\"M 207 92 L 232 92\" />\n    <path d=\"M 207 112 L 225 112\" />\n  </g>\n\n  <!-- BLUE LABEL 'x' (next to bottom arrow) -->\n  <g class=\"char ink-blue\" stroke-width=\"5.5\">\n    <!-- x -->\n    <path d=\"M 645 475 L 662 495\" />\n    <path d=\"M 662 475 L 645 495\" />\n  </g>\n\n  <!-- HANDWRITTEN TEXTS ON THE RIGHT -->\n\n  <!-- \"spring stretched\" -->\n  <!-- s -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 973 155 C 960 155, 955 163, 963 170 C 973 178, 970 190, 957 190\" />\n  </g>\n  <!-- p -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 983 165 L 983 215\" />\n    <path d=\"M 983 165 C 998 165, 1003 185, 983 192\" />\n  </g>\n  <!-- r -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1012 168 L 1012 190\" />\n    <path d=\"M 1012 173 C 1018 165, 1025 165, 1028 167\" />\n  </g>\n  <!-- i -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1038 168 L 1038 190\" />\n    <circle cx=\"1038\" cy=\"155\" r=\"2.5\" fill=\"#22222b\" />\n  </g>\n  <!-- n -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1050 168 L 1050 190\" />\n    <path d=\"M 1050 173 C 1055 165, 1068 165, 1068 190\" />\n  </g>\n  <!-- g -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1098 168 C 1098 158, 1083 158, 1080 173 C 1077 188, 1098 188, 1098 178\" />\n    <path d=\"M 1098 168 L 1098 200 C 1098 215, 1075 210, 1075 200\" />\n  </g>\n\n  <!-- (space) -->\n\n  <!-- s -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1145 145 C 1133 145, 1128 153, 1136 160 C 1146 168, 1143 180, 1130 180\" />\n  </g>\n  <!-- t -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1162 135 L 1162 175 C 1162 182, 1168 180, 1172 178\" />\n    <path d=\"M 1152 148 L 1170 148\" />\n  </g>\n  <!-- r -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1182 158 L 1182 180\" />\n    <path d=\"M 1182 163 C 1188 155, 1195 155, 1198 157\" />\n  </g>\n  <!-- e -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1205 172 L 1225 172 C 1225 152, 1205 152, 1205 170 C 1205 183, 1220 183, 1226 177\" />\n  </g>\n  <!-- t -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1240 135 L 1240 175 C 1240 182, 1246 180, 1250 178\" />\n    <path d=\"M 1230 148 L 1248 148\" />\n  </g>\n  <!-- c -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1282 158 C 1270 158, 1264 168, 1268 178 C 1272 184, 1282 182, 1285 178\" />\n  </g>\n  <!-- h -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1298 135 L 1298 180\" />\n    <path d=\"M 1298 163 C 1303 155, 1315 155, 1315 180\" />\n  </g>\n  <!-- e -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1328 172 L 1348 172 C 1348 152, 1328 152, 1328 170 C 1328 183, 1343 183, 1349 177\" />\n  </g>\n  <!-- d -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1380 135 L 1380 180\" />\n    <path d=\"M 1380 175 C 1365 175, 1360 155, 1380 158\" />\n  </g>\n\n\n  <!-- \"displ.\" -->\n  <!-- d -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 992 215 L 992 275\" />\n    <path d=\"M 992 268 C 972 268, 967 243, 992 247\" />\n  </g>\n  <!-- i -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1012 250 L 1012 275\" />\n    <circle cx=\"1012\" cy=\"237\" r=\"2.5\" fill=\"#22222b\" />\n  </g>\n  <!-- s -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1040 248 C 1028 248, 1023 255, 1031 262 C 1041 270, 1038 282, 1025 282\" />\n  </g>\n  <!-- p -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1052 250 L 1052 305\" />\n    <path d=\"M 1052 250 C 1067 250, 1072 270, 1052 277\" />\n  </g>\n  <!-- l -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1085 215 L 1085 275\" />\n  </g>\n  <!-- . -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <circle cx=\"1103\" cy=\"275\" r=\"3\" fill=\"#22222b\" />\n  </g>\n\n\n  <!-- \"+ x\" (green) -->\n  <!-- + -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1248 245 L 1248 269\" />\n    <path d=\"M 1236 257 L 1260 257\" />\n  </g>\n  <!-- x -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1280 242 L 1302 272\" />\n    <path d=\"M 1302 242 L 1280 272\" />\n  </g>\n\n\n  <!-- \"force\" -->\n  <!-- f -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1010 315 C 1005 315, 998 320, 998 330 L 998 380\" />\n    <path d=\"M 990 340 L 1010 340\" />\n  </g>\n  <!-- o -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1022 360 C 1022 342, 1042 342, 1042 360 C 1042 378, 1022 378, 1022 360\" />\n  </g>\n  <!-- r -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1055 348 L 1055 375\" />\n    <path d=\"M 1055 353 C 1061 345, 1068 345, 1071 347\" />\n  </g>\n  <!-- c -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1097 348 C 1085 348, 1079 358, 1083 368 C 1087 374, 1097 372, 1100 368\" />\n  </g>\n  <!-- e -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1113 362 L 1133 362 C 1133 342, 1113 342, 1113 360 C 1113 373, 1128 373, 1134 367\" />\n  </g>\n\n\n  <!-- \"F = -kx\" (green) -->\n  <!-- F -->\n  <g class=\"char ink-green\" stroke-width=\"6\">\n    <path d=\"M 1197 330 L 1197 380\" />\n    <path d=\"M 1197 330 L 1225 330\" />\n    <path d=\"M 1197 353 L 1218 353\" />\n  </g>\n  <!-- = -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1247 348 L 1277 348\" />\n    <path d=\"M 1247 362 L 1277 362\" />\n  </g>\n  <!-- - -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1297 355 L 1322 355\" />\n  </g>\n  <!-- k -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1342 320 L 1342 380\" />\n    <path d=\"M 1367 342 L 1342 357 L 1367 380\" />\n  </g>\n  <!-- x -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1382 345 L 1407 378\" />\n    <path d=\"M 1407 345 L 1382 378\" />\n  </g>\n</g>\n</svg>",
+    "native_model_svg_text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1642 564\" width=\"1642\" height=\"564\">\n<style>\n.handwriting {\n  --font-size: 60.0;\n  --letter-spacing: 1.00;\n  --word-spacing: 0.00;\n  --line-height: 0.80;\n  fill: none;\n  stroke: #22222b;\n  stroke-width: 5.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transform: skewX(0.00deg);\n}\n.paper-fill {\n  fill: #ffffff;\n  stroke: none;\n}\n.guideline {\n  --grid-cols: 180;\n  --grid-rows: 210;\n  stroke: #9fb7d5;\n  stroke-width: 1.20;\n  stroke-dasharray: 8 6;\n  fill: none;\n}\n.ink-green {\n  stroke: #0c6a54;\n}\n.ink-blue {\n  stroke: #1b4ca3;\n}\n.ink-dark {\n  stroke: #22222b;\n}\n</style>\n<rect class=\"paper-fill\" width=\"1642\" height=\"564\"/>\n\n<g class=\"handwriting\">\n  <!-- WALL ATTACHMENT -->\n  <g class=\"diagram-ink ink-dark\" stroke-width=\"6\">\n    <path d=\"M 103 170 L 103 390\" />\n    <path d=\"M 103 180 L 83 205\" />\n    <path d=\"M 103 210 L 83 235\" />\n    <path d=\"M 103 240 L 83 265\" />\n    <path d=\"M 103 270 L 83 295\" />\n    <path d=\"M 103 300 L 83 325\" />\n    <path d=\"M 103 330 L 83 355\" />\n    <path d=\"M 103 360 L 83 385\" />\n    <path d=\"M 103 170 L 83 195\" />\n    <path d=\"M 103 380 L 83 405\" />\n  </g>\n\n  <!-- SPRING CONNECTING PIECE -->\n  <g class=\"diagram-ink ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 103 280 L 143 280 L 163 295 L 178 285\" />\n  </g>\n\n  <!-- SPRING COILS (smooth continuous loops) -->\n  <g class=\"diagram-ink ink-dark\" stroke-width=\"6\">\n    <path d=\"M 178 285 \n             C 195 300, 220 330, 245 325\n             C 270 320, 275 270, 260 240\n             C 245 210, 228 215, 225 245\n             C 220 285, 250 325, 290 328\n             C 330 331, 345 285, 335 245\n             C 325 210, 305 210, 302 245\n             C 298 290, 328 327, 368 328\n             C 408 329, 420 280, 412 245\n             C 402 210, 382 210, 380 245\n             C 376 290, 405 327, 445 328\n             C 485 329, 498 280, 490 245\n             C 480 210, 460 210, 458 245\n             C 454 290, 483 327, 523 328\n             C 563 329, 575 280, 568 245\n             C 558 210, 538 210, 536 245\n             C 532 290, 560 327, 600 328\n             C 615 328, 626 315, 630 290\" />\n  </g>\n\n  <!-- STICK FIGURE -->\n  <g class=\"diagram-ink ink-dark\" stroke-width=\"5.5\">\n    <!-- Pulling Arm -->\n    <path d=\"M 630 290 L 685 285 L 715 260\" />\n    <!-- Head -->\n    <circle cx=\"765\" cy=\"225\" r=\"28\" />\n    <!-- Spine / Body -->\n    <path d=\"M 745 245 L 700 305\" />\n    <!-- Leg 1 -->\n    <path d=\"M 700 305 L 665 330 L 620 355\" />\n    <!-- Leg 2 -->\n    <path d=\"M 700 305 L 715 320 L 705 348 L 715 358\" />\n  </g>\n\n  <!-- BLUE DOTTED LINE -->\n  <g class=\"diagram-ink ink-blue\" stroke-width=\"5\" stroke-dasharray=\"1 18\">\n    <path d=\"M 470 110 L 470 410\" />\n  </g>\n\n  <!-- GREEN VECTOR (Force F) -->\n  <g class=\"diagram-ink ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 390 170 L 260 170\" />\n    <path d=\"M 285 158 L 255 170 L 285 182\" />\n  </g>\n\n  <!-- BLUE VECTOR (displacement x) -->\n  <g class=\"diagram-ink ink-blue\" stroke-width=\"5.5\">\n    <path d=\"M 473 490 L 610 490\" />\n    <path d=\"M 585 478 L 615 490 L 585 502\" />\n  </g>\n\n  <!-- GREEN LABEL 'F' (over left arrow) -->\n  <g class=\"char ink-green\" stroke-width=\"6\">\n    <!-- F -->\n    <path d=\"M 207 92 L 207 135\" />\n    <path d=\"M 207 92 L 232 92\" />\n    <path d=\"M 207 112 L 225 112\" />\n  </g>\n\n  <!-- BLUE LABEL 'x' (next to bottom arrow) -->\n  <g class=\"char ink-blue\" stroke-width=\"5.5\">\n    <!-- x -->\n    <path d=\"M 645 475 L 662 495\" />\n    <path d=\"M 662 475 L 645 495\" />\n  </g>\n\n  <!-- HANDWRITTEN TEXTS ON THE RIGHT -->\n\n  <!-- \"spring stretched\" -->\n  <!-- s -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 973 155 C 960 155, 955 163, 963 170 C 973 178, 970 190, 957 190\" />\n  </g>\n  <!-- p -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 983 165 L 983 215\" />\n    <path d=\"M 983 165 C 998 165, 1003 185, 983 192\" />\n  </g>\n  <!-- r -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1012 168 L 1012 190\" />\n    <path d=\"M 1012 173 C 1018 165, 1025 165, 1028 167\" />\n  </g>\n  <!-- i -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1038 168 L 1038 190\" />\n    <circle cx=\"1038\" cy=\"155\" r=\"2.5\" fill=\"#22222b\" />\n  </g>\n  <!-- n -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1050 168 L 1050 190\" />\n    <path d=\"M 1050 173 C 1055 165, 1068 165, 1068 190\" />\n  </g>\n  <!-- g -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1098 168 C 1098 158, 1083 158, 1080 173 C 1077 188, 1098 188, 1098 178\" />\n    <path d=\"M 1098 168 L 1098 200 C 1098 215, 1075 210, 1075 200\" />\n  </g>\n\n  <!-- (space) -->\n\n  <!-- s -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1145 145 C 1133 145, 1128 153, 1136 160 C 1146 168, 1143 180, 1130 180\" />\n  </g>\n  <!-- t -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1162 135 L 1162 175 C 1162 182, 1168 180, 1172 178\" />\n    <path d=\"M 1152 148 L 1170 148\" />\n  </g>\n  <!-- r -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1182 158 L 1182 180\" />\n    <path d=\"M 1182 163 C 1188 155, 1195 155, 1198 157\" />\n  </g>\n  <!-- e -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1205 172 L 1225 172 C 1225 152, 1205 152, 1205 170 C 1205 183, 1220 183, 1226 177\" />\n  </g>\n  <!-- t -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1240 135 L 1240 175 C 1240 182, 1246 180, 1250 178\" />\n    <path d=\"M 1230 148 L 1248 148\" />\n  </g>\n  <!-- c -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1282 158 C 1270 158, 1264 168, 1268 178 C 1272 184, 1282 182, 1285 178\" />\n  </g>\n  <!-- h -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1298 135 L 1298 180\" />\n    <path d=\"M 1298 163 C 1303 155, 1315 155, 1315 180\" />\n  </g>\n  <!-- e -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1328 172 L 1348 172 C 1348 152, 1328 152, 1328 170 C 1328 183, 1343 183, 1349 177\" />\n  </g>\n  <!-- d -->\n  <g class=\"char ink-dark\" stroke-width=\"5\">\n    <path d=\"M 1380 135 L 1380 180\" />\n    <path d=\"M 1380 175 C 1365 175, 1360 155, 1380 158\" />\n  </g>\n\n\n  <!-- \"displ.\" -->\n  <!-- d -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 992 215 L 992 275\" />\n    <path d=\"M 992 268 C 972 268, 967 243, 992 247\" />\n  </g>\n  <!-- i -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1012 250 L 1012 275\" />\n    <circle cx=\"1012\" cy=\"237\" r=\"2.5\" fill=\"#22222b\" />\n  </g>\n  <!-- s -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1040 248 C 1028 248, 1023 255, 1031 262 C 1041 270, 1038 282, 1025 282\" />\n  </g>\n  <!-- p -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1052 250 L 1052 305\" />\n    <path d=\"M 1052 250 C 1067 250, 1072 270, 1052 277\" />\n  </g>\n  <!-- l -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1085 215 L 1085 275\" />\n  </g>\n  <!-- . -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <circle cx=\"1103\" cy=\"275\" r=\"3\" fill=\"#22222b\" />\n  </g>\n\n\n  <!-- \"+ x\" (green) -->\n  <!-- + -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1248 245 L 1248 269\" />\n    <path d=\"M 1236 257 L 1260 257\" />\n  </g>\n  <!-- x -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1280 242 L 1302 272\" />\n    <path d=\"M 1302 242 L 1280 272\" />\n  </g>\n\n\n  <!-- \"force\" -->\n  <!-- f -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1010 315 C 1005 315, 998 320, 998 330 L 998 380\" />\n    <path d=\"M 990 340 L 1010 340\" />\n  </g>\n  <!-- o -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1022 360 C 1022 342, 1042 342, 1042 360 C 1042 378, 1022 378, 1022 360\" />\n  </g>\n  <!-- r -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1055 348 L 1055 375\" />\n    <path d=\"M 1055 353 C 1061 345, 1068 345, 1071 347\" />\n  </g>\n  <!-- c -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1097 348 C 1085 348, 1079 358, 1083 368 C 1087 374, 1097 372, 1100 368\" />\n  </g>\n  <!-- e -->\n  <g class=\"char ink-dark\" stroke-width=\"5.5\">\n    <path d=\"M 1113 362 L 1133 362 C 1133 342, 1113 342, 1113 360 C 1113 373, 1128 373, 1134 367\" />\n  </g>\n\n\n  <!-- \"F = -kx\" (green) -->\n  <!-- F -->\n  <g class=\"char ink-green\" stroke-width=\"6\">\n    <path d=\"M 1197 330 L 1197 380\" />\n    <path d=\"M 1197 330 L 1225 330\" />\n    <path d=\"M 1197 353 L 1218 353\" />\n  </g>\n  <!-- = -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1247 348 L 1277 348\" />\n    <path d=\"M 1247 362 L 1277 362\" />\n  </g>\n  <!-- - -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1297 355 L 1322 355\" />\n  </g>\n  <!-- k -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1342 320 L 1342 380\" />\n    <path d=\"M 1367 342 L 1342 357 L 1367 380\" />\n  </g>\n  <!-- x -->\n  <g class=\"char ink-green\" stroke-width=\"5.5\">\n    <path d=\"M 1382 345 L 1407 378\" />\n    <path d=\"M 1407 345 L 1382 378\" />\n  </g>\n</g>\n</svg>",
+    "native_style_generation_provider": "gemini",
+    "native_style_generation_model": "gemini-3.5-flash",
+    "force_single_line_layout": false,
+    "debug_guide_bands": [
+      {
+        "line": 0,
+        "top_y": 92.00000000000001,
+        "mid_y": 113.5,
+        "bottom_y": 135.0
+      }
+    ],
+    "char_ranges": [
+      {
+        "index": 0,
+        "ch": "\u2022",
+        "label": "\u2022",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "debug_char_boxes_px": [
+      {
+        "index": 0,
+        "line": 0,
+        "label": "\u2022",
+        "x0": 207.0,
+        "x1": 231.99999999999997,
+        "y0": 92.00000000000001,
+        "y1": 135.0
+      }
+    ],
+    "native_original_font_size": 60.0,
+    "native_original_letter_spacing": 1.0,
+    "native_svg_char_elements": [
+      {
+        "char_index": 0,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 207 92 L 207 135",
+            "class": "handwriting char ink-green",
+            "stroke-width": "6"
+          },
+          {
+            "type": "path",
+            "d": "M 207 92 L 232 92",
+            "class": "handwriting char ink-green",
+            "stroke-width": "6"
+          },
+          {
+            "type": "path",
+            "d": "M 207 112 L 225 112",
+            "class": "handwriting char ink-green",
+            "stroke-width": "6"
+          }
+        ]
+      },
+      {
+        "char_index": 1,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 645 475 L 662 495",
+            "class": "handwriting char ink-blue",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 662 475 L 645 495",
+            "class": "handwriting char ink-blue",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 2,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 973 155 C 960 155, 955 163, 963 170 C 973 178, 970 190, 957 190",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 3,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 983 165 L 983 215",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 983 165 C 998 165, 1003 185, 983 192",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 4,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1012 168 L 1012 190",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 1012 173 C 1018 165, 1025 165, 1028 167",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 5,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1038 168 L 1038 190",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "circle",
+            "cx": "1038",
+            "cy": "155",
+            "r": "2.5",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5",
+            "fill": "#22222b"
+          }
+        ]
+      },
+      {
+        "char_index": 6,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1050 168 L 1050 190",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 1050 173 C 1055 165, 1068 165, 1068 190",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 7,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1098 168 C 1098 158, 1083 158, 1080 173 C 1077 188, 1098 188, 1098 178",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 1098 168 L 1098 200 C 1098 215, 1075 210, 1075 200",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 8,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1145 145 C 1133 145, 1128 153, 1136 160 C 1146 168, 1143 180, 1130 180",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 9,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1162 135 L 1162 175 C 1162 182, 1168 180, 1172 178",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 1152 148 L 1170 148",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 10,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1182 158 L 1182 180",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 1182 163 C 1188 155, 1195 155, 1198 157",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 11,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1205 172 L 1225 172 C 1225 152, 1205 152, 1205 170 C 1205 183, 1220 183, 1226 177",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 12,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1240 135 L 1240 175 C 1240 182, 1246 180, 1250 178",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 1230 148 L 1248 148",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 13,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1282 158 C 1270 158, 1264 168, 1268 178 C 1272 184, 1282 182, 1285 178",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 14,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1298 135 L 1298 180",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 1298 163 C 1303 155, 1315 155, 1315 180",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 15,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1328 172 L 1348 172 C 1348 152, 1328 152, 1328 170 C 1328 183, 1343 183, 1349 177",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 16,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1380 135 L 1380 180",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          },
+          {
+            "type": "path",
+            "d": "M 1380 175 C 1365 175, 1360 155, 1380 158",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5"
+          }
+        ]
+      },
+      {
+        "char_index": 17,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 992 215 L 992 275",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 992 268 C 972 268, 967 243, 992 247",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 18,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1012 250 L 1012 275",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "circle",
+            "cx": "1012",
+            "cy": "237",
+            "r": "2.5",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5",
+            "fill": "#22222b"
+          }
+        ]
+      },
+      {
+        "char_index": 19,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1040 248 C 1028 248, 1023 255, 1031 262 C 1041 270, 1038 282, 1025 282",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 20,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1052 250 L 1052 305",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 1052 250 C 1067 250, 1072 270, 1052 277",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 21,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1085 215 L 1085 275",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 22,
+        "elements": [
+          {
+            "type": "circle",
+            "cx": "1103",
+            "cy": "275",
+            "r": "3",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5",
+            "fill": "#22222b"
+          }
+        ]
+      },
+      {
+        "char_index": 23,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1248 245 L 1248 269",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 1236 257 L 1260 257",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 24,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1280 242 L 1302 272",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 1302 242 L 1280 272",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 25,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1010 315 C 1005 315, 998 320, 998 330 L 998 380",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 990 340 L 1010 340",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 26,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1022 360 C 1022 342, 1042 342, 1042 360 C 1042 378, 1022 378, 1022 360",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 27,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1055 348 L 1055 375",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 1055 353 C 1061 345, 1068 345, 1071 347",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 28,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1097 348 C 1085 348, 1079 358, 1083 368 C 1087 374, 1097 372, 1100 368",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 29,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1113 362 L 1133 362 C 1133 342, 1113 342, 1113 360 C 1113 373, 1128 373, 1134 367",
+            "class": "handwriting char ink-dark",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 30,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1197 330 L 1197 380",
+            "class": "handwriting char ink-green",
+            "stroke-width": "6"
+          },
+          {
+            "type": "path",
+            "d": "M 1197 330 L 1225 330",
+            "class": "handwriting char ink-green",
+            "stroke-width": "6"
+          },
+          {
+            "type": "path",
+            "d": "M 1197 353 L 1218 353",
+            "class": "handwriting char ink-green",
+            "stroke-width": "6"
+          }
+        ]
+      },
+      {
+        "char_index": 31,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1247 348 L 1277 348",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 1247 362 L 1277 362",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 32,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1297 355 L 1322 355",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 33,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1342 320 L 1342 380",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 1367 342 L 1342 357 L 1367 380",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          }
+        ]
+      },
+      {
+        "char_index": 34,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1382 345 L 1407 378",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          },
+          {
+            "type": "path",
+            "d": "M 1407 345 L 1382 378",
+            "class": "handwriting char ink-green",
+            "stroke-width": "5.5"
+          }
+        ]
+      }
+    ],
+    "native_svg_viewbox": [
+      0.0,
+      0.0,
+      1642.0,
+      564.0
+    ],
+    "native_svg_exact_geometry": true,
+    "native_svg_extra_elements": [
+      {
+        "type": "path",
+        "d": "M 103 170 L 103 390",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 180 L 83 205",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 210 L 83 235",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 240 L 83 265",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 270 L 83 295",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 300 L 83 325",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 330 L 83 355",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 360 L 83 385",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 170 L 83 195",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 380 L 83 405",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 103 280 L 143 280 L 163 295 L 178 285",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "path",
+        "d": "M 178 285               C 195 300, 220 330, 245 325              C 270 320, 275 270, 260 240              C 245 210, 228 215, 225 245              C 220 285, 250 325, 290 328              C 330 331, 345 285, 335 245              C 325 210, 305 210, 302 245              C 298 290, 328 327, 368 328              C 408 329, 420 280, 412 245              C 402 210, 382 210, 380 245              C 376 290, 405 327, 445 328              C 485 329, 498 280, 490 245              C 480 210, 460 210, 458 245              C 454 290, 483 327, 523 328              C 563 329, 575 280, 568 245              C 558 210, 538 210, 536 245              C 532 290, 560 327, 600 328              C 615 328, 626 315, 630 290",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "6"
+      },
+      {
+        "type": "path",
+        "d": "M 630 290 L 685 285 L 715 260",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "circle",
+        "cx": "765",
+        "cy": "225",
+        "r": "28",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "path",
+        "d": "M 745 245 L 700 305",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "path",
+        "d": "M 700 305 L 665 330 L 620 355",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "path",
+        "d": "M 700 305 L 715 320 L 705 348 L 715 358",
+        "class": "handwriting diagram-ink ink-dark",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "path",
+        "d": "M 470 110 L 470 410",
+        "class": "handwriting diagram-ink ink-blue",
+        "stroke-width": "5",
+        "stroke-dasharray": "1 18"
+      },
+      {
+        "type": "path",
+        "d": "M 390 170 L 260 170",
+        "class": "handwriting diagram-ink ink-green",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "path",
+        "d": "M 285 158 L 255 170 L 285 182",
+        "class": "handwriting diagram-ink ink-green",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "path",
+        "d": "M 473 490 L 610 490",
+        "class": "handwriting diagram-ink ink-blue",
+        "stroke-width": "5.5"
+      },
+      {
+        "type": "path",
+        "d": "M 585 478 L 615 490 L 585 502",
+        "class": "handwriting diagram-ink ink-blue",
+        "stroke-width": "5.5"
+      }
+    ],
+    "native_svg_background_elements": [
+      {
+        "type": "rect",
+        "width": "1642",
+        "height": "564",
+        "class": "paper-fill"
+      }
+    ],
+    "native_svg_defs": "<style>\n.handwriting {\n  --font-size: 60.0;\n  --letter-spacing: 1.00;\n  --word-spacing: 0.00;\n  --line-height: 0.80;\n  fill: none;\n  stroke: #22222b;\n  stroke-width: 5.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transform: skewX(0.00deg);\n}\n.paper-fill {\n  fill: #ffffff;\n  stroke: none;\n}\n.guideline {\n  --grid-cols: 180;\n  --grid-rows: 210;\n  stroke: #9fb7d5;\n  stroke-width: 1.20;\n  stroke-dasharray: 8 6;\n  fill: none;\n}\n.ink-green {\n  stroke: #0c6a54;\n}\n.ink-blue {\n  stroke: #1b4ca3;\n}\n.ink-dark {\n  stroke: #22222b;\n}\n</style>",
+    "context_source": "input_handwriting_image"
+  },
+  "canvas_width": 1600,
+  "canvas_height": 550
+}

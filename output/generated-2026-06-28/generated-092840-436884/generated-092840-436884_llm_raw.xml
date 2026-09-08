@@ -1,0 +1,398 @@
+<llm provider="openai" model="gpt-5.6-sol" thinking="medium" mode="non_conversational">
+<text>A MOVE to stop Mr. Gaitskell from</text>
+  <prompt>A MOVE to stop Mr. Gaitskell from</prompt>
+  <thinking>In this task, I will generate the handwritten text "A MOVE to stop Mr. Gaitskell from" in SVG format, carefully matching the style of the provided sample image. 
+
+Looking closely at the sample, the handwriting is characterized by a thick, bold ink flow with a stroke-width of approximately 4.5. The words are widely spaced, and the style transitions seamlessly between printed capital letters in "A MOVE", hybrid print-cursive in "stop" and "Mr.", and fully connected cursive sequences in "Gaitskell" and "from". I observe a distinct high-reaching loop on the 'f' in "from", tall loops on the double 'll' in "Gaitskell", and a prominent, highly placed dot on the 'i'.
+
+My plan is to design fluid, continuous SVG paths that recreate these exact stroke dynamics. I will map out the letter forms to follow the natural spacing and baseline slant of the sample, implementing authentic cursive connections for the letter sequences "aitskell" and "rom", while keeping blocky characters like "MOVE" properly separated.</thinking>
+  <answer>
+    <char i="0" ch="A" label="A">
+      <target i="0" ch="A" />
+      <strokes>
+        <s1>
+          <points>x4y166 x4y82</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x6y166 x6y82</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x4y110 x6y111</points>
+          <t_values>0.00 1.00</t_values>
+        </s3>
+      </strokes>
+    </char>
+    <char i="2" ch="M" label="M">
+      <target i="2" ch="M" />
+      <strokes>
+        <s1>
+          <points>x13y161 x13y85</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x13y161 x13y156 x14y151 x14y147 x14y142 x14y137 x14y133 x15y128 x15y124 x15y120 x15y116 x15y112 x15y108 x16y104 x16y101 x16y98 x16y95</points>
+          <t_values>0.00 0.08 0.15 0.22 0.29 0.37 0.43 0.50 0.57 0.63 0.69 0.75 0.80 0.86 0.91 0.96 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x16y95 x16y99 x16y103 x16y107 x16y111 x17y116 x17y120 x17y124 x17y128 x17y133 x17y137 x18y142 x18y146 x18y150 x18y155 x18y159 x18y164</points>
+          <t_values>0.00 0.06 0.12 0.17 0.24 0.30 0.36 0.42 0.48 0.55 0.61 0.68 0.74 0.81 0.87 0.94 1.00</t_values>
+        </s3>
+        <s4>
+          <points>x19y164 x19y87</points>
+          <t_values>0.00 1.00</t_values>
+        </s4>
+      </strokes>
+    </char>
+    <char i="3" ch="O" label="O">
+      <target i="3" ch="O" />
+      <strokes>
+        <s1>
+          <points>x23y166 x23y166 x23y165 x22y164 x22y163 x22y161 x22y159 x21y156 x21y154 x21y151 x21y148 x21y144 x21y140 x20y137 x20y133 x20y128 x20y124 x20y120 x20y116 x20y112 x21y108 x21y104 x21y101 x21y97 x21y94 x21y92 x22y89 x22y87 x22y86 x22y84 x23y83 x23y82 x23y82 x24y82 x24y83 x24y84 x25y86 x25y87 x25y89 x25y92 x26y94 x26y97 x26y101 x26y104 x26y108 x26y112 x26y116 x26y120 x26y124 x26y128 x26y133 x26y137 x26y140 x26y144 x26y148 x26y151 x26y154 x25y156 x25y159 x25y161 x25y163 x24y164 x24y165 x24y166 x23y166</points>
+          <t_values>0.00 0.02 0.03 0.04 0.06 0.07 0.09 0.10 0.12 0.13 0.15 0.16 0.18 0.20 0.21 0.23 0.25 0.27 0.29 0.30 0.32 0.34 0.35 0.37 0.38 0.40 0.41 0.43 0.44 0.46 0.47 0.48 0.50 0.52 0.53 0.54 0.56 0.57 0.59 0.60 0.62 0.63 0.65 0.66 0.68 0.70 0.71 0.73 0.75 0.77 0.79 0.80 0.82 0.84 0.85 0.87 0.88 0.90 0.91 0.93 0.94 0.96 0.97 0.98 1.00</t_values>
+        </s1>
+      </strokes>
+    </char>
+    <char i="4" ch="V" label="V">
+      <target i="4" ch="V" />
+      <strokes>
+        <s1>
+          <points>x29y166 x29y85</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x32y166 x32y161 x32y155 x32y150 x32y145 x32y140 x31y135 x31y129 x31y124 x31y119 x31y114 x31y109 x31y104 x30y99 x30y94 x30y89 x30y85</points>
+          <t_values>0.00 0.06 0.13 0.19 0.26 0.32 0.38 0.45 0.51 0.57 0.63 0.70 0.76 0.82 0.88 0.94 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="5" ch="E" label="E">
+      <target i="5" ch="E" />
+      <strokes>
+        <s1>
+          <points>x35y167 x35y162 x35y157 x35y151 x35y146 x35y141 x35y136 x35y131 x35y125 x35y120 x35y115 x35y110 x35y105 x35y100 x35y95 x35y90 x35y85</points>
+          <t_values>0.00 0.06 0.13 0.19 0.25 0.32 0.38 0.44 0.51 0.57 0.63 0.69 0.75 0.82 0.88 0.94 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x34y169 x38y169</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x34y127 x38y127</points>
+          <t_values>0.00 1.00</t_values>
+        </s3>
+        <s4>
+          <points>x34y87 x38y87</points>
+          <t_values>0.00 1.00</t_values>
+        </s4>
+      </strokes>
+    </char>
+    <char i="7" ch="t" label="t">
+      <target i="7" ch="t" />
+      <strokes>
+        <s1>
+          <points>x45y181 x45y175 x45y169 x45y163 x45y157 x45y152 x45y146 x45y140 x45y134 x45y128 x45y122 x45y116 x45y110 x45y105 x45y99 x45y93 x45y87</points>
+          <t_values>0.00 0.06 0.12 0.19 0.25 0.31 0.37 0.44 0.50 0.56 0.62 0.69 0.75 0.81 0.87 0.94 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x43y150 x47y151</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="8" ch="o" label="o">
+      <target i="8" ch="o" />
+      <strokes>
+        <s1>
+          <points>x49y131 x49y131 x49y131 x48y130 x48y129 x48y128 x48y127 x48y126 x48y124 x47y122 x47y120 x47y118 x47y116 x47y114 x47y112 x47y109 x47y107 x47y104 x47y102 x47y99 x47y97 x47y95 x47y93 x47y91 x48y89 x48y88 x48y86 x48y85 x48y84 x48y83 x49y83 x49y82 x49y82 x49y82 x49y83 x50y83 x50y84 x50y85 x50y86 x50y88 x50y89 x51y91 x51y93 x51y95 x51y97 x51y99 x51y102 x51y104 x51y107 x51y109 x51y112 x51y114 x51y116 x51y118 x51y120 x51y122 x50y124 x50y126 x50y127 x50y128 x50y129 x50y130 x49y131 x49y131 x49y131</points>
+          <t_values>0.00 0.02 0.03 0.05 0.06 0.08 0.09 0.11 0.12 0.14 0.15 0.17 0.18 0.20 0.22 0.23 0.25 0.27 0.28 0.30 0.32 0.33 0.35 0.36 0.38 0.39 0.41 0.42 0.44 0.45 0.47 0.48 0.50 0.52 0.53 0.55 0.56 0.58 0.59 0.61 0.62 0.64 0.65 0.67 0.68 0.70 0.72 0.73 0.75 0.77 0.78 0.80 0.82 0.83 0.85 0.86 0.88 0.89 0.91 0.92 0.94 0.95 0.97 0.98 1.00</t_values>
+        </s1>
+      </strokes>
+    </char>
+    <char i="10" ch="s" label="s">
+      <target i="10" ch="s" />
+      <strokes>
+        <s1>
+          <points>x59y131 x59y131 x59y131 x58y131 x58y130 x58y130 x58y129 x58y128 x58y128 x58y127 x58y126 x57y125 x57y124 x57y122 x57y121 x57y120 x57y118 x57y117 x57y116 x57y115 x57y114 x57y113 x57y112 x58y111 x58y110 x58y109 x58y108 x58y108 x58y107 x58y106 x58y106 x58y105 x59y104 x59y104 x59y103 x59y102 x59y101 x59y101 x59y100 x59y99 x60y98 x60y97 x60y96 x60y95 x60y94 x60y92 x60y91 x60y90 x60y88 x60y87 x60y85 x60y84 x60y83 x60y82 x60y80 x60y80 x59y79 x59y78 x59y77 x59y77 x59y76 x59y76 x59y76 x58y75 x58y75 x58y75 x58y75 x58y76 x58y76 x58y76 x57y77 x57y77 x57y78 x57y78 x57y79 x57y80 x57y81 x57y82 x57y83 x57y84 x57y85</points>
+          <t_values>0.00 0.02 0.03 0.05 0.06 0.08 0.09 0.11 0.12 0.14 0.15 0.16 0.17 0.18 0.20 0.21 0.22 0.23 0.24 0.25 0.26 0.27 0.28 0.30 0.31 0.32 0.33 0.34 0.36 0.37 0.38 0.39 0.41 0.42 0.43 0.45 0.46 0.47 0.49 0.50 0.51 0.52 0.54 0.55 0.56 0.57 0.58 0.59 0.61 0.62 0.63 0.64 0.66 0.67 0.68 0.69 0.70 0.72 0.73 0.74 0.76 0.77 0.79 0.80 0.82 0.84 0.85 0.86 0.88 0.89 0.90 0.91 0.92 0.93 0.94 0.95 0.96 0.97 0.98 0.99 1.00</t_values>
+        </s1>
+      </strokes>
+    </char>
+    <char i="11" ch="t" label="t">
+      <target i="11" ch="t" />
+      <strokes>
+        <s1>
+          <points>x62y182 x62y176 x62y170 x62y164 x62y159 x62y153 x62y147 x62y141 x62y135 x62y129 x62y123 x62y117 x62y112 x62y106 x62y100 x62y94 x62y88</points>
+          <t_values>0.00 0.06 0.13 0.19 0.25 0.31 0.38 0.44 0.50 0.56 0.63 0.69 0.75 0.81 0.88 0.94 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x61y154 x64y155</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="12" ch="o" label="o">
+      <target i="12" ch="o" />
+      <strokes>
+        <s1>
+          <points>x66y131 x66y131 x66y131 x66y130 x66y129 x65y128 x65y127 x65y126 x65y124 x65y122 x65y120 x65y118 x65y116 x64y114 x64y112 x64y109 x64y107 x64y104 x64y102 x64y99 x65y97 x65y95 x65y93 x65y91 x65y89 x65y88 x65y86 x65y85 x66y84 x66y83 x66y83 x66y82 x66y82 x67y82 x67y83 x67y83 x67y84 x67y85 x68y86 x68y88 x68y89 x68y91 x68y93 x68y95 x68y97 x68y99 x68y102 x68y104 x68y107 x68y109 x68y112 x68y114 x68y116 x68y118 x68y120 x68y122 x68y124 x68y126 x68y127 x67y128 x67y129 x67y130 x67y131 x67y131 x66y131</points>
+          <t_values>0.00 0.02 0.03 0.05 0.06 0.08 0.09 0.11 0.12 0.14 0.15 0.17 0.18 0.20 0.22 0.23 0.25 0.27 0.28 0.30 0.32 0.33 0.35 0.36 0.38 0.39 0.41 0.42 0.44 0.45 0.47 0.48 0.50 0.52 0.53 0.55 0.56 0.58 0.59 0.61 0.62 0.64 0.65 0.67 0.68 0.70 0.72 0.73 0.75 0.77 0.78 0.80 0.82 0.83 0.85 0.86 0.88 0.89 0.91 0.92 0.94 0.95 0.97 0.98 1.00</t_values>
+        </s1>
+      </strokes>
+    </char>
+    <char i="13" ch="p" label="p">
+      <target i="13" ch="p" />
+      <strokes>
+        <s1>
+          <points>x70y133 x70y46</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x70y133 x71y133 x71y133 x71y132 x71y132 x71y131 x72y130 x72y128 x72y127 x72y125 x72y123 x72y121 x72y119 x72y117 x73y114 x73y112 x73y109 x73y106 x73y104 x72y101 x72y99 x72y97 x72y95 x72y93 x72y91 x72y90 x72y88 x71y87 x71y86 x71y86 x71y85 x70y85 x70y85</points>
+          <t_values>0.00 0.03 0.06 0.09 0.12 0.15 0.18 0.21 0.24 0.27 0.30 0.33 0.36 0.39 0.42 0.46 0.49 0.53 0.56 0.60 0.63 0.66 0.69 0.72 0.75 0.78 0.81 0.84 0.87 0.90 0.93 0.97 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="15" ch="M" label="M">
+      <target i="15" ch="M" />
+      <strokes>
+        <s1>
+          <points>x85y181 x85y87</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x85y181 x85y176 x86y171 x86y167 x86y162 x86y157 x86y153 x87y148 x87y144 x87y140 x87y135 x87y131 x88y127 x88y124 x88y120 x88y117 x88y114</points>
+          <t_values>0.00 0.07 0.14 0.21 0.28 0.35 0.42 0.49 0.55 0.62 0.68 0.74 0.80 0.85 0.90 0.95 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x88y114 x88y117 x88y120 x88y124 x89y127 x89y131 x89y135 x89y140 x89y144 x90y148 x90y153 x90y157 x90y162 x90y167 x91y171 x91y176 x91y181</points>
+          <t_values>0.00 0.05 0.10 0.15 0.20 0.26 0.32 0.38 0.45 0.51 0.58 0.65 0.72 0.79 0.86 0.93 1.00</t_values>
+        </s3>
+        <s4>
+          <points>x91y181 x91y87</points>
+          <t_values>0.00 1.00</t_values>
+        </s4>
+      </strokes>
+    </char>
+    <char i="16" ch="r" label="r">
+      <target i="16" ch="r" />
+      <strokes>
+        <s1>
+          <points>x93y135 x93y89</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x93y122 x93y124 x93y125 x93y127 x93y128 x94y129 x94y130 x94y131 x94y132 x94y133 x94y133 x94y134 x95y134 x95y134 x95y134 x95y134 x95y135</points>
+          <t_values>0.00 0.08 0.16 0.23 0.30 0.36 0.43 0.49 0.55 0.61 0.67 0.73 0.78 0.84 0.89 0.95 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="17" ch="." label=".">
+      <target i="17" ch="." />
+      <strokes>
+        <s1>
+          <points>x96y93 x96y93 x96y93 x96y93 x97y92 x97y92 x97y92 x97y92 x97y92 x97y92 x97y91 x97y91 x97y91 x97y91 x97y90 x97y90 x97y90 x97y90 x97y89 x97y89 x97y89 x97y88 x97y88 x97y88 x97y88 x97y88 x97y87 x97y87 x97y87 x96y87 x96y87 x96y87 x96y87 x96y87 x96y87 x96y87 x96y87 x96y87 x96y87 x96y88 x96y88 x96y88 x96y88 x96y88 x96y89 x96y89 x96y89 x96y90 x96y90 x96y90 x96y90 x96y91 x96y91 x96y91 x96y91 x96y92 x96y92 x96y92 x96y92 x96y92 x96y92 x96y93 x96y93 x96y93 x96y93</points>
+          <t_values>0.00 0.02 0.03 0.05 0.06 0.08 0.09 0.11 0.12 0.14 0.16 0.17 0.19 0.20 0.22 0.23 0.25 0.27 0.28 0.30 0.31 0.33 0.34 0.36 0.38 0.39 0.41 0.42 0.44 0.45 0.47 0.48 0.50 0.52 0.53 0.55 0.56 0.58 0.59 0.61 0.63 0.64 0.66 0.67 0.69 0.70 0.72 0.73 0.75 0.77 0.78 0.80 0.81 0.83 0.84 0.86 0.88 0.89 0.91 0.92 0.94 0.95 0.97 0.98 1.00</t_values>
+        </s1>
+      </strokes>
+    </char>
+    <char i="19" ch="G" label="G">
+      <target i="19" ch="G" />
+      <strokes>
+        <s1>
+          <points>x113y158 x113y161 x113y163 x112y165 x112y167 x112y168 x111y169 x111y169 x111y169 x110y168 x110y167 x109y166 x109y163 x109y161 x109y158 x108y154 x108y150 x108y145 x108y139 x108y134 x107y129 x107y124 x107y119 x107y114 x107y110 x107y105 x107y101 x108y96 x108y92 x108y89 x108y86 x109y83 x109y80 x109y78 x110y77 x110y76 x110y75 x111y75 x111y75 x111y76 x112y77 x112y79 x112y81 x113y83 x113y86 x113y89 x113y93 x113y97 x114y102 x111y102</points>
+          <t_values>0.00 0.02 0.03 0.05 0.07 0.09 0.10 0.12 0.14 0.16 0.18 0.19 0.21 0.23 0.25 0.27 0.29 0.31 0.34 0.36 0.38 0.40 0.43 0.45 0.47 0.49 0.51 0.52 0.54 0.56 0.58 0.60 0.62 0.63 0.65 0.67 0.69 0.70 0.72 0.74 0.75 0.77 0.79 0.81 0.82 0.84 0.86 0.88 0.90 1.00</t_values>
+        </s1>
+      </strokes>
+    </char>
+    <char i="20" ch="a" label="a">
+      <target i="20" ch="a" />
+      <strokes>
+        <s1>
+          <points>x117y135 x117y134 x117y134 x117y133 x116y133 x116y132 x116y130 x116y129 x116y127 x116y126 x116y124 x116y122 x115y119 x115y117 x115y114 x115y112 x115y109 x115y106 x115y104 x115y102 x115y99 x116y97 x116y95 x116y93 x116y92 x116y90 x116y89 x116y87 x116y86 x117y86 x117y85 x117y85 x117y85 x117y85 x118y85 x118y86 x118y86 x118y87 x118y88 x118y90 x118y91 x118y93 x119y95 x119y97 x119y99 x119y101 x119y104 x119y106 x119y109</points>
+          <t_values>0.00 0.02 0.04 0.06 0.08 0.11 0.13 0.15 0.17 0.19 0.21 0.23 0.25 0.28 0.30 0.33 0.35 0.38 0.40 0.42 0.44 0.47 0.49 0.51 0.53 0.55 0.57 0.59 0.61 0.63 0.65 0.67 0.69 0.71 0.73 0.74 0.76 0.78 0.79 0.81 0.83 0.84 0.86 0.88 0.90 0.93 0.95 0.97 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x119y135 x119y85</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x119y85 x119y85 x119y85 x119y86 x119y87 x119y89 x119y90 x119y92 x120y94 x120y97 x120y99 x120y102 x120y105 x120y108 x120y111 x120y114 x120y117</points>
+          <t_values>0.00 0.03 0.06 0.10 0.14 0.19 0.24 0.30 0.36 0.43 0.50 0.58 0.66 0.74 0.82 0.91 1.00</t_values>
+        </s3>
+      </strokes>
+    </char>
+    <char i="21" ch="i" label="i">
+      <target i="21" ch="i" />
+      <strokes>
+        <s1>
+          <points>x120y117 x120y115 x120y113 x120y111 x120y109 x120y107 x120y105 x120y103 x120y101 x120y99 x120y97 x120y95 x120y93 x120y91 x120y89 x120y87 x120y85</points>
+          <t_values>0.00 0.06 0.12 0.18 0.24 0.30 0.36 0.42 0.49 0.55 0.61 0.67 0.74 0.80 0.87 0.93 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x120y175 x120y175 x120y175 x120y175 x120y175 x120y175 x120y175 x120y175 x120y174 x120y174 x121y174 x121y174 x121y174 x121y174 x121y173 x121y173 x121y173 x121y173 x121y172 x121y172 x121y172 x121y172 x121y172 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y171 x120y172 x120y172 x120y172 x120y172 x120y172 x120y173 x120y173 x120y173 x120y173 x120y174 x120y174 x120y174 x120y174 x120y174 x120y174 x120y175 x120y175 x120y175 x120y175 x120y175 x120y175 x120y175 x120y175</points>
+          <t_values>0.00 0.02 0.03 0.05 0.06 0.08 0.09 0.11 0.12 0.14 0.16 0.17 0.19 0.20 0.22 0.23 0.25 0.27 0.28 0.30 0.31 0.33 0.34 0.36 0.38 0.39 0.41 0.42 0.44 0.45 0.47 0.48 0.50 0.52 0.53 0.55 0.56 0.58 0.59 0.61 0.62 0.64 0.66 0.67 0.69 0.70 0.72 0.73 0.75 0.77 0.78 0.80 0.81 0.83 0.84 0.86 0.88 0.89 0.91 0.92 0.94 0.95 0.97 0.98 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x120y85 x120y85 x121y86 x121y87 x121y88 x121y90 x121y93 x122y96 x122y99 x122y102 x122y106 x122y110 x123y114 x123y119 x123y124 x123y129 x123y135</points>
+          <t_values>0.00 0.03 0.06 0.10 0.14 0.19 0.24 0.30 0.37 0.43 0.50 0.58 0.66 0.74 0.82 0.91 1.00</t_values>
+        </s3>
+      </strokes>
+    </char>
+    <char i="22" ch="t" label="t">
+      <target i="22" ch="t" />
+      <strokes>
+        <s1>
+          <points>x125y164 x125y159 x125y154 x125y149 x125y144 x125y140 x125y135 x125y130 x125y125 x125y120 x125y116 x125y111 x125y106 x125y101 x125y97 x125y92 x125y87</points>
+          <t_values>0.00 0.06 0.12 0.19 0.25 0.31 0.37 0.44 0.50 0.56 0.62 0.69 0.75 0.81 0.87 0.94 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x123y138 x126y139</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x125y87 x125y87 x125y87 x125y88 x125y89 x126y90 x126y92 x126y93 x126y95 x127y97 x127y99 x127y101 x127y104 x127y106 x128y108 x128y111 x128y114</points>
+          <t_values>0.00 0.04 0.08 0.13 0.18 0.23 0.29 0.35 0.42 0.49 0.56 0.63 0.70 0.78 0.85 0.93 1.00</t_values>
+        </s3>
+      </strokes>
+    </char>
+    <char i="23" ch="s" label="s">
+      <target i="23" ch="s" />
+      <strokes>
+        <s1>
+          <points>x130y126 x130y126 x130y126 x130y126 x130y126 x130y125 x129y125 x129y124 x129y123 x129y122 x129y121 x129y120 x129y119 x129y118 x129y117 x129y115 x129y114 x129y112 x129y111 x129y110 x129y109 x129y108 x129y107 x129y106 x129y105 x129y105 x129y104 x129y103 x130y102 x130y102 x130y101 x130y100 x130y100 x130y99 x130y98 x130y98 x131y97 x131y96 x131y95 x131y94 x131y93 x131y92 x131y91 x131y90 x131y89 x131y88 x131y86 x131y85 x131y83 x131y82 x131y81 x131y79 x131y78 x131y77 x131y75 x131y74 x131y73 x131y73 x131y72 x131y71 x130y71 x130y70 x130y70 x130y70 x130y70 x130y70 x129y70 x129y70 x129y70 x129y71 x129y71 x129y72 x129y73 x129y73 x129y74 x128y75 x128y76 x128y77 x128y78 x128y79 x128y80</points>
+          <t_values>0.00 0.02 0.03 0.05 0.06 0.08 0.09 0.11 0.12 0.13 0.15 0.16 0.17 0.18 0.19 0.21 0.22 0.23 0.24 0.25 0.26 0.27 0.28 0.29 0.30 0.32 0.33 0.34 0.35 0.36 0.38 0.39 0.40 0.42 0.43 0.44 0.46 0.47 0.48 0.49 0.51 0.52 0.53 0.54 0.55 0.56 0.58 0.59 0.60 0.61 0.63 0.64 0.65 0.66 0.67 0.69 0.70 0.71 0.73 0.74 0.76 0.77 0.79 0.80 0.82 0.83 0.85 0.86 0.87 0.88 0.90 0.91 0.92 0.93 0.94 0.95 0.96 0.97 0.98 0.99 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x130y83 x130y84 x130y85 x130y88 x131y91 x131y95 x131y100 x131y106 x132y112 x132y118 x132y125 x132y133 x133y140 x133y148 x133y156 x133y165 x133y173</points>
+          <t_values>0.00 0.03 0.06 0.09 0.13 0.18 0.24 0.30 0.36 0.43 0.51 0.58 0.66 0.75 0.83 0.92 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="24" ch="k" label="k">
+      <target i="24" ch="k" />
+      <strokes>
+        <s1>
+          <points>x133y173 x133y86</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x136y131 x135y131 x135y131 x135y130 x135y129 x135y128 x135y127 x135y126 x134y124 x134y123 x134y121 x134y119 x134y118 x134y116 x134y114 x133y113 x133y111</points>
+          <t_values>0.00 0.05 0.10 0.16 0.21 0.28 0.34 0.41 0.48 0.55 0.62 0.68 0.75 0.82 0.88 0.94 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x134y111 x134y110 x134y109 x134y108 x134y107 x134y106 x134y105 x135y103 x135y102 x135y101 x135y99 x135y98 x135y96 x135y94 x136y93 x136y91 x136y89</points>
+          <t_values>0.00 0.05 0.11 0.17 0.22 0.28 0.34 0.40 0.47 0.53 0.59 0.66 0.73 0.79 0.86 0.93 1.00</t_values>
+        </s3>
+        <s4>
+          <points>x136y89 x136y89 x136y89 x136y90 x136y90 x136y90 x137y91 x137y92 x137y92 x137y93 x137y94 x137y94 x137y95 x137y96 x137y97 x138y98 x138y99</points>
+          <t_values>0.00 0.06 0.11 0.17 0.23 0.29 0.35 0.41 0.47 0.54 0.60 0.66 0.73 0.80 0.86 0.93 1.00</t_values>
+        </s4>
+      </strokes>
+    </char>
+    <char i="25" ch="e" label="e">
+      <target i="25" ch="e" />
+      <strokes>
+        <s1>
+          <points>x138y99 x138y99 x138y99 x138y100 x138y100 x139y101 x139y102 x139y104 x139y105 x139y107 x139y108 x139y110 x139y112 x140y114 x140y116 x140y117 x140y119 x140y121 x140y123 x140y125 x139y126 x139y127 x139y128 x139y128 x139y128 x139y128 x139y127 x139y127 x139y125 x138y124 x138y122 x138y121 x138y118 x138y116 x138y114 x138y111 x138y109 x138y106 x138y104 x138y101 x138y99 x138y97 x138y95 x138y93 x138y91 x138y90 x139y89 x139y88 x139y88 x139y88 x139y88 x139y89 x139y89 x140y89 x140y90 x140y90 x140y91 x140y92 x140y92 x140y93 x140y94 x140y95 x140y96 x141y97 x141y97</points>
+          <t_values>0.00 0.02 0.03 0.05 0.07 0.08 0.10 0.12 0.14 0.15 0.17 0.19 0.21 0.22 0.24 0.26 0.27 0.29 0.30 0.32 0.33 0.34 0.35 0.36 0.37 0.38 0.40 0.41 0.43 0.45 0.47 0.49 0.51 0.53 0.55 0.57 0.59 0.61 0.64 0.66 0.68 0.70 0.72 0.73 0.75 0.77 0.79 0.80 0.82 0.83 0.85 0.86 0.87 0.88 0.89 0.90 0.91 0.92 0.94 0.95 0.96 0.97 0.98 0.99 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x141y97 x141y97 x141y97 x141y97 x141y96 x141y96 x141y95 x141y95 x141y94 x142y93 x142y92 x142y91 x142y91 x142y90 x142y89 x142y88 x142y87</points>
+          <t_values>0.00 0.05 0.10 0.15 0.21 0.26 0.32 0.39 0.45 0.52 0.58 0.65 0.72 0.79 0.86 0.93 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="26" ch="l" label="l">
+      <target i="26" ch="l" />
+      <strokes>
+        <s1>
+          <points>x143y173 x143y87</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x143y87 x143y87 x143y87 x143y87 x144y87 x144y87 x144y87 x144y87 x144y87 x144y87 x145y87 x145y87 x145y87 x145y87 x145y87 x145y87 x146y87</points>
+          <t_values>0.00 0.06 0.11 0.17 0.23 0.29 0.36 0.42 0.48 0.55 0.61 0.68 0.74 0.81 0.87 0.94 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="27" ch="l" label="l">
+      <target i="27" ch="l" />
+      <strokes>
+        <s1>
+          <points>x146y173 x146y87</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+      </strokes>
+    </char>
+    <char i="29" ch="f" label="f">
+      <target i="29" ch="f" />
+      <strokes>
+        <s1>
+          <points>x157y171 x157y42</points>
+          <t_values>0.00 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x156y42 x156y46 x157y51 x157y55 x157y60 x157y65 x157y70 x157y74 x157y79 x157y84 x157y88 x157y92 x158y96 x158y99 x158y103 x158y105 x158y108 x158y109 x158y109 x158y110 x159y111 x159y111 x159y111 x159y112 x159y112 x159y112 x159y112 x159y112 x159y112 x159y112 x159y112 x160y112 x160y112</points>
+          <t_values>0.00 0.05 0.11 0.16 0.22 0.27 0.33 0.39 0.44 0.49 0.55 0.60 0.64 0.69 0.73 0.77 0.80 0.81 0.83 0.84 0.85 0.86 0.88 0.89 0.90 0.91 0.93 0.94 0.95 0.96 0.97 0.99 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="30" ch="r" label="r">
+      <target i="30" ch="r" />
+      <strokes>
+        <s1>
+          <points>x160y112 x160y113 x160y113 x160y113 x160y114 x161y114 x161y115 x161y116 x161y117 x161y119 x161y120 x161y122 x162y123 x162y125 x162y127 x162y129 x162y131</points>
+          <t_values>0.00 0.06 0.13 0.19 0.25 0.31 0.37 0.43 0.49 0.55 0.61 0.67 0.73 0.80 0.86 0.93 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x162y131 x162y88</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x162y121 x162y122 x162y124 x162y126 x162y127 x163y128 x163y129 x163y130 x163y131 x163y132 x163y132 x163y133 x164y133 x164y133 x164y133 x164y133 x164y133</points>
+          <t_values>0.00 0.09 0.17 0.24 0.31 0.38 0.45 0.51 0.57 0.63 0.69 0.74 0.80 0.85 0.90 0.95 1.00</t_values>
+        </s3>
+        <s4>
+          <points>x164y133 x164y133 x164y133 x164y133 x164y133 x164y132 x165y132 x165y131 x165y130 x165y129 x165y128 x165y128 x165y127 x165y125 x165y124 x165y123 x165y122</points>
+          <t_values>0.00 0.05 0.11 0.16 0.21 0.27 0.33 0.38 0.44 0.50 0.57 0.63 0.70 0.77 0.85 0.92 1.00</t_values>
+        </s4>
+      </strokes>
+    </char>
+    <char i="31" ch="o" label="o">
+      <target i="31" ch="o" />
+      <strokes>
+        <s1>
+          <points>x169y111 x169y114 x169y116 x169y119 x169y121 x169y123 x169y125 x169y127 x169y128 x168y130 x168y131 x168y132 x168y133 x168y134 x168y134 x167y134 x167y135 x167y134 x167y134 x167y134 x167y133 x166y132 x166y131 x166y130 x166y128 x166y127 x166y125 x166y123 x166y121 x165y119 x165y116 x165y114 x165y111 x165y109 x165y106 x165y104 x166y102 x166y100 x166y98 x166y96 x166y94 x166y93 x166y92 x166y91 x167y90 x167y89 x167y89 x167y88 x167y88 x167y88 x168y89 x168y89 x168y90 x168y91 x168y92 x168y93 x169y94 x169y96 x169y98 x169y100 x169y102 x169y104 x169y106 x169y109 x169y111</points>
+          <t_values>0.00 0.02 0.04 0.05 0.07 0.09 0.10 0.12 0.13 0.15 0.16 0.18 0.19 0.20 0.22 0.23 0.25 0.27 0.28 0.30 0.31 0.32 0.34 0.35 0.37 0.38 0.40 0.41 0.43 0.45 0.46 0.48 0.50 0.52 0.54 0.55 0.57 0.59 0.60 0.62 0.63 0.65 0.66 0.68 0.69 0.70 0.72 0.73 0.75 0.77 0.78 0.80 0.81 0.82 0.84 0.85 0.87 0.88 0.90 0.91 0.93 0.95 0.96 0.98 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x168y128 x172y128</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+      </strokes>
+    </char>
+    <char i="32" ch="m" label="m">
+      <target i="32" ch="m" />
+      <strokes>
+        <s1>
+          <points>x172y123 x172y122 x172y121 x172y121 x172y120 x172y119 x172y118 x173y117 x173y116 x173y114 x173y113 x173y112 x173y111 x173y109 x173y108 x173y107 x173y106</points>
+          <t_values>0.00 0.07 0.14 0.20 0.27 0.33 0.39 0.46 0.52 0.58 0.64 0.70 0.76 0.82 0.88 0.94 1.00</t_values>
+        </s1>
+        <s2>
+          <points>x173y106 x173y88</points>
+          <t_values>0.00 1.00</t_values>
+        </s2>
+        <s3>
+          <points>x173y119 x173y122 x173y124 x173y126 x174y128 x174y129 x174y130 x174y131 x174y131 x174y131 x174y130 x175y129 x175y128 x175y126 x175y124 x175y122 x175y119 x175y88</points>
+          <t_values>0.00 0.05 0.09 0.12 0.16 0.18 0.21 0.24 0.26 0.28 0.31 0.33 0.36 0.39 0.43 0.47 0.51 1.00</t_values>
+        </s3>
+        <s4>
+          <points>x175y119 x175y122 x175y124 x175y126 x176y128 x176y129 x176y130 x176y131 x176y131 x176y131 x176y130 x176y129 x177y128 x177y126 x177y124 x177y122 x177y119 x177y88</points>
+          <t_values>0.00 0.05 0.09 0.12 0.16 0.18 0.21 0.24 0.26 0.28 0.31 0.33 0.36 0.39 0.43 0.47 0.51 1.00</t_values>
+        </s4>
+      </strokes>
+    </char>
+  </answer>
+</llm>

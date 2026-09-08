@@ -1,0 +1,132 @@
+<svg width="1758" height="180" viewBox="0 0 1758 180" xmlns="http://www.w3.org/2000/svg">
+<style>
+.handwriting {
+  --font-size: 60.0;
+  --letter-spacing: 1.00;
+  --word-spacing: 0.00;
+  --line-height: 0.80;
+  fill: none;
+  stroke: #000000;
+  stroke-width: 4.50;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: skewX(0.00deg);
+}
+.guideline {
+  --grid-cols: 220;
+  --grid-rows: 23;
+  stroke: #9fb7d5;
+  stroke-width: 1.20;
+  stroke-dasharray: 8 6;
+  fill: none;
+}
+</style>
+<rect class="paper-fill" width="100%" height="100%" fill="#ffffff"/>
+<g class="handwriting">
+  <g transform="translate(0 43) scale(1.05)">
+    <g class="char" data-char-index="0" data-char="A" data-label="A">
+      <path d="M-3 68C1 55 5 36 9 23C14 38 20 57 27 68"/>
+      <path d="M1 53C8 50 17 50 23 53"/>
+    </g>
+    <g class="char" data-char-index="2" data-char="M" data-label="M">
+      <path d="M99 66C101 52 102 35 106 24"/>
+      <path d="M106 25C112 39 119 52 130 55C140 57 150 45 154 29"/>
+      <path d="M154 29C156 42 160 56 166 64"/>
+    </g>
+    <g class="char" data-char-index="3" data-char="O" data-label="O">
+      <path d="M166 45C165 32 176 25 190 25C205 25 215 32 216 43C218 55 209 63 195 64C181 65 169 60 166 50C165 48 165 46 166 45"/>
+    </g>
+    <g class="char" data-char-index="4" data-char="V" data-label="V">
+      <path d="M229 28C235 43 241 56 247 63C252 54 258 38 262 25"/>
+    </g>
+    <g class="char" data-char-index="5" data-char="E" data-label="E">
+      <path d="M277 29C275 39 274 51 275 62"/>
+      <path d="M278 28C287 25 300 24 309 26"/>
+      <path d="M277 43C286 41 297 42 304 45"/>
+      <path d="M275 62C286 61 299 60 311 60"/>
+    </g>
+    <g class="char" data-char-index="7" data-char="t" data-label="t">
+      <path d="M397 20C398 31 400 43 400 52C400 58 398 62 395 60"/>
+      <path d="M389 45C398 43 408 44 417 46"/>
+    </g>
+    <g class="char" data-char-index="8" data-char="o" data-label="o">
+      <path d="M425 48C425 38 434 33 445 34C456 35 462 42 461 51C460 61 452 65 441 65C431 64 425 58 425 48"/>
+    </g>
+    <g class="char" data-char-index="10" data-char="s" data-label="s">
+      <path d="M511 42C519 35 531 35 539 39C545 42 545 47 538 51C532 54 520 53 515 57C511 60 516 63 526 64C534 64 541 62 545 59"/>
+    </g>
+    <g class="char" data-char-index="11" data-char="t" data-label="t">
+      <path d="M555 14C556 28 558 42 564 51C567 55 571 54 574 50"/>
+      <path d="M548 41C559 42 570 44 580 47"/>
+    </g>
+    <g class="char" data-char-index="12" data-char="o" data-label="o">
+      <path d="M580 50C580 39 592 35 606 36C620 37 629 44 629 52C630 61 619 65 605 65C591 65 581 60 580 50"/>
+    </g>
+    <g class="char" data-char-index="13" data-char="p" data-label="p">
+      <path d="M639 44C639 56 637 70 635 79C634 84 636 87 639 87"/>
+      <path d="M640 48C645 38 657 36 667 41C676 46 675 55 667 59C658 64 648 58 640 48"/>
+    </g>
+    <g class="char" data-char-index="15" data-char="M" data-label="M">
+      <path d="M783 66C785 49 786 31 789 18"/>
+      <path d="M790 19C798 34 807 48 818 53C829 57 838 46 842 29"/>
+      <path d="M842 29C843 43 845 56 851 64"/>
+    </g>
+    <g class="char" data-char-index="16" data-char="r" data-label="r">
+      <path d="M852 63C853 54 853 44 854 36"/>
+      <path d="M854 50C859 40 866 35 875 35C881 35 886 38 889 40"/>
+    </g>
+    <g class="char" data-char-index="17" data-char="." data-label="period">
+      <path d="M899 64L899.1 64"/>
+    </g>
+    <g class="char" data-char-index="19" data-char="G" data-label="G">
+      <path d="M1086 18C1083 8 1071 6 1058 9C1044 12 1034 23 1031 37C1028 50 1034 59 1045 63C1056 66 1069 63 1076 57C1082 52 1083 45 1080 41"/>
+      <path d="M1060 40C1067 39 1075 40 1080 42C1078 48 1074 54 1068 57"/>
+    </g>
+    <g class="char" data-char-index="20" data-char="a" data-label="a">
+      <path d="M1082 49C1083 39 1091 34 1101 35C1111 36 1117 43 1116 52C1115 60 1107 64 1098 63C1089 62 1082 57 1082 49"/>
+      <path d="M1116 40C1115 49 1117 58 1124 62C1130 65 1136 62 1139 57"/>
+    </g>
+    <g class="char" data-char-index="21" data-char="i" data-label="i">
+      <path d="M1145 31C1143 44 1144 57 1149 62C1154 65 1159 63 1163 60"/>
+      <path d="M1156 4L1156.1 4"/>
+    </g>
+    <g class="char" data-char-index="22" data-char="t" data-label="t">
+      <path d="M1176 13C1174 28 1173 45 1176 62"/>
+      <path d="M1167 40C1180 39 1194 39 1203 42"/>
+    </g>
+    <g class="char" data-char-index="23" data-char="s" data-label="s">
+      <path d="M1203 42C1210 37 1220 36 1227 41C1233 45 1232 51 1225 54C1218 56 1208 53 1203 56C1199 59 1206 63 1216 64C1225 65 1232 63 1237 60"/>
+    </g>
+    <g class="char" data-char-index="24" data-char="k" data-label="k">
+      <path d="M1251 22C1248 35 1246 49 1248 62"/>
+      <path d="M1248 51C1256 45 1264 38 1269 34"/>
+      <path d="M1257 45C1261 53 1267 59 1275 62"/>
+    </g>
+    <g class="char" data-char-index="25" data-char="e" data-label="e">
+      <path d="M1277 51C1280 42 1288 37 1295 39C1302 42 1302 48 1296 52C1291 56 1284 56 1279 55C1282 61 1290 64 1299 63C1308 62 1315 59 1320 56"/>
+    </g>
+    <g class="char" data-char-index="26" data-char="l" data-label="l">
+      <path d="M1337 12C1331 23 1329 37 1331 50C1333 61 1340 66 1349 66C1358 66 1365 61 1368 55"/>
+      <path d="M1338 12C1346 20 1348 31 1347 40C1346 48 1342 55 1337 59"/>
+    </g>
+    <g class="char" data-char-index="27" data-char="l" data-label="l">
+      <path d="M1383 12C1377 24 1375 38 1377 51C1379 61 1386 66 1395 66C1403 66 1409 62 1412 58"/>
+      <path d="M1384 12C1392 20 1394 30 1393 40C1392 49 1388 55 1383 60"/>
+      <path d="M1410 58C1418 61 1426 62 1434 62"/>
+    </g>
+    <g class="char" data-char-index="29" data-char="f" data-label="f">
+      <path d="M1492 81C1491 62 1492 43 1496 26C1499 14 1505 10 1511 12C1517 14 1520 20 1520 27"/>
+      <path d="M1495 49C1502 40 1511 37 1519 41C1527 45 1530 55 1527 65"/>
+    </g>
+    <g class="char" data-char-index="30" data-char="r" data-label="r">
+      <path d="M1527 65C1530 55 1535 46 1541 39"/>
+    </g>
+    <g class="char" data-char-index="31" data-char="o" data-label="o">
+      <path d="M1580 42C1576 36 1567 34 1559 37C1550 40 1546 49 1549 57C1552 64 1562 66 1571 63C1576 61 1580 58 1583 55"/>
+    </g>
+    <g class="char" data-char-index="32" data-char="m" data-label="m">
+      <path d="M1585 40C1586 49 1587 57 1589 63C1595 55 1602 47 1608 40C1610 48 1611 56 1613 62C1619 54 1626 47 1633 40C1635 48 1636 56 1638 62C1645 54 1652 47 1658 40C1659 48 1661 56 1663 63"/>
+    </g>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,1244 @@
+{
+  "text": "A MOVE to stop Mr. Gaitskell from",
+  "strokes": [],
+  "words": [],
+  "style": {
+    "stroke_width": 4.5,
+    "letter_spacing": 1.0,
+    "word_spacing": 0.0,
+    "line_height": 0.8,
+    "glyph_style": "gauntly",
+    "font_family": "DejaVu Sans",
+    "font_size": 60.0,
+    "speed": 10.0,
+    "text_color": "#000000",
+    "paper_bg": "#ffffff",
+    "text_color_user_set": 0.0,
+    "paper_bg_user_set": 0.0,
+    "stroke_width_user_set": 0.0,
+    "letter_spacing_user_set": 0.0,
+    "word_spacing_user_set": 0.0,
+    "font_size_user_set": 0.0,
+    "max_strokes_per_char_user_set": 0.0,
+    "max_points_per_stroke_user_set": 0.0,
+    "context_cols_user_set": 0.0,
+    "context_rows_user_set": 0.0,
+    "max_strokes_per_char": 150.0,
+    "max_points_per_stroke": 200.0,
+    "context_cols": 180.0,
+    "context_rows": 210.0,
+    "control_points": 4.0,
+    "ocr_model": "llm_ocr",
+    "skew_x": 0.0,
+    "skew_x_user_set": 0.0,
+    "diagram_mode": "no",
+    "expression_mode": "no",
+    "expression_latex": "",
+    "thinking_enabled": 1.0,
+    "native_source_style": {
+      "stroke_width": 4.5,
+      "letter_spacing": 1.0,
+      "word_spacing": 0.0,
+      "line_height": 0.8,
+      "glyph_style": "gauntly",
+      "font_family": "DejaVu Sans",
+      "font_size": 60.0,
+      "speed": 10.0,
+      "text_color": "#000000",
+      "paper_bg": "#ffffff",
+      "text_color_user_set": 0.0,
+      "paper_bg_user_set": 0.0,
+      "stroke_width_user_set": 0.0,
+      "letter_spacing_user_set": 0.0,
+      "word_spacing_user_set": 0.0,
+      "font_size_user_set": 0.0,
+      "max_strokes_per_char_user_set": 0.0,
+      "max_points_per_stroke_user_set": 0.0,
+      "context_cols_user_set": 0.0,
+      "context_rows_user_set": 0.0,
+      "max_strokes_per_char": 150.0,
+      "max_points_per_stroke": 200.0,
+      "context_cols": 180.0,
+      "context_rows": 210.0,
+      "control_points": 4.0,
+      "ocr_model": "llm_ocr",
+      "skew_x": 0.0,
+      "skew_x_user_set": 0.0,
+      "diagram_mode": "no",
+      "expression_mode": "no",
+      "expression_latex": ""
+    },
+    "generation_mode": "native_style_adaptation_llm",
+    "bezier_enabled": false,
+    "bezier_mode": "polyline",
+    "bezier_smoothness": 0.9583,
+    "bezier_step_px": 1.1167,
+    "bezier_source": "polyline_faithful",
+    "render_merge_layered_strokes": false,
+    "render_merge_connected_strokes": false,
+    "grid_cols": 180,
+    "grid_rows": 210,
+    "char_slots": [
+      {
+        "index": 0,
+        "x0": 3,
+        "x1": 7,
+        "y0": 82,
+        "y1": 166,
+        "line": 0,
+        "label": "A"
+      },
+      {
+        "index": 2,
+        "x0": 12,
+        "x1": 19,
+        "y0": 84,
+        "y1": 164,
+        "line": 0,
+        "label": "M"
+      },
+      {
+        "index": 3,
+        "x0": 20,
+        "x1": 27,
+        "y0": 82,
+        "y1": 166,
+        "line": 0,
+        "label": "O"
+      },
+      {
+        "index": 4,
+        "x0": 29,
+        "x1": 33,
+        "y0": 84,
+        "y1": 166,
+        "line": 0,
+        "label": "V"
+      },
+      {
+        "index": 5,
+        "x0": 34,
+        "x1": 39,
+        "y0": 84,
+        "y1": 169,
+        "line": 0,
+        "label": "E"
+      },
+      {
+        "index": 7,
+        "x0": 43,
+        "x1": 47,
+        "y0": 86,
+        "y1": 181,
+        "line": 0,
+        "label": "t"
+      },
+      {
+        "index": 8,
+        "x0": 46,
+        "x1": 51,
+        "y0": 82,
+        "y1": 132,
+        "line": 0,
+        "label": "o"
+      },
+      {
+        "index": 10,
+        "x0": 56,
+        "x1": 60,
+        "y0": 75,
+        "y1": 132,
+        "line": 0,
+        "label": "s"
+      },
+      {
+        "index": 11,
+        "x0": 60,
+        "x1": 65,
+        "y0": 88,
+        "y1": 183,
+        "line": 0,
+        "label": "t"
+      },
+      {
+        "index": 12,
+        "x0": 64,
+        "x1": 69,
+        "y0": 82,
+        "y1": 132,
+        "line": 0,
+        "label": "o"
+      },
+      {
+        "index": 13,
+        "x0": 70,
+        "x1": 73,
+        "y0": 46,
+        "y1": 134,
+        "line": 0,
+        "label": "p"
+      },
+      {
+        "index": 15,
+        "x0": 84,
+        "x1": 92,
+        "y0": 86,
+        "y1": 181,
+        "line": 0,
+        "label": "M"
+      },
+      {
+        "index": 16,
+        "x0": 92,
+        "x1": 96,
+        "y0": 89,
+        "y1": 135,
+        "line": 0,
+        "label": "r"
+      },
+      {
+        "index": 17,
+        "x0": 96,
+        "x1": 97,
+        "y0": 86,
+        "y1": 93,
+        "line": 0,
+        "label": "."
+      },
+      {
+        "index": 19,
+        "x0": 107,
+        "x1": 114,
+        "y0": 75,
+        "y1": 170,
+        "line": 0,
+        "label": "G"
+      },
+      {
+        "index": 20,
+        "x0": 115,
+        "x1": 121,
+        "y0": 84,
+        "y1": 135,
+        "line": 0,
+        "label": "a"
+      },
+      {
+        "index": 21,
+        "x0": 120,
+        "x1": 124,
+        "y0": 84,
+        "y1": 176,
+        "line": 0,
+        "label": "i"
+      },
+      {
+        "index": 22,
+        "x0": 123,
+        "x1": 129,
+        "y0": 86,
+        "y1": 164,
+        "line": 0,
+        "label": "t"
+      },
+      {
+        "index": 23,
+        "x0": 128,
+        "x1": 134,
+        "y0": 69,
+        "y1": 173,
+        "line": 0,
+        "label": "s"
+      },
+      {
+        "index": 24,
+        "x0": 133,
+        "x1": 138,
+        "y0": 85,
+        "y1": 173,
+        "line": 0,
+        "label": "k"
+      },
+      {
+        "index": 25,
+        "x0": 137,
+        "x1": 143,
+        "y0": 86,
+        "y1": 128,
+        "line": 0,
+        "label": "e"
+      },
+      {
+        "index": 26,
+        "x0": 142,
+        "x1": 146,
+        "y0": 86,
+        "y1": 173,
+        "line": 0,
+        "label": "l"
+      },
+      {
+        "index": 27,
+        "x0": 145,
+        "x1": 146,
+        "y0": 86,
+        "y1": 173,
+        "line": 0,
+        "label": "l"
+      },
+      {
+        "index": 29,
+        "x0": 156,
+        "x1": 160,
+        "y0": 41,
+        "y1": 171,
+        "line": 0,
+        "label": "f"
+      },
+      {
+        "index": 30,
+        "x0": 159,
+        "x1": 166,
+        "y0": 88,
+        "y1": 134,
+        "line": 0,
+        "label": "r"
+      },
+      {
+        "index": 31,
+        "x0": 165,
+        "x1": 172,
+        "y0": 88,
+        "y1": 135,
+        "line": 0,
+        "label": "o"
+      },
+      {
+        "index": 32,
+        "x0": 171,
+        "x1": 177,
+        "y0": 88,
+        "y1": 131,
+        "line": 0,
+        "label": "m"
+      }
+    ],
+    "debug_grid_mode": "fill",
+    "debug_grid_square_tiles": true,
+    "stroke_geometry_source": "generated_xml",
+    "native_source_svg_text": "<svg width=\"1758\" height=\"180\" viewBox=\"0 0 1758 180\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.handwriting {\n  --font-size: 60.0;\n  --letter-spacing: 1.00;\n  --word-spacing: 0.00;\n  --line-height: 0.80;\n  fill: none;\n  stroke: #000000;\n  stroke-width: 4.50;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transform: skewX(0.00deg);\n}\n.guideline {\n  --grid-cols: 220;\n  --grid-rows: 23;\n  stroke: #9fb7d5;\n  stroke-width: 1.20;\n  stroke-dasharray: 8 6;\n  fill: none;\n}\n</style>\n<rect class=\"paper-fill\" width=\"100%\" height=\"100%\" fill=\"#ffffff\" />\n<g class=\"handwriting\">\n  <g class=\"char\" data-char-index=\"0\" data-char=\"A\" data-label=\"A\">\n    <path d=\"M 50,48 C 45,72 38,96 32,120\" />\n    <path d=\"M 50,48 C 55,72 61,96 66,120\" />\n    <path d=\"M 38,96 L 60,95\" />\n  </g>\n  <g class=\"char\" data-char-index=\"1\" data-char=\"M\" data-label=\"M\">\n    <path d=\"M 125,52 C 124,74 123,96 122,118\" />\n    <path d=\"M 125,52 C 136,75 146,96 152,109\" />\n    <path d=\"M 152,109 C 158,91 166,70 174,50\" />\n    <path d=\"M 174,50 C 176,72 178,94 180,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"2\" data-char=\"O\" data-label=\"O\">\n    <path d=\"M 222,48 C 205,48 193,64 193,84 C 193,104 205,120 222,120 C 239,120 251,104 251,84 C 251,64 239,48 222,48 Z\" />\n  </g>\n  <g class=\"char\" data-char-index=\"3\" data-char=\"V\" data-label=\"V\">\n    <path d=\"M 268,48 C 273,72 279,96 284,118\" />\n    <path d=\"M 308,48 C 300,72 292,96 284,118\" />\n  </g>\n  <g class=\"char\" data-char-index=\"4\" data-char=\"E\" data-label=\"E\">\n    <path d=\"M 330,47 C 330,71 330,95 330,118\" />\n    <path d=\"M 330,47 C 342,47 353,46 364,45\" />\n    <path d=\"M 330,82 C 340,82 349,82 357,81\" />\n    <path d=\"M 330,118 C 342,118 354,117 365,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"5\" data-char=\"t\" data-label=\"t\">\n    <path d=\"M 425,35 C 425,62 425,89 425,116\" />\n    <path d=\"M 412,62 L 442,61\" />\n  </g>\n  <g class=\"char\" data-char-index=\"6\" data-char=\"o\" data-label=\"o\">\n    <path d=\"M 465,78 C 454,78 446,87 446,99 C 446,111 454,120 465,120 C 476,120 484,111 484,99 C 484,87 476,78 465,78 Z\" />\n  </g>\n  <g class=\"char\" data-char-index=\"7\" data-char=\"s\" data-label=\"s\">\n    <path d=\"M 560,78 C 551,78 543,82 543,89 C 543,95 550,98 556,101 C 563,104 569,108 569,115 C 569,122 562,126 553,126 C 545,126 540,123 538,118\" />\n  </g>\n  <g class=\"char\" data-char-index=\"8\" data-char=\"t\" data-label=\"t\">\n    <path d=\"M 590,34 C 590,61 590,88 590,115\" />\n    <path d=\"M 578,58 L 608,57\" />\n  </g>\n  <g class=\"char\" data-char-index=\"9\" data-char=\"o\" data-label=\"o\">\n    <path d=\"M 630,78 C 619,78 611,87 611,99 C 611,111 619,120 630,120 C 641,120 649,111 649,99 C 649,87 641,78 630,78 Z\" />\n  </g>\n  <g class=\"char\" data-char-index=\"10\" data-char=\"p\" data-label=\"p\">\n    <path d=\"M 668,76 C 668,101 667,126 666,151\" />\n    <path d=\"M 668,76 C 679,76 689,84 689,97 C 689,110 679,118 667,118\" />\n  </g>\n  <g class=\"char\" data-char-index=\"11\" data-char=\"M\" data-label=\"M\">\n    <path d=\"M 808,35 C 808,62 806,89 804,116\" />\n    <path d=\"M 808,35 C 819,57 830,79 836,93\" />\n    <path d=\"M 836,93 C 842,79 853,57 864,35\" />\n    <path d=\"M 864,35 C 864,62 865,89 866,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"12\" data-char=\"r\" data-label=\"r\">\n    <path d=\"M 882,75 C 882,89 881,103 880,114\" />\n    <path d=\"M 882,86 C 888,77 896,75 903,75\" />\n  </g>\n  <g class=\"char\" data-char-index=\"13\" data-char=\".\" data-label=\".\">\n    <path d=\"M 915,111 A 2.5,2.5 0 1,1 915,116 A 2.5,2.5 0 1,1 915,111\" />\n  </g>\n  <g class=\"char\" data-char-index=\"14\" data-char=\"G\" data-label=\"G\">\n    <path d=\"M 1075,55 C 1063,41 1035,41 1026,62 C 1015,85 1015,111 1033,122 C 1049,131 1073,126 1078,103 L 1058,103\" />\n  </g>\n  <g class=\"char\" data-char-index=\"15\" data-char=\"a\" data-label=\"a\">\n    <path d=\"M 1113,75 C 1102,75 1094,84 1094,97 C 1094,109 1102,118 1113,118 C 1122,118 1127,110 1127,97\" />\n    <path d=\"M 1127,75 L 1127,118\" />\n    <path d=\"M 1127,118 C 1132,118 1137,105 1140,90\" />\n  </g>\n  <g class=\"char\" data-char-index=\"16\" data-char=\"i\" data-label=\"i\">\n    <path d=\"M 1140,90 C 1140,99 1140,108 1140,118\" />\n    <path d=\"M 1141,40 A 2,2 0 1,1 1141,44 A 2,2 0 1,1 1141,40\" />\n    <path d=\"M 1140,118 C 1148,118 1162,100 1170,75\" />\n  </g>\n  <g class=\"char\" data-char-index=\"17\" data-char=\"t\" data-label=\"t\">\n    <path d=\"M 1170,50 C 1170,72 1170,94 1170,116\" />\n    <path d=\"M 1158,72 L 1182,71\" />\n    <path d=\"M 1170,116 C 1178,116 1192,105 1203,93\" />\n  </g>\n  <g class=\"char\" data-char-index=\"18\" data-char=\"s\" data-label=\"s\">\n    <path d=\"M 1220,82 C 1211,82 1203,86 1203,93 C 1203,99 1210,102 1216,105 C 1223,108 1229,112 1229,119 C 1229,126 1222,131 1213,131 C 1205,131 1200,127 1198,122\" />\n    <path d=\"M 1213,119 C 1225,119 1238,80 1248,42\" />\n  </g>\n  <g class=\"char\" data-char-index=\"19\" data-char=\"k\" data-label=\"k\">\n    <path d=\"M 1248,42 C 1248,67 1247,92 1246,117\" />\n    <path d=\"M 1268,78 C 1261,78 1251,88 1247,95\" />\n    <path d=\"M 1249,95 C 1256,99 1263,106 1270,114\" />\n    <path d=\"M 1270,114 C 1276,114 1282,110 1288,106\" />\n  </g>\n  <g class=\"char\" data-char-index=\"20\" data-char=\"e\" data-label=\"e\">\n    <path d=\"M 1288,106 C 1297,106 1306,97 1306,88 C 1306,78 1297,78 1290,89 C 1285,99 1289,115 1299,115 C 1306,115 1311,111 1315,107\" />\n    <path d=\"M 1315,107 C 1320,107 1326,112 1332,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"21\" data-char=\"l\" data-label=\"l\">\n    <path d=\"M 1332,116 C 1330,83 1335,42 1340,42 C 1342,42 1341,72 1338,116\" />\n    <path d=\"M 1338,116 C 1345,116 1354,116 1362,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"22\" data-char=\"l\" data-label=\"l\">\n    <path d=\"M 1362,116 C 1360,83 1365,42 1370,42 C 1372,42 1371,72 1368,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"23\" data-char=\"f\" data-label=\"f\">\n    <path d=\"M 1468,100 C 1471,80 1476,44 1483,44 C 1486,44 1482,70 1476,110 C 1470,140 1466,155 1465,155\" />\n    <path d=\"M 1465,155 C 1469,135 1474,108 1482,98 C 1486,94 1491,94 1496,94\" />\n  </g>\n  <g class=\"char\" data-char-index=\"24\" data-char=\"r\" data-label=\"r\">\n    <path d=\"M 1496,94 C 1506,94 1514,88 1518,78\" />\n    <path d=\"M 1518,78 C 1518,92 1517,105 1516,115\" />\n    <path d=\"M 1518,87 C 1524,78 1531,76 1537,76\" />\n    <path d=\"M 1537,76 C 1542,76 1546,80 1550,86\" />\n  </g>\n  <g class=\"char\" data-char-index=\"25\" data-char=\"o\" data-label=\"o\">\n    <path d=\"M 1570,95 C 1570,83 1562,75 1552,75 C 1542,75 1534,83 1534,95 C 1534,107 1542,115 1552,115 C 1562,115 1570,107 1570,95 Z\" />\n    <path d=\"M 1566,80 C 1575,80 1585,82 1595,85\" />\n  </g>\n  <g class=\"char\" data-char-index=\"26\" data-char=\"m\" data-label=\"m\">\n    <path d=\"M 1595,85 C 1602,88 1606,94 1608,100\" />\n    <path d=\"M 1608,100 C 1608,105 1607,110 1606,115\" />\n    <path d=\"M 1608,88 C 1613,75 1622,75 1626,88 L 1626,115\" />\n    <path d=\"M 1626,88 C 1631,75 1640,75 1644,88 L 1644,115\" />\n  </g>\n</g>\n</svg>",
+    "native_model_svg_text": "<svg width=\"1758\" height=\"180\" viewBox=\"0 0 1758 180\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.handwriting {\n  --font-size: 60.0;\n  --letter-spacing: 1.00;\n  --word-spacing: 0.00;\n  --line-height: 0.80;\n  fill: none;\n  stroke: #000000;\n  stroke-width: 4.50;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transform: skewX(0.00deg);\n}\n.guideline {\n  --grid-cols: 220;\n  --grid-rows: 23;\n  stroke: #9fb7d5;\n  stroke-width: 1.20;\n  stroke-dasharray: 8 6;\n  fill: none;\n}\n</style>\n<rect class=\"paper-fill\" width=\"100%\" height=\"100%\" fill=\"#ffffff\" />\n<g class=\"handwriting\">\n  <g class=\"char\" data-char-index=\"0\" data-char=\"A\" data-label=\"A\">\n    <path d=\"M 50,48 C 45,72 38,96 32,120\" />\n    <path d=\"M 50,48 C 55,72 61,96 66,120\" />\n    <path d=\"M 38,96 L 60,95\" />\n  </g>\n  <g class=\"char\" data-char-index=\"1\" data-char=\"M\" data-label=\"M\">\n    <path d=\"M 125,52 C 124,74 123,96 122,118\" />\n    <path d=\"M 125,52 C 136,75 146,96 152,109\" />\n    <path d=\"M 152,109 C 158,91 166,70 174,50\" />\n    <path d=\"M 174,50 C 176,72 178,94 180,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"2\" data-char=\"O\" data-label=\"O\">\n    <path d=\"M 222,48 C 205,48 193,64 193,84 C 193,104 205,120 222,120 C 239,120 251,104 251,84 C 251,64 239,48 222,48 Z\" />\n  </g>\n  <g class=\"char\" data-char-index=\"3\" data-char=\"V\" data-label=\"V\">\n    <path d=\"M 268,48 C 273,72 279,96 284,118\" />\n    <path d=\"M 308,48 C 300,72 292,96 284,118\" />\n  </g>\n  <g class=\"char\" data-char-index=\"4\" data-char=\"E\" data-label=\"E\">\n    <path d=\"M 330,47 C 330,71 330,95 330,118\" />\n    <path d=\"M 330,47 C 342,47 353,46 364,45\" />\n    <path d=\"M 330,82 C 340,82 349,82 357,81\" />\n    <path d=\"M 330,118 C 342,118 354,117 365,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"5\" data-char=\"t\" data-label=\"t\">\n    <path d=\"M 425,35 C 425,62 425,89 425,116\" />\n    <path d=\"M 412,62 L 442,61\" />\n  </g>\n  <g class=\"char\" data-char-index=\"6\" data-char=\"o\" data-label=\"o\">\n    <path d=\"M 465,78 C 454,78 446,87 446,99 C 446,111 454,120 465,120 C 476,120 484,111 484,99 C 484,87 476,78 465,78 Z\" />\n  </g>\n  <g class=\"char\" data-char-index=\"7\" data-char=\"s\" data-label=\"s\">\n    <path d=\"M 560,78 C 551,78 543,82 543,89 C 543,95 550,98 556,101 C 563,104 569,108 569,115 C 569,122 562,126 553,126 C 545,126 540,123 538,118\" />\n  </g>\n  <g class=\"char\" data-char-index=\"8\" data-char=\"t\" data-label=\"t\">\n    <path d=\"M 590,34 C 590,61 590,88 590,115\" />\n    <path d=\"M 578,58 L 608,57\" />\n  </g>\n  <g class=\"char\" data-char-index=\"9\" data-char=\"o\" data-label=\"o\">\n    <path d=\"M 630,78 C 619,78 611,87 611,99 C 611,111 619,120 630,120 C 641,120 649,111 649,99 C 649,87 641,78 630,78 Z\" />\n  </g>\n  <g class=\"char\" data-char-index=\"10\" data-char=\"p\" data-label=\"p\">\n    <path d=\"M 668,76 C 668,101 667,126 666,151\" />\n    <path d=\"M 668,76 C 679,76 689,84 689,97 C 689,110 679,118 667,118\" />\n  </g>\n  <g class=\"char\" data-char-index=\"11\" data-char=\"M\" data-label=\"M\">\n    <path d=\"M 808,35 C 808,62 806,89 804,116\" />\n    <path d=\"M 808,35 C 819,57 830,79 836,93\" />\n    <path d=\"M 836,93 C 842,79 853,57 864,35\" />\n    <path d=\"M 864,35 C 864,62 865,89 866,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"12\" data-char=\"r\" data-label=\"r\">\n    <path d=\"M 882,75 C 882,89 881,103 880,114\" />\n    <path d=\"M 882,86 C 888,77 896,75 903,75\" />\n  </g>\n  <g class=\"char\" data-char-index=\"13\" data-char=\".\" data-label=\".\">\n    <path d=\"M 915,111 A 2.5,2.5 0 1,1 915,116 A 2.5,2.5 0 1,1 915,111\" />\n  </g>\n  <g class=\"char\" data-char-index=\"14\" data-char=\"G\" data-label=\"G\">\n    <path d=\"M 1075,55 C 1063,41 1035,41 1026,62 C 1015,85 1015,111 1033,122 C 1049,131 1073,126 1078,103 L 1058,103\" />\n  </g>\n  <g class=\"char\" data-char-index=\"15\" data-char=\"a\" data-label=\"a\">\n    <path d=\"M 1113,75 C 1102,75 1094,84 1094,97 C 1094,109 1102,118 1113,118 C 1122,118 1127,110 1127,97\" />\n    <path d=\"M 1127,75 L 1127,118\" />\n    <path d=\"M 1127,118 C 1132,118 1137,105 1140,90\" />\n  </g>\n  <g class=\"char\" data-char-index=\"16\" data-char=\"i\" data-label=\"i\">\n    <path d=\"M 1140,90 C 1140,99 1140,108 1140,118\" />\n    <path d=\"M 1141,40 A 2,2 0 1,1 1141,44 A 2,2 0 1,1 1141,40\" />\n    <path d=\"M 1140,118 C 1148,118 1162,100 1170,75\" />\n  </g>\n  <g class=\"char\" data-char-index=\"17\" data-char=\"t\" data-label=\"t\">\n    <path d=\"M 1170,50 C 1170,72 1170,94 1170,116\" />\n    <path d=\"M 1158,72 L 1182,71\" />\n    <path d=\"M 1170,116 C 1178,116 1192,105 1203,93\" />\n  </g>\n  <g class=\"char\" data-char-index=\"18\" data-char=\"s\" data-label=\"s\">\n    <path d=\"M 1220,82 C 1211,82 1203,86 1203,93 C 1203,99 1210,102 1216,105 C 1223,108 1229,112 1229,119 C 1229,126 1222,131 1213,131 C 1205,131 1200,127 1198,122\" />\n    <path d=\"M 1213,119 C 1225,119 1238,80 1248,42\" />\n  </g>\n  <g class=\"char\" data-char-index=\"19\" data-char=\"k\" data-label=\"k\">\n    <path d=\"M 1248,42 C 1248,67 1247,92 1246,117\" />\n    <path d=\"M 1268,78 C 1261,78 1251,88 1247,95\" />\n    <path d=\"M 1249,95 C 1256,99 1263,106 1270,114\" />\n    <path d=\"M 1270,114 C 1276,114 1282,110 1288,106\" />\n  </g>\n  <g class=\"char\" data-char-index=\"20\" data-char=\"e\" data-label=\"e\">\n    <path d=\"M 1288,106 C 1297,106 1306,97 1306,88 C 1306,78 1297,78 1290,89 C 1285,99 1289,115 1299,115 C 1306,115 1311,111 1315,107\" />\n    <path d=\"M 1315,107 C 1320,107 1326,112 1332,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"21\" data-char=\"l\" data-label=\"l\">\n    <path d=\"M 1332,116 C 1330,83 1335,42 1340,42 C 1342,42 1341,72 1338,116\" />\n    <path d=\"M 1338,116 C 1345,116 1354,116 1362,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"22\" data-char=\"l\" data-label=\"l\">\n    <path d=\"M 1362,116 C 1360,83 1365,42 1370,42 C 1372,42 1371,72 1368,116\" />\n  </g>\n  <g class=\"char\" data-char-index=\"23\" data-char=\"f\" data-label=\"f\">\n    <path d=\"M 1468,100 C 1471,80 1476,44 1483,44 C 1486,44 1482,70 1476,110 C 1470,140 1466,155 1465,155\" />\n    <path d=\"M 1465,155 C 1469,135 1474,108 1482,98 C 1486,94 1491,94 1496,94\" />\n  </g>\n  <g class=\"char\" data-char-index=\"24\" data-char=\"r\" data-label=\"r\">\n    <path d=\"M 1496,94 C 1506,94 1514,88 1518,78\" />\n    <path d=\"M 1518,78 C 1518,92 1517,105 1516,115\" />\n    <path d=\"M 1518,87 C 1524,78 1531,76 1537,76\" />\n    <path d=\"M 1537,76 C 1542,76 1546,80 1550,86\" />\n  </g>\n  <g class=\"char\" data-char-index=\"25\" data-char=\"o\" data-label=\"o\">\n    <path d=\"M 1570,95 C 1570,83 1562,75 1552,75 C 1542,75 1534,83 1534,95 C 1534,107 1542,115 1552,115 C 1562,115 1570,107 1570,95 Z\" />\n    <path d=\"M 1566,80 C 1575,80 1585,82 1595,85\" />\n  </g>\n  <g class=\"char\" data-char-index=\"26\" data-char=\"m\" data-label=\"m\">\n    <path d=\"M 1595,85 C 1602,88 1606,94 1608,100\" />\n    <path d=\"M 1608,100 C 1608,105 1607,110 1606,115\" />\n    <path d=\"M 1608,88 C 1613,75 1622,75 1626,88 L 1626,115\" />\n    <path d=\"M 1626,88 C 1631,75 1640,75 1644,88 L 1644,115\" />\n  </g>\n</g>\n</svg>",
+    "native_style_generation_provider": "gemini",
+    "native_style_generation_model": "gemini-3.5-flash",
+    "force_single_line_layout": true,
+    "debug_guide_bands": [
+      {
+        "line": 0,
+        "top_y": 24.0,
+        "mid_y": 66.0,
+        "bottom_y": 108.0
+      }
+    ],
+    "char_ranges": [
+      {
+        "index": 0,
+        "ch": "A",
+        "label": "A",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "index": 2,
+        "ch": "M",
+        "label": "M",
+        "start": 3,
+        "end": 6
+      },
+      {
+        "index": 3,
+        "ch": "O",
+        "label": "O",
+        "start": 7,
+        "end": 7
+      },
+      {
+        "index": 4,
+        "ch": "V",
+        "label": "V",
+        "start": 8,
+        "end": 9
+      },
+      {
+        "index": 5,
+        "ch": "E",
+        "label": "E",
+        "start": 10,
+        "end": 13
+      },
+      {
+        "index": 7,
+        "ch": "t",
+        "label": "t",
+        "start": 14,
+        "end": 15
+      },
+      {
+        "index": 8,
+        "ch": "o",
+        "label": "o",
+        "start": 16,
+        "end": 16
+      },
+      {
+        "index": 10,
+        "ch": "s",
+        "label": "s",
+        "start": 17,
+        "end": 17
+      },
+      {
+        "index": 11,
+        "ch": "t",
+        "label": "t",
+        "start": 18,
+        "end": 19
+      },
+      {
+        "index": 12,
+        "ch": "o",
+        "label": "o",
+        "start": 20,
+        "end": 20
+      },
+      {
+        "index": 13,
+        "ch": "p",
+        "label": "p",
+        "start": 21,
+        "end": 22
+      },
+      {
+        "index": 15,
+        "ch": "M",
+        "label": "M",
+        "start": 23,
+        "end": 26
+      },
+      {
+        "index": 16,
+        "ch": "r",
+        "label": "r",
+        "start": 27,
+        "end": 28
+      },
+      {
+        "index": 17,
+        "ch": ".",
+        "label": ".",
+        "start": 29,
+        "end": 29
+      },
+      {
+        "index": 19,
+        "ch": "G",
+        "label": "G",
+        "start": 30,
+        "end": 30
+      },
+      {
+        "index": 20,
+        "ch": "a",
+        "label": "a",
+        "start": 31,
+        "end": 33
+      },
+      {
+        "index": 21,
+        "ch": "i",
+        "label": "i",
+        "start": 34,
+        "end": 36
+      },
+      {
+        "index": 22,
+        "ch": "t",
+        "label": "t",
+        "start": 37,
+        "end": 39
+      },
+      {
+        "index": 23,
+        "ch": "s",
+        "label": "s",
+        "start": 40,
+        "end": 41
+      },
+      {
+        "index": 24,
+        "ch": "k",
+        "label": "k",
+        "start": 42,
+        "end": 45
+      },
+      {
+        "index": 25,
+        "ch": "e",
+        "label": "e",
+        "start": 46,
+        "end": 47
+      },
+      {
+        "index": 26,
+        "ch": "l",
+        "label": "l",
+        "start": 48,
+        "end": 49
+      },
+      {
+        "index": 27,
+        "ch": "l",
+        "label": "l",
+        "start": 50,
+        "end": 50
+      },
+      {
+        "index": 29,
+        "ch": "f",
+        "label": "f",
+        "start": 51,
+        "end": 52
+      },
+      {
+        "index": 30,
+        "ch": "r",
+        "label": "r",
+        "start": 53,
+        "end": 56
+      },
+      {
+        "index": 31,
+        "ch": "o",
+        "label": "o",
+        "start": 57,
+        "end": 58
+      },
+      {
+        "index": 32,
+        "ch": "m",
+        "label": "m",
+        "start": 59,
+        "end": 62
+      }
+    ],
+    "debug_char_boxes_px": [
+      {
+        "index": 0,
+        "line": 0,
+        "label": "A",
+        "x0": 28.0,
+        "x1": 50.0,
+        "y0": 38.0,
+        "y1": 110.0
+      },
+      {
+        "index": 2,
+        "line": 0,
+        "label": "M",
+        "x0": 113.5,
+        "x1": 167.0,
+        "y0": 40.0,
+        "y1": 108.0
+      },
+      {
+        "index": 3,
+        "line": 0,
+        "label": "O",
+        "x0": 183.0,
+        "x1": 241.0,
+        "y0": 38.0,
+        "y1": 110.0
+      },
+      {
+        "index": 4,
+        "line": 0,
+        "label": "V",
+        "x0": 266.0,
+        "x1": 298.0,
+        "y0": 38.0,
+        "y1": 108.0
+      },
+      {
+        "index": 5,
+        "line": 0,
+        "label": "E",
+        "x0": 316.0,
+        "x1": 355.0,
+        "y0": 35.31999999999999,
+        "y1": 108.0
+      },
+      {
+        "index": 7,
+        "line": 0,
+        "label": "t",
+        "x0": 402.0,
+        "x1": 432.0,
+        "y0": 25.0,
+        "y1": 106.00000000000001
+      },
+      {
+        "index": 8,
+        "line": 0,
+        "label": "o",
+        "x0": 435.99999999999994,
+        "x1": 474.0,
+        "y0": 68.0,
+        "y1": 110.0
+      },
+      {
+        "index": 10,
+        "line": 0,
+        "label": "s",
+        "x0": 528.0,
+        "x1": 559.0,
+        "y0": 68.0,
+        "y1": 115.99999999999999
+      },
+      {
+        "index": 11,
+        "line": 0,
+        "label": "t",
+        "x0": 568.0,
+        "x1": 598.0,
+        "y0": 24.0,
+        "y1": 104.99999999999999
+      },
+      {
+        "index": 12,
+        "line": 0,
+        "label": "o",
+        "x0": 601.0,
+        "x1": 639.0,
+        "y0": 68.0,
+        "y1": 110.0
+      },
+      {
+        "index": 13,
+        "line": 0,
+        "label": "p",
+        "x0": 657.0,
+        "x1": 679.0,
+        "y0": 66.0,
+        "y1": 141.0
+      },
+      {
+        "index": 15,
+        "line": 0,
+        "label": "M",
+        "x0": 796.0,
+        "x1": 855.0,
+        "y0": 25.0,
+        "y1": 106.00000000000001
+      },
+      {
+        "index": 16,
+        "line": 0,
+        "label": "r",
+        "x0": 871.0000000000001,
+        "x1": 893.0,
+        "y0": 65.0,
+        "y1": 104.0
+      },
+      {
+        "index": 17,
+        "line": 0,
+        "label": ".",
+        "x0": 902.5000000000001,
+        "x1": 907.5,
+        "y0": 101.0,
+        "y1": 106.00000000000001
+      },
+      {
+        "index": 19,
+        "line": 0,
+        "label": "G",
+        "x0": 1008.465087890625,
+        "x1": 1068.0,
+        "y0": 35.250244140625,
+        "y1": 116.2138671875
+      },
+      {
+        "index": 20,
+        "line": 0,
+        "label": "a",
+        "x0": 1084.0,
+        "x1": 1130.0,
+        "y0": 65.0,
+        "y1": 108.0
+      },
+      {
+        "index": 21,
+        "line": 0,
+        "label": "i",
+        "x0": 1130.0,
+        "x1": 1161.0,
+        "y0": 30.0,
+        "y1": 108.0
+      },
+      {
+        "index": 22,
+        "line": 0,
+        "label": "t",
+        "x0": 1161.0,
+        "x1": 1206.0,
+        "y0": 40.0,
+        "y1": 106.00000000000001
+      },
+      {
+        "index": 23,
+        "line": 0,
+        "label": "s",
+        "x0": 1206.0,
+        "x1": 1256.0,
+        "y0": 32.0,
+        "y1": 121.0
+      },
+      {
+        "index": 24,
+        "line": 0,
+        "label": "k",
+        "x0": 1256.0,
+        "x1": 1297.0,
+        "y0": 32.0,
+        "y1": 107.0
+      },
+      {
+        "index": 25,
+        "line": 0,
+        "label": "e",
+        "x0": 1297.0,
+        "x1": 1341.142333984375,
+        "y0": 70.625,
+        "y1": 106.00000000000001
+      },
+      {
+        "index": 26,
+        "line": 0,
+        "label": "l",
+        "x0": 1345.443115234375,
+        "x1": 1371.142333984375,
+        "y0": 32.0,
+        "y1": 106.00000000000001
+      },
+      {
+        "index": 29,
+        "line": 0,
+        "label": "f",
+        "x0": 1474.142333984375,
+        "x1": 1505.142333984375,
+        "y0": 34.0,
+        "y1": 145.0
+      },
+      {
+        "index": 30,
+        "line": 0,
+        "label": "r",
+        "x0": 1505.142333984375,
+        "x1": 1559.142333984375,
+        "y0": 66.0,
+        "y1": 104.99999999999999
+      },
+      {
+        "index": 31,
+        "line": 0,
+        "label": "o",
+        "x0": 1559.142333984375,
+        "x1": 1620.142333984375,
+        "y0": 65.0,
+        "y1": 104.99999999999999
+      },
+      {
+        "index": 32,
+        "line": 0,
+        "label": "m",
+        "x0": 1620.142333984375,
+        "x1": 1669.142333984375,
+        "y0": 68.25,
+        "y1": 104.99999999999999
+      }
+    ],
+    "native_original_font_size": 60.0,
+    "native_original_letter_spacing": 1.0,
+    "native_svg_char_elements": [
+      {
+        "char_index": 0,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 50,48 C 45,72 38,96 32,120",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 50,48 C 55,72 61,96 66,120",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 38,96 L 60,95",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 1,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 125,52 C 124,74 123,96 122,118",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 125,52 C 136,75 146,96 152,109",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 152,109 C 158,91 166,70 174,50",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 174,50 C 176,72 178,94 180,116",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 2,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 222,48 C 205,48 193,64 193,84 C 193,104 205,120 222,120 C 239,120 251,104 251,84 C 251,64 239,48 222,48 Z",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 3,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 268,48 C 273,72 279,96 284,118",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 308,48 C 300,72 292,96 284,118",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 4,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 330,47 C 330,71 330,95 330,118",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 330,47 C 342,47 353,46 364,45",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 330,82 C 340,82 349,82 357,81",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 330,118 C 342,118 354,117 365,116",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 5,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 425,35 C 425,62 425,89 425,116",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 412,62 L 442,61",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 6,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 465,78 C 454,78 446,87 446,99 C 446,111 454,120 465,120 C 476,120 484,111 484,99 C 484,87 476,78 465,78 Z",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 7,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 560,78 C 551,78 543,82 543,89 C 543,95 550,98 556,101 C 563,104 569,108 569,115 C 569,122 562,126 553,126 C 545,126 540,123 538,118",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 8,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 590,34 C 590,61 590,88 590,115",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 578,58 L 608,57",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 9,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 630,78 C 619,78 611,87 611,99 C 611,111 619,120 630,120 C 641,120 649,111 649,99 C 649,87 641,78 630,78 Z",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 10,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 668,76 C 668,101 667,126 666,151",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 668,76 C 679,76 689,84 689,97 C 689,110 679,118 667,118",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 11,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 808,35 C 808,62 806,89 804,116",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 808,35 C 819,57 830,79 836,93",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 836,93 C 842,79 853,57 864,35",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 864,35 C 864,62 865,89 866,116",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 12,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 882,75 C 882,89 881,103 880,114",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 882,86 C 888,77 896,75 903,75",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 13,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 915,111 A 2.5,2.5 0 1,1 915,116 A 2.5,2.5 0 1,1 915,111",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 14,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1075,55 C 1063,41 1035,41 1026,62 C 1015,85 1015,111 1033,122 C 1049,131 1073,126 1078,103 L 1058,103",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 15,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1113,75 C 1102,75 1094,84 1094,97 C 1094,109 1102,118 1113,118 C 1122,118 1127,110 1127,97",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1127,75 L 1127,118",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1127,118 C 1132,118 1137,105 1140,90",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 16,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1140,90 C 1140,99 1140,108 1140,118",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1141,40 A 2,2 0 1,1 1141,44 A 2,2 0 1,1 1141,40",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1140,118 C 1148,118 1162,100 1170,75",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 17,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1170,50 C 1170,72 1170,94 1170,116",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1158,72 L 1182,71",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1170,116 C 1178,116 1192,105 1203,93",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 18,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1220,82 C 1211,82 1203,86 1203,93 C 1203,99 1210,102 1216,105 C 1223,108 1229,112 1229,119 C 1229,126 1222,131 1213,131 C 1205,131 1200,127 1198,122",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1213,119 C 1225,119 1238,80 1248,42",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 19,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1248,42 C 1248,67 1247,92 1246,117",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1268,78 C 1261,78 1251,88 1247,95",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1249,95 C 1256,99 1263,106 1270,114",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1270,114 C 1276,114 1282,110 1288,106",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 20,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1288,106 C 1297,106 1306,97 1306,88 C 1306,78 1297,78 1290,89 C 1285,99 1289,115 1299,115 C 1306,115 1311,111 1315,107",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1315,107 C 1320,107 1326,112 1332,116",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 21,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1332,116 C 1330,83 1335,42 1340,42 C 1342,42 1341,72 1338,116",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1338,116 C 1345,116 1354,116 1362,116",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 22,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1362,116 C 1360,83 1365,42 1370,42 C 1372,42 1371,72 1368,116",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 23,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1468,100 C 1471,80 1476,44 1483,44 C 1486,44 1482,70 1476,110 C 1470,140 1466,155 1465,155",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1465,155 C 1469,135 1474,108 1482,98 C 1486,94 1491,94 1496,94",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 24,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1496,94 C 1506,94 1514,88 1518,78",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1518,78 C 1518,92 1517,105 1516,115",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1518,87 C 1524,78 1531,76 1537,76",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1537,76 C 1542,76 1546,80 1550,86",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 25,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1570,95 C 1570,83 1562,75 1552,75 C 1542,75 1534,83 1534,95 C 1534,107 1542,115 1552,115 C 1562,115 1570,107 1570,95 Z",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1566,80 C 1575,80 1585,82 1595,85",
+            "class": "handwriting char"
+          }
+        ]
+      },
+      {
+        "char_index": 26,
+        "elements": [
+          {
+            "type": "path",
+            "d": "M 1595,85 C 1602,88 1606,94 1608,100",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1608,100 C 1608,105 1607,110 1606,115",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1608,88 C 1613,75 1622,75 1626,88 L 1626,115",
+            "class": "handwriting char"
+          },
+          {
+            "type": "path",
+            "d": "M 1626,88 C 1631,75 1640,75 1644,88 L 1644,115",
+            "class": "handwriting char"
+          }
+        ]
+      }
+    ],
+    "native_svg_viewbox": [
+      0.0,
+      0.0,
+      1758.0,
+      180.0
+    ],
+    "native_svg_exact_geometry": false,
+    "native_svg_background_elements": [
+      {
+        "type": "rect",
+        "width": "100%",
+        "height": "100%",
+        "class": "paper-fill",
+        "fill": "#ffffff"
+      }
+    ],
+    "native_svg_defs": "<style>\n.handwriting {\n  --font-size: 60.0;\n  --letter-spacing: 1.00;\n  --word-spacing: 0.00;\n  --line-height: 0.80;\n  fill: none;\n  stroke: #000000;\n  stroke-width: 4.50;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transform: skewX(0.00deg);\n}\n.guideline {\n  --grid-cols: 220;\n  --grid-rows: 23;\n  stroke: #9fb7d5;\n  stroke-width: 1.20;\n  stroke-dasharray: 8 6;\n  fill: none;\n}\n</style>",
+    "context_source": "input_handwriting_image"
+  },
+  "canvas_width": 1600,
+  "canvas_height": 86
+}

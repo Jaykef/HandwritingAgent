@@ -1,0 +1,338 @@
+{
+  "glyph_style": "gauntly",
+  "stroke_width": 4.5,
+  "letter_spacing": 1.0,
+  "font_size": 60.0,
+  "spacing": 10.0,
+  "spacing_estimated_from_boxes": null,
+  "speed": 10.0,
+  "text_color": "#000000",
+  "char_ranges": 27,
+  "preset_canvas": {
+    "width": 1600,
+    "height": 86
+  },
+  "char_boxes_px": [],
+  "char_boxes_grid": [],
+  "char_boxes_grid_space": {
+    "cols": 800,
+    "rows": 60
+  },
+  "context_topology_chars": 0,
+  "context_sample_chars": 0,
+  "alphabet_bank_chars": 87,
+  "alphabet_bank_text": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 . , ; : ! ? ' \" ( ) [ ] { } - _ / \\ @ # & % + = *",
+  "alphabet_bank_canvas": {
+    "width": 1112,
+    "height": 430
+  },
+  "alphabet_bank_grid_space": {
+    "cols": 556,
+    "rows": 300
+  },
+  "alphabet_bank_source": "external",
+  "character_bank_type": "glyph_bank",
+  "phrase_bank_source": "none",
+  "context_cols": 800,
+  "context_rows": 60,
+  "max_strokes_per_char": 150,
+  "max_points_per_stroke": 200,
+  "source": "input_handwriting_image",
+  "source_text": "A MOVE to stop Mr. Gaitskell from",
+  "target_text": "A MOVE to stop Mr. Gaitskell from",
+  "font_source_png_path": "/Users/jawardsesay/Desktop/Professor-AI-Feynman/HandwritingAgent/results/generated-2026-06-28/generated-092840-436884/context/context_generated-092840-436884_font_source.png",
+  "font_source_size": {
+    "width": 1600,
+    "height": 86
+  },
+  "edit_box_space": "source_px",
+  "font_source_char_boxes": [
+    {
+      "index": 0,
+      "i": 0,
+      "ch": "A",
+      "x0": 28.0,
+      "x1": 50.0,
+      "y0": 38.0,
+      "y1": 110.0,
+      "line": 0
+    },
+    {
+      "index": 2,
+      "i": 2,
+      "ch": "M",
+      "x0": 113.5,
+      "x1": 167.0,
+      "y0": 40.0,
+      "y1": 108.0,
+      "line": 0
+    },
+    {
+      "index": 3,
+      "i": 3,
+      "ch": "O",
+      "x0": 183.0,
+      "x1": 241.0,
+      "y0": 38.0,
+      "y1": 110.0,
+      "line": 0
+    },
+    {
+      "index": 4,
+      "i": 4,
+      "ch": "V",
+      "x0": 266.0,
+      "x1": 298.0,
+      "y0": 38.0,
+      "y1": 108.0,
+      "line": 0
+    },
+    {
+      "index": 5,
+      "i": 5,
+      "ch": "E",
+      "x0": 316.0,
+      "x1": 355.0,
+      "y0": 35.3,
+      "y1": 108.0,
+      "line": 0
+    },
+    {
+      "index": 7,
+      "i": 7,
+      "ch": "t",
+      "x0": 402.0,
+      "x1": 432.0,
+      "y0": 25.0,
+      "y1": 106.0,
+      "line": 0
+    },
+    {
+      "index": 8,
+      "i": 8,
+      "ch": "o",
+      "x0": 436.0,
+      "x1": 474.0,
+      "y0": 68.0,
+      "y1": 110.0,
+      "line": 0
+    },
+    {
+      "index": 10,
+      "i": 10,
+      "ch": "s",
+      "x0": 528.0,
+      "x1": 559.0,
+      "y0": 68.0,
+      "y1": 116.0,
+      "line": 0
+    },
+    {
+      "index": 11,
+      "i": 11,
+      "ch": "t",
+      "x0": 568.0,
+      "x1": 598.0,
+      "y0": 24.0,
+      "y1": 105.0,
+      "line": 0
+    },
+    {
+      "index": 12,
+      "i": 12,
+      "ch": "o",
+      "x0": 601.0,
+      "x1": 639.0,
+      "y0": 68.0,
+      "y1": 110.0,
+      "line": 0
+    },
+    {
+      "index": 13,
+      "i": 13,
+      "ch": "p",
+      "x0": 657.0,
+      "x1": 679.0,
+      "y0": 66.0,
+      "y1": 141.0,
+      "line": 0
+    },
+    {
+      "index": 15,
+      "i": 15,
+      "ch": "M",
+      "x0": 796.0,
+      "x1": 855.0,
+      "y0": 25.0,
+      "y1": 106.0,
+      "line": 0
+    },
+    {
+      "index": 16,
+      "i": 16,
+      "ch": "r",
+      "x0": 871.0,
+      "x1": 893.0,
+      "y0": 65.0,
+      "y1": 104.0,
+      "line": 0
+    },
+    {
+      "index": 17,
+      "i": 17,
+      "ch": ".",
+      "x0": 902.5,
+      "x1": 907.5,
+      "y0": 101.0,
+      "y1": 106.0,
+      "line": 0
+    },
+    {
+      "index": 19,
+      "i": 19,
+      "ch": "G",
+      "x0": 1008.5,
+      "x1": 1068.0,
+      "y0": 35.3,
+      "y1": 116.2,
+      "line": 0
+    },
+    {
+      "index": 20,
+      "i": 20,
+      "ch": "a",
+      "x0": 1084.0,
+      "x1": 1130.0,
+      "y0": 65.0,
+      "y1": 108.0,
+      "line": 0
+    },
+    {
+      "index": 21,
+      "i": 21,
+      "ch": "i",
+      "x0": 1130.0,
+      "x1": 1161.0,
+      "y0": 30.0,
+      "y1": 108.0,
+      "line": 0
+    },
+    {
+      "index": 22,
+      "i": 22,
+      "ch": "t",
+      "x0": 1161.0,
+      "x1": 1206.0,
+      "y0": 40.0,
+      "y1": 106.0,
+      "line": 0
+    },
+    {
+      "index": 23,
+      "i": 23,
+      "ch": "s",
+      "x0": 1206.0,
+      "x1": 1256.0,
+      "y0": 32.0,
+      "y1": 121.0,
+      "line": 0
+    },
+    {
+      "index": 24,
+      "i": 24,
+      "ch": "k",
+      "x0": 1256.0,
+      "x1": 1297.0,
+      "y0": 32.0,
+      "y1": 107.0,
+      "line": 0
+    },
+    {
+      "index": 25,
+      "i": 25,
+      "ch": "e",
+      "x0": 1297.0,
+      "x1": 1341.1,
+      "y0": 70.6,
+      "y1": 106.0,
+      "line": 0
+    },
+    {
+      "index": 26,
+      "i": 26,
+      "ch": "l",
+      "x0": 1345.4,
+      "x1": 1371.1,
+      "y0": 32.0,
+      "y1": 106.0,
+      "line": 0
+    },
+    {
+      "index": 29,
+      "i": 29,
+      "ch": "f",
+      "x0": 1474.1,
+      "x1": 1505.1,
+      "y0": 34.0,
+      "y1": 145.0,
+      "line": 0
+    },
+    {
+      "index": 30,
+      "i": 30,
+      "ch": "r",
+      "x0": 1505.1,
+      "x1": 1559.1,
+      "y0": 66.0,
+      "y1": 105.0,
+      "line": 0
+    },
+    {
+      "index": 31,
+      "i": 31,
+      "ch": "o",
+      "x0": 1559.1,
+      "x1": 1620.1,
+      "y0": 65.0,
+      "y1": 105.0,
+      "line": 0
+    },
+    {
+      "index": 32,
+      "i": 32,
+      "ch": "m",
+      "x0": 1620.1,
+      "x1": 1669.1,
+      "y0": 68.2,
+      "y1": 105.0,
+      "line": 0
+    }
+  ],
+  "glyph_bank_order": [
+    "A",
+    "E",
+    "G",
+    "M",
+    "O",
+    "V",
+    "a",
+    "e",
+    "f",
+    "i",
+    "k",
+    "l",
+    "m",
+    "o",
+    "p",
+    "r",
+    "s",
+    "t",
+    "."
+  ],
+  "image_text": "A MOVE to stop Mr. Gaitskell from",
+  "source_converted_svg_saved": false,
+  "ocr_model": "provided_text_local_trace",
+  "generation_mode": "native_style_adaptation_llm",
+  "native_style_backbone": "local_trace",
+  "native_style_policy": "local_trace_no_llm_classification"
+}

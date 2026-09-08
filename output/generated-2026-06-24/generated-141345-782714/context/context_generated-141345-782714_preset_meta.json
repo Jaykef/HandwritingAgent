@@ -1,0 +1,70 @@
+{
+  "glyph_style": "gauntly",
+  "stroke_width": 5.5,
+  "letter_spacing": 1.0,
+  "font_size": 60.0,
+  "spacing": 10.0,
+  "spacing_estimated_from_boxes": null,
+  "speed": 10.0,
+  "text_color": "#000000",
+  "char_ranges": 1,
+  "preset_canvas": {
+    "width": 1600,
+    "height": 550
+  },
+  "char_boxes_px": [],
+  "char_boxes_grid": [],
+  "char_boxes_grid_space": {
+    "cols": 800,
+    "rows": 275
+  },
+  "context_topology_chars": 0,
+  "context_sample_chars": 0,
+  "alphabet_bank_chars": 87,
+  "alphabet_bank_text": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 . , ; : ! ? ' \" ( ) [ ] { } - _ / \\ @ # & % + = *",
+  "alphabet_bank_canvas": {
+    "width": 1112,
+    "height": 600
+  },
+  "alphabet_bank_grid_space": {
+    "cols": 556,
+    "rows": 300
+  },
+  "alphabet_bank_source": "external",
+  "character_bank_type": "glyph_bank",
+  "phrase_bank_source": "none",
+  "context_cols": 800,
+  "context_rows": 275,
+  "max_strokes_per_char": 150,
+  "max_points_per_stroke": 200,
+  "source": "input_handwriting_image",
+  "source_text": "•",
+  "target_text": "•",
+  "font_source_png_path": "/Users/jawardsesay/Desktop/Professor-AI-Feynman/HandwritingAgent/results/generated-2026-06-24/generated-141345-782714/context/context_generated-141345-782714_font_source.png",
+  "font_source_size": {
+    "width": 1600,
+    "height": 550
+  },
+  "edit_box_space": "source_px",
+  "font_source_char_boxes": [
+    {
+      "index": 0,
+      "i": 0,
+      "ch": "•",
+      "x0": 207.0,
+      "x1": 232.0,
+      "y0": 92.0,
+      "y1": 135.0,
+      "line": 0
+    }
+  ],
+  "glyph_bank_order": [
+    "•"
+  ],
+  "image_text": "•",
+  "source_converted_svg_saved": false,
+  "ocr_model": "provided_text_local_trace",
+  "generation_mode": "native_style_adaptation_llm",
+  "native_style_backbone": "local_trace",
+  "native_style_policy": "local_trace_no_llm_classification"
+}
