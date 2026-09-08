@@ -1,0 +1,12 @@
+<preset_font_reference source="image_extract" format="compact_grid">
+<meta glyph_style="gauntly" stroke_width="3.50" letter_spacing="1.00" font_size="60.0" spacing="10.00" speed="10.00" text_color="#000000" />
+<text>•</text>
+<char_boxes frame="px">
+</char_boxes>
+<char_boxes_grid frame="grid" x="1..512" y="1..126">
+</char_boxes_grid>
+<char_topology frame="grid" x="1..512" y="1..126">
+</char_topology>
+<char_samples frame="grid" x="1..512" y="1..126">
+</char_samples>
+<glyph_bank frame="grid" x="1..512" y="1..126" source_text="" /></preset_font_reference>
