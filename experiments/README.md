@@ -17,7 +17,7 @@ Supporting baseline utilities are available under `experiments/methods/`. Existi
 
 ### Ablation
 
-The ablation script (ablation.py) evaluates the effect of reasoning on synthesis. 
+The ablation script ([`ablation.py`](experiments/ablations/ablation.py)) evaluates the effect of reasoning on synthesis. 
 ```bash
 # Reasoning-free ablation over the IAM-LINES evaluation subset.
 python3 hwagent.py --ablation --subject iam_lines \
