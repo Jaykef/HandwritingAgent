@@ -114,7 +114,7 @@ We recommend running experiments in Google Colab since some evaluations require 
 - [CROHME 2014](https://huggingface.co/datasets/Kitajiang/test2_CROHME2014) for mathematical expressions in RQ3
 - [EDU-CHEMC](https://drive.google.com/drive/folders/1e6BVAYWY386B6o1bncb1PC2z9BdMqjiR) and curated [Physics 311](http://spiff.rit.edu/classes/phys311.old/phys311.html) lecture notes for science expressions in RQ3
 
-Supporting baseline utilities are available under `experiments/methods/`. Existing aggregate results are stored in `experiments/results/`.
+Results are stored in `experiments/results/`.
 
 ### Ablation
 
@@ -155,7 +155,6 @@ experiments/
   Experiment-1/        IAM word/line handwriting imitation
   Experiment-2/        Multilingual handwriting synthesis
   Experiment-3/        Math, chemistry, and physics generation
-  methods/             Supporting baseline generation utilities
   ablations/           Script and data for ablation on reasoning
   data/                Dataset preparation files and fixed subsets
 assets/fonts/          Local handwriting and math font assets
