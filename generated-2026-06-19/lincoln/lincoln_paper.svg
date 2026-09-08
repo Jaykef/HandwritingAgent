@@ -1,0 +1,104 @@
+<svg width="1294" height="180" viewBox="0 0 1294 180" data-native-base-font-size="60" data-native-base-letter-spacing="1" data-native-base-word-spacing="0" style="background-color: #ceb690" data-native-stroke-width="3.5" data-native-paper-bg="#ceb690" data-source-base-font-size="60" data-source-base-letter-spacing="1" data-source-base-word-spacing="0" data-source-stroke-width="3.5">
+<style>
+.handwriting {
+  --font-size: 60.0;
+  --letter-spacing: 0.00;
+  --word-spacing: 30.00;
+  --line-height: 0.80;
+  fill: none;
+  stroke: #484b52;
+  stroke-width: 3.50;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: skewX(-14.00deg);
+}
+.guideline {
+  --grid-cols: 162;
+  --grid-rows: 23;
+  stroke: #9fb7d5;
+  stroke-width: 1.20;
+  stroke-dasharray: 8 6;
+  fill: none;
+}
+</style>
+<g class="handwriting">
+  
+  <g class="char" data-char-index="0" data-char="T" data-label="T" data-native-base-transform="">
+    <path d="M 60 45 C 75 42, 95 44, 110 46" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+    <path d="M 85 45 C 80 65, 75 85, 75 95 C 75 100, 85 100, 95 95" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="1" data-char="h" data-label="h" data-native-base-transform="">
+    <path d="M 95 95 C 135 80, 120 45, 120 45 C 115 65, 110 85, 110 95 C 110 95, 115 80, 125 80 C 135 80, 135 90, 135 95 C 135 98, 140 98, 145 95" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="2" data-char="e" data-label="e" data-native-base-transform="">
+    <path d="M 145 95 C 155 85, 160 80, 155 80 C 150 80, 145 90, 150 95 C 155 98, 165 95, 175 92" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+
+  
+  <g class="char" data-char-index="4" data-char="p" data-label="p" data-native-base-transform="">
+    <path d="M 215 95 C 225 80, 235 60, 235 60 C 230 80, 220 110, 215 125" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+    <path d="M 222 95 C 230 85, 240 85, 245 90 C 250 95, 240 100, 230 95 C 235 95, 245 95, 255 92" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="5" data-char="u" data-label="u" data-native-base-transform="">
+    <path d="M 255 92 C 265 82, 260 95, 265 95 C 275 85, 275 95, 280 95 C 285 95, 290 92, 295 90" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="6" data-char="r" data-label="r" data-native-base-transform="">
+    <path d="M 295 90 C 300 80, 310 85, 305 95 C 310 95, 315 92, 320 90" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="7" data-char="s" data-label="s" data-native-base-transform="">
+    <path d="M 320 90 C 325 80, 335 80, 335 90 C 335 98, 325 98, 330 95 C 335 95, 345 92, 350 90" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="8" data-char="u" data-label="u" data-native-base-transform="">
+    <path d="M 350 90 C 360 80, 355 95, 360 95 C 370 85, 370 95, 375 95 C 380 95, 385 92, 390 90" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="9" data-char="i" data-label="i" data-native-base-transform="">
+    <path d="M 390 90 C 395 80, 395 95, 400 95 C 405 95, 410 92, 415 90" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+    <circle cx="395" cy="72" r="1.5" fill="#484b52" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="10" data-char="t" data-label="t" data-native-base-transform="">
+    <path d="M 415 90 C 420 70, 425 50, 425 50 C 420 70, 415 90, 420 95 C 425 98, 435 95, 445 92" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+    <path d="M 410 75 C 425 75, 435 75, 440 75" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+
+  
+  <g class="char" data-char-index="12" data-char="o" data-label="o" data-native-base-transform="">
+    <path d="M 490 85 C 485 80, 470 85, 470 90 C 470 95, 480 95, 485 90 C 490 85, 485 85, 490 85 C 495 85, 500 82, 505 80" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="13" data-char="f" data-label="f" data-native-base-transform="">
+    <path d="M 505 80 C 545 40, 520 40, 520 40 C 515 60, 505 100, 500 120 C 495 140, 460 120, 515 95 C 520 95, 530 92, 540 90" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+
+  
+  <g class="char" data-char-index="15" data-char="h" data-label="h" data-native-base-transform="">
+    <path d="M 580 95 C 590 80, 605 45, 605 45 C 600 65, 595 85, 595 95 C 595 95, 600 80, 610 80 C 620 80, 620 90, 620 95 C 620 98, 625 98, 630 95" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="16" data-char="a" data-label="a" data-native-base-transform="">
+    <path d="M 630 95 C 635 85, 645 80, 650 85 C 655 90, 650 95, 640 95 C 635 95, 635 90, 645 90 C 655 90, 650 95, 655 95 C 660 95, 665 92, 670 90" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="17" data-char="p" data-label="p" data-native-base-transform="">
+    <path d="M 670 90 C 680 75, 690 55, 690 55 C 685 75, 675 105, 670 120" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+    <path d="M 677 90 C 685 80, 695 80, 700 85 C 705 90, 695 95, 685 90 C 690 90, 700 90, 710 87" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="18" data-char="p" data-label="p" data-native-base-transform="">
+    <path d="M 710 87 C 720 72, 730 52, 730 52 C 725 72, 715 102, 710 117" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+    <path d="M 717 87 C 725 77, 735 77, 740 82 C 745 87, 735 92, 725 87 C 730 87, 740 87, 750 84" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="19" data-char="i" data-label="i" data-native-base-transform="">
+    <path d="M 750 84 C 755 74, 755 89, 760 89 C 765 89, 770 86, 775 84" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+    <circle cx="755" cy="66" r="1.5" fill="#484b52" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="20" data-char="n" data-label="n" data-native-base-transform="">
+    <path d="M 775 84 C 780 74, 785 84, 785 89 C 785 89, 790 74, 800 74 C 805 74, 805 84, 805 89 C 805 92, 810 92, 815 89" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="21" data-char="e" data-label="e" data-native-base-transform="">
+    <path d="M 815 89 C 825 79, 830 74, 825 74 C 820 74, 815 84, 820 89 C 825 92, 835 89, 845 86" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="22" data-char="s" data-label="s" data-native-base-transform="">
+    <path d="M 845 86 C 850 76, 860 76, 860 86 C 860 94, 850 94, 855 91 C 860 91, 870 88, 875 86" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+  <g class="char" data-char-index="23" data-char="s" data-label="s" data-native-base-transform="">
+    <path d="M 875 86 C 880 76, 890 76, 890 86 C 890 94, 880 94, 885 91 C 890 91, 900 88, 905 86" fill="none" stroke="#484b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: 3.5" />
+  </g>
+
+</g>
+</svg>
