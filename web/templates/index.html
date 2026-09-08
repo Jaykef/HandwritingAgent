@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HandwritingAgent Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v=static_version) }}" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>HandwritingAgent: Language-Driven Handwriting Synthesis in Scalable Vector Space</h1>
+          <p class="paper-meta">
+            <span>Jaward Sesay, Yue Yu, and Börje F. Karlsson</span>
+            <a href="https://arxiv.org/abs/2606.18788" target="_blank" rel="noopener noreferrer">Paper</a>
+            <a href="https://github.com/Jaykef/HandwritingAgent" target="_blank" rel="noopener noreferrer">Code</a>
+          </p>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="controls">
+          <section id="panel-generate">
+            <h3>Text-to-Handwriting</h3>
+            <label>Prompt
+              <textarea id="generateText" rows="5" placeholder="Type text to synthesize as handwriting."></textarea>
+            </label>
+            <label id="styleTextField" class="hidden">Style Text
+              <input id="styleText" type="text" value="Einstein" />
+            </label>
+
+            <div class="interaction-mode-tabs" role="radiogroup" aria-label="Generation interaction mode">
+              <label class="interaction-mode-pill">
+                <input id="interactionModeNonConversational" type="radio" name="interactionMode" value="non_conversational" checked />
+                <span>Non-conversational</span>
+              </label>
+              <label class="interaction-mode-pill">
+                <input id="interactionModeConversational" type="radio" name="interactionMode" value="conversational" />
+                <span>Conversational</span>
+              </label>
+            </div>
+
+            <div id="generationNumericControls" class="inline-grid">
+              <label>Stroke Width
+                <input id="generateStrokeWidth" type="number" step="0.1" placeholder="Inherit" />
+              </label>
+              <label>Max Strokes Per Char
+                <input id="maxStrokesPerChar" type="number" min="1" max="512" step="1" value="150" />
+              </label>
+              <label>Max Points Per Stroke
+                <input id="maxPointsPerStroke" type="number" min="4" max="400" step="1" value="200" />
+              </label>
+              <label>Control Points
+                <input id="controlPoints" type="number" min="2" max="20" step="1" value="4" />
+              </label>
+              <label>Columns
+                <input id="contextCols" type="number" min="60" max="6000" step="1" value="180" />
+              </label>
+              <label>Rows
+                <input id="contextRows" type="number" min="60" max="4000" step="1" value="210" />
+              </label>
+            </div>
+          </section>
+
+          <div class="provider-card">
+            <div id="withLlmControls" class="provider-grid">
+              <label>Provider
+                <select id="providerName">
+                  <option value="openai" selected>OpenAI</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="anthropic">Anthropic</option>
+                </select>
+              </label>
+              <label>Model
+                <input id="providerModel" type="text" placeholder="leave empty to use provider default" />
+              </label>
+              <label>Thinking
+                <select id="thinkingEnabled">
+                  <option value="off">OFF</option>
+                  <option value="medium" selected>Medium</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="generationStyleControls" class="provider-grid">
+              <label>Letter Spacing
+                <input id="letterSpacing" type="number" min="-2" step="0.05" placeholder="Inherit" />
+              </label>
+              <label>Word Spacing
+                <input id="wordSpacing" type="number" min="0" step="0.05" placeholder="Inherit" />
+              </label>
+              <label>Line Height
+                <input id="lineHeight" type="number" min="0.1" step="0.05" placeholder="Inherit" />
+              </label>
+              <label>Skew X (deg)
+                <input id="skewX" type="number" min="-45" max="45" step="0.1" placeholder="Inherit" />
+              </label>
+              <label id="diagramModeField">Diagram
+                <select id="diagramMode">
+                  <option value="no" selected>No</option>
+                  <option value="yes">Yes</option>
+                </select>
+              </label>
+              <label>Font Size
+                <input id="fontSize" type="number" min="1" step="1" placeholder="Inherit" />
+              </label>
+              <label>Speed
+                <input id="generateSpeed" type="number" min="0.01" step="0.1" value="10" />
+              </label>
+              <div class="color-control-pair">
+                <label>Stroke Color <span id="strokeColorHex" style="font-weight:400;opacity:0.7;font-size:0.85em;">(#000000)</span>
+                  <input id="textColor" type="color" value="#000000" />
+                </label>
+                <label>Background Color <span id="paperBgHex" style="font-weight:400;opacity:0.7;font-size:0.85em;">(#ffffff)</span>
+                  <input id="paperBgColor" type="color" value="#ffffff" />
+                </label>
+              </div>
+            </div>
+
+          </div>
+            
+          <button id="generateButton" type="button">Generate Handwriting</button>
+        </section>
+
+        <section class="workspace">
+          <div id="sourceInputSourceTabs" class="tabs workspace-source-tabs" role="tablist" aria-label="Handwriting sample source">
+            <button id="sourceInputSourceImage" class="tab-btn active" type="button" aria-selected="true">Image</button>
+            <button id="sourceInputSourceCanvas" class="tab-btn" type="button" aria-selected="false">Canvas</button>
+            <button id="sourceInputSourceFont" class="tab-btn" type="button" aria-selected="false">Font</button>
+          </div>
+
+          <div id="myHandwritingInputCard" class="canvas-card hidden">
+            <div class="canvas-header">
+              <h3>Sample: Canvas Handwriting Style</h3>
+              <div class="replay-controls">
+                <button id="undoInputCanvasButton" type="button">Undo Stroke</button>
+                <button id="clearInputCanvasButton" type="button">Clear Canvas</button>
+              </div>
+            </div>
+            <canvas id="inputCanvas" width="1200" height="320" aria-label="Handwriting input canvas"></canvas>
+            <small id="inputCanvasInfo" class="hint">Draw a handwriting sample to adapt from. 0 strokes captured.</small>
+          </div>
+
+          <div id="imageHandwritingInputCard" class="canvas-card hidden">
+            <div class="canvas-header">
+              <h3>Sample: Image Handwriting Style</h3>
+            </div>
+            <input id="inputImageFile" type="file" accept="image/*" />
+            <small id="inputImageInfo" class="hint">Select a handwriting image.</small>
+            <div id="inputImagePreview" class="svg-preview hidden" aria-label="Handwriting image preview"></div>
+          </div>
+
+          <div id="fontHandwritingInputCard" class="canvas-card hidden">
+            <div class="canvas-header">
+              <h3>Sample: Font Handwriting Style</h3>
+              <label class="font-sample-select">Font
+                <select id="sampleFont">
+                  <option value="einstein" selected>Einstein</option>
+                  <option value="gauntly">Gauntly</option>
+                  <option value="darlington">Darlington</option>
+                  <option value="halimun">Halimun</option>
+                  <option value="pecita">Pecita</option>
+                  <option value="sujie">Sujie</option>
+                  <option value="hanyi_snow">Hanyi Snow Mountain</option>
+                </select>
+              </label>
+            </div>
+            <canvas id="fontSampleCanvas" width="1200" height="320" aria-label="Font handwriting sample canvas"></canvas>
+          </div>
+
+          <div id="outputCard" class="preview-card">
+            <div class="preview-header">
+              <h3>Synthesis: Agent Generated Handwriting</h3>
+              <div class="replay-controls">
+                <button id="replaySvgButton" type="button">Rewrite</button>
+                <label class="speed-inline">Speed
+                  <input id="replaySpeed" type="number" min="0.01" step="0.1" value="10" />
+                </label>
+                <button
+                  id="toggleOutputGridButton"
+                  class="icon-toggle hidden"
+                  type="button"
+                  title="Toggle output grid"
+                  aria-label="Toggle output grid"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                    <rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                    <line x1="5.33" y1="1.5" x2="5.33" y2="14.5" stroke="currentColor" stroke-width="1.1"/>
+                    <line x1="10.67" y1="1.5" x2="10.67" y2="14.5" stroke="currentColor" stroke-width="1.1"/>
+                    <line x1="1.5" y1="5.33" x2="14.5" y2="5.33" stroke="currentColor" stroke-width="1.1"/>
+                    <line x1="1.5" y1="10.67" x2="14.5" y2="10.67" stroke="currentColor" stroke-width="1.1"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="links" role="tablist" aria-label="Output data views">
+                <a id="linkSvg" data-output-view="svg" class="active" href="#" target="_blank" rel="noreferrer">SVG</a>
+                <a id="linkPng" data-output-view="png" href="#" target="_blank" rel="noreferrer">PNG</a>
+                <a id="linkRaw" data-output-view="raw" href="#" target="_blank" rel="noreferrer">LLM</a>
+                <a id="linkRawSvg" data-output-view="raw_svg" href="#" target="_blank" rel="noreferrer">Raw SVG</a>
+                <a id="linkDebug" data-output-view="debug" href="#" target="_blank" rel="noreferrer">Debug</a>
+                <a id="linkJson" data-output-view="json" href="#" target="_blank" rel="noreferrer">JSON</a>
+              </div>
+            </div>
+            <div class="output-preview-shell">
+              <div id="outputPreview" class="svg-preview" aria-label="Generated handwriting SVG preview"></div>
+              <button id="rawSvgEditSaveButton" class="raw-svg-edit-button hidden" type="button">Edit</button>
+            </div>
+          </div>
+
+
+        </section>
+
+        <aside class="history-panel">
+          <div class="history-panel-header">
+            <h3>Generated History</h3>
+            <button id="refreshHistoryButton" class="history-refresh-button" type="button">Refresh</button>
+          </div>
+          <div class="history-source-nav">
+            <button id="historySourcePrevious" class="history-source-nav-button" type="button" aria-label="Previous history sources" aria-controls="historySourceTabs">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 15 18 L 9 12 L 15 6"/></svg>
+            </button>
+            <div id="historySourceTabs" class="history-source-tabs" role="tablist" aria-label="Generated history source">
+              <button class="history-source-tab active" type="button" data-history-source="results" role="tab" aria-selected="true">Generated</button>
+              <button class="history-source-tab" type="button" data-history-source="iam_words" role="tab" aria-selected="false">IAM-WORDS</button>
+              <button class="history-source-tab" type="button" data-history-source="iam_lines" role="tab" aria-selected="false">IAM-LINES</button>
+              <button class="history-source-tab" type="button" data-history-source="chinese" role="tab" aria-selected="false">Chinese</button>
+              <button class="history-source-tab" type="button" data-history-source="math" role="tab" aria-selected="false">Math</button>
+              <button class="history-source-tab" type="button" data-history-source="physics" role="tab" aria-selected="false">Physics</button>
+              <button class="history-source-tab" type="button" data-history-source="chemistry" role="tab" aria-selected="false">Chemistry</button>
+            </div>
+            <button id="historySourceNext" class="history-source-nav-button" type="button" aria-label="Next history sources" aria-controls="historySourceTabs">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 9 6 L 15 12 L 9 18"/></svg>
+            </button>
+          </div>
+          <div id="generatedHistoryList" class="history-list" aria-label="Previously generated outputs"></div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js', v=static_version) }}"></script>
+  </body>
+</html>
