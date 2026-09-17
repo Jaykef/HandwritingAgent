@@ -1,6 +1,6 @@
 ## Experiments
 
-All experiments were done in one notebook: [`experiments/experiments.ipynb`](experiments/experiments.ipynb). The notebook contains the complete workflow from downloding and preprocessing data to evaluating generated samples using respective synthesis methods:
+All experiments were done in one notebook: [`experiments/experiments.ipynb`](experiments/experiments.ipynb). The notebook contains the complete workflow from downloading and preprocessing data to evaluating generated samples using respective synthesis methods:
 
 - Experiment 1: Evaluates the agent's synthesis capability on IAM-WORDS and IAM-LINES datasets.
 - Experiment 2: Multilingual synthesis evaluation on CASIA-HWDB dataset, with qualitative .
