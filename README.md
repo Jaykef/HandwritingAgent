@@ -116,11 +116,11 @@ Results are stored in `experiments/results/`.
 
 The ablation script ([`ablation.py`](experiments/ablations/ablation.py)) evaluates the effect of reasoning on synthesis. 
 ```bash
-# Reasoning-free ablation over the IAM-LINES evaluation subset.
+# With little to no reasoning.
 python3 hwagent.py --ablation --subject iam_lines \
   --provider openai --model gpt-5.6-sol --thinking none --range 0-249
 
-# Generate one IAM-WORDS sample for a reasoning-enabled ablation.
+# With reasoning
 python3 hwagent.py --ablation --subject iam_words \
   --provider openai --model gpt-5.6-sol --thinking high --sample 0
 ```
