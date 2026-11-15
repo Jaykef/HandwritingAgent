@@ -17,7 +17,13 @@ python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
 ```
 
-Configure at least one provider key in `.env`. You can also just export your keys to supported provider variables: OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY.
+Export your key(s) to supported provider variables: OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY.
+
+```bash
+export OPENAI_API_KEY=YOUR_OPENAI_API_KEY
+export GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+export ANTHROPIC_API_KEY=YOUR_ANTHROPIC_API_KEY
+```
 
 ## Quick start
 
