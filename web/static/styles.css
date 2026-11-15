@@ -184,8 +184,8 @@ body {
   grid-template-columns: minmax(280px, 400px) minmax(0, 1fr) minmax(240px, 400px);
   gap: 16px;
   align-items: stretch;
-  height: calc(100vh - 118px);
-  min-height: calc(100vh - 118px);
+  /* height: calc(100vh - 118px);
+  min-height: calc(100vh - 118px); */
 }
 
 .content-grid > * {

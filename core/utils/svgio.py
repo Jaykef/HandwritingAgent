@@ -3,7 +3,7 @@ from __future__ import annotations
 import html
 import re
 import xml.etree.ElementTree as ET
-from typing import Any, Optional
+from typing import Any
 
 from ..synthesis.models import InkDocument, Point, Stroke, WordInk
 from .geometry import (
@@ -131,7 +131,7 @@ def svg_text(svg: str) -> str:
     return "".join(chars.get(index, "") for index in range(max(chars, default=-1) + 1)).strip()
 
 
-def _color(value: str) -> Optional[str]:
+def _color(value: str) -> str | None:
     raw = str(value or "").replace("!important", "").strip().rstrip(";")
     if not raw or raw.lower() == "none" or raw.lower().startswith("url("):
         return None
@@ -162,7 +162,7 @@ def style_hints(svg: str) -> dict[str, Any]:
     match = re.search(r"\.handwriting\s*\{([\s\S]*?)\}", text, re.I)
     block = match.group(1) if match else text
 
-    def number(name: str) -> Optional[float]:
+    def number(name: str) -> float | None:
         match = re.search(rf"{re.escape(name)}\s*:\s*([-+]?(?:\d*\.\d+|\d+))", block, re.I)
         return float(match.group(1)) if match else None
 
@@ -188,7 +188,7 @@ def style_hints(svg: str) -> dict[str, Any]:
     if xml_tag(root.tag) != "svg":
         return out
 
-    def data(name: str) -> Optional[str]:
+    def data(name: str) -> str | None:
         current = root.get(f"data-source-{name}")
         if current is not None:
             return current
@@ -257,7 +257,7 @@ def style_hints(svg: str) -> dict[str, Any]:
     return out
 
 
-def _svg_element_from_raw_text(svg: str) -> Optional[ET.Element]:
+def _svg_element_from_raw_text(svg: str) -> ET.Element | None:
     try:
         root = ET.fromstring(strip_namespaces(str(svg or "").strip()))
     except ET.ParseError:
@@ -288,10 +288,22 @@ def _reference_trace_copy_ratio(generated_svg: str, reference_svg: str) -> float
     return sum(map(len, copied)) / max(1, sum(map(len, generated))) if generated and reference else 0.0
 
 
-def _grid(style: dict[str, Any], fallback: Optional[dict[str, Any]], width: int, height: int) -> dict[str, int]:
+def _grid(style: dict[str, Any], fallback: dict[str, Any] | None, width: int, height: int) -> dict[str, int]:
     source = dict(fallback or {})
-    cols = int(source.get("cols") or source.get("grid_cols") or style.get("context_cols") or style.get("grid_cols") or max(2, width // 8))
-    rows = int(source.get("rows") or source.get("grid_rows") or style.get("context_rows") or style.get("grid_rows") or max(2, height // 8))
+    cols = int(
+        source.get("cols")
+        or source.get("grid_cols")
+        or style.get("context_cols")
+        or style.get("grid_cols")
+        or max(2, width // 8)
+    )
+    rows = int(
+        source.get("rows")
+        or source.get("grid_rows")
+        or style.get("context_rows")
+        or style.get("grid_rows")
+        or max(2, height // 8)
+    )
     return {"cols": max(2, cols), "rows": max(2, rows)}
 
 
@@ -316,8 +328,18 @@ def _words(text: str, strokes: list[Stroke], ranges: list[dict[str, Any]]) -> li
         selected = sorted({stroke for char in range(index, index + len(token)) for stroke in by_char.get(char, [])})
         points = [point for stroke in selected for point in strokes[stroke].points]
         if points:
-            words.append(WordInk(token, selected, (min(p.x for p in points), min(p.y for p in points),
-                                                   max(p.x for p in points), max(p.y for p in points))))
+            words.append(
+                WordInk(
+                    token,
+                    selected,
+                    (
+                        min(p.x for p in points),
+                        min(p.y for p in points),
+                        max(p.x for p in points),
+                        max(p.y for p in points),
+                    ),
+                )
+            )
         start = max(start, index + len(token))
     return words
 
@@ -330,10 +352,18 @@ def _number(source: dict[str, Any], key: str, default: float) -> float:
 
 
 def convert_svg_to_document(
-    *, svg_text: str, text: str, style: dict[str, Any], smooth_overrides: dict[str, Any],
-    canvas: Optional[dict[str, int]] = None, grid: Optional[dict[str, Any]] = None,
-    slots: Optional[dict[int, dict[str, int]]] = None, grid_cols: int = 0, grid_rows: int = 0,
-    extra: Optional[dict[str, Any]] = None, base_style: Optional[dict[str, Any]] = None,
+    *,
+    svg_text: str,
+    text: str,
+    style: dict[str, Any],
+    smooth_overrides: dict[str, Any],
+    canvas: dict[str, int] | None = None,
+    grid: dict[str, Any] | None = None,
+    slots: dict[int, dict[str, int]] | None = None,
+    grid_cols: int = 0,
+    grid_rows: int = 0,
+    extra: dict[str, Any] | None = None,
+    base_style: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], InkDocument, str]:
     del slots, grid_cols, grid_rows
     source = str(svg_text or "").strip()
@@ -341,7 +371,10 @@ def convert_svg_to_document(
     if xml_tag(root.tag) != "svg":
         raise ValueError("Source SVG response must have <svg> as the root element.")
     hint = dict(canvas or {})
-    width, height = max(1, round(svg_length(root.get("width"), hint.get("width", 800)))), max(1, round(svg_length(root.get("height"), hint.get("height", 250))))
+    width, height = (
+        max(1, round(svg_length(root.get("width"), hint.get("width", 800)))),
+        max(1, round(svg_length(root.get("height"), hint.get("height", 250)))),
+    )
     viewbox = _parse_viewbox(root, width, height)
     groups: dict[int, dict[str, Any]] = {}
     _collect_svg_char_groups(root, IDENTITY, None, groups, text)
@@ -349,35 +382,72 @@ def convert_svg_to_document(
     entries = []
     for index, char in ((index, char) for index, char in enumerate(text) if not char.isspace()):
         group = groups.get(index, {})
-        contours = [_map_svg_points_to_canvas(list(stroke.get("canvas_points", [])), viewbox=viewbox,
-                                               canvas_width=width, canvas_height=height)
-                    for stroke in group.get("strokes", []) or []]
-        contours = [contour for contour in contours if len(contour) > 1] or [[(1.0 + index * .01, 1.0), (1.01 + index * .01, 1.0)]]
-        entries.append({"index": index, "ch": char, "label": str(group.get("label") or char),
-                        "canvas_strokes": contours, "bbox": _char_bbox_from_strokes(contours),
-                        "line": text[:index].count("\n")})
+        contours = [
+            _map_svg_points_to_canvas(
+                list(stroke.get("canvas_points", [])), viewbox=viewbox, canvas_width=width, canvas_height=height
+            )
+            for stroke in group.get("strokes", []) or []
+        ]
+        contours = [contour for contour in contours if len(contour) > 1] or [
+            [(1.0 + index * 0.01, 1.0), (1.01 + index * 0.01, 1.0)]
+        ]
+        entries.append(
+            {
+                "index": index,
+                "ch": char,
+                "label": str(group.get("label") or char),
+                "canvas_strokes": contours,
+                "bbox": _char_bbox_from_strokes(contours),
+                "line": text[:index].count("\n"),
+            }
+        )
     if not entries:
         raise ValueError("No target characters were provided for source SVG conversion.")
     resolved_grid = _grid(style, grid, width, height)
     strokes: list[Stroke] = []
     ranges, accepted = [], []
-    stroke_width = max(.1, _number(style, "stroke_width", style_hints(source).get("stroke_width", 2.2)))
+    stroke_width = max(0.1, _number(style, "stroke_width", style_hints(source).get("stroke_width", 2.2)))
     for entry in entries:
         start = len(strokes)
         context_strokes = []
         for contour in entry["canvas_strokes"]:
             times = _times(contour)
             strokes.append(Stroke([Point(x, y, time, 1.0) for (x, y), time in zip(contour, times)], stroke_width))
-            points, kept = _canvas_points_to_grid(contour, canvas_width=width, canvas_height=height,
-                                                  grid_cols=resolved_grid["cols"], grid_rows=resolved_grid["rows"])
+            points, kept = _canvas_points_to_grid(
+                contour,
+                canvas_width=width,
+                canvas_height=height,
+                grid_cols=resolved_grid["cols"],
+                grid_rows=resolved_grid["rows"],
+            )
             context_strokes.append({"points": points, "canvas_points": kept, "t_values": times})
-        ranges.append({"index": entry["index"], "ch": entry["ch"], "label": entry["label"], "line": entry["line"],
-                       "start": start, "end": len(strokes) - 1})
+        ranges.append(
+            {
+                "index": entry["index"],
+                "ch": entry["ch"],
+                "label": entry["label"],
+                "line": entry["line"],
+                "start": start,
+                "end": len(strokes) - 1,
+            }
+        )
         accepted.append({**ranges[-1], "strokes": context_strokes, "context_strokes": context_strokes})
-    output_style = {**dict(style or {}), **dict(smooth_overrides or {}), **dict(extra or {}), "char_ranges": ranges,
-                    "char_slots": [{"index": index, **slot} for index, slot in sorted(_slots(entries, width, height, resolved_grid).items())],
-                    "grid_cols": resolved_grid["cols"], "grid_rows": resolved_grid["rows"], "source_svg_text": source,
-                    "source_svg_viewbox": list(viewbox), "source_svg_exact_geometry": True,
-                    "source_original_font_size": _number(base_style or style_hints(source), "font_size", _number(style, "font_size", 60)),
-                    "source_original_letter_spacing": _number(base_style or style_hints(source), "letter_spacing", 0)}
+    output_style = {
+        **dict(style or {}),
+        **dict(smooth_overrides or {}),
+        **dict(extra or {}),
+        "char_ranges": ranges,
+        "char_slots": [
+            {"index": index, **slot} for index, slot in sorted(_slots(entries, width, height, resolved_grid).items())
+        ],
+        "grid_cols": resolved_grid["cols"],
+        "grid_rows": resolved_grid["rows"],
+        "source_svg_text": source,
+        "source_svg_viewbox": list(viewbox),
+        "source_svg_exact_geometry": True,
+        "source_original_font_size": _number(
+            base_style or style_hints(source), "font_size", _number(style, "font_size", 60)
+        ),
+        "source_original_letter_spacing": _number(base_style or style_hints(source), "letter_spacing", 0),
+    }
     return accepted, InkDocument(text, strokes, _words(text, strokes, ranges), output_style, width, height), text

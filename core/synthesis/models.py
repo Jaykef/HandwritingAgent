@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 
 _SOURCE_STYLE_SUFFIXES = (
@@ -25,7 +25,7 @@ _SOURCE_STYLE_SUFFIXES = (
 )
 
 
-def normalize_style(style: Dict[str, Any] | None) -> Dict[str, Any]:
+def normalize_style(style: dict[str, Any] | None) -> dict[str, Any]:
     """Normalize persisted style prefixes without rewriting saved artifacts."""
     normalized = dict(style or {})
     for key, value in list(normalized.items()):
@@ -49,14 +49,14 @@ class AgentResult:
     svg_path: str
     png_path: str
     summary: str
-    svg_paper_path: Optional[str] = None
-    debug_paper_svg_path: Optional[str] = None
-    paper_grid_svg_path: Optional[str] = None
-    writing_style_profile_path: Optional[str] = None
-    raw_output_path: Optional[str] = None
-    raw_svg_path: Optional[str] = None
-    debug_svg_path: Optional[str] = None
-    debug_rough_svg_path: Optional[str] = None
+    svg_paper_path: str | None = None
+    debug_paper_svg_path: str | None = None
+    paper_grid_svg_path: str | None = None
+    writing_style_profile_path: str | None = None
+    raw_output_path: str | None = None
+    raw_svg_path: str | None = None
+    debug_svg_path: str | None = None
+    debug_rough_svg_path: str | None = None
 
 
 @dataclass
@@ -69,27 +69,27 @@ class Point:
 
 @dataclass
 class Stroke:
-    points: List[Point]
+    points: list[Point]
     width: float = 2.2
 
 
 @dataclass
 class WordInk:
     text: str
-    stroke_indices: List[int]
-    bbox: Tuple[float, float, float, float]
+    stroke_indices: list[int]
+    bbox: tuple[float, float, float, float]
 
 
 @dataclass
 class InkDocument:
     text: str
-    strokes: List[Stroke]
-    words: List[WordInk]
-    style: Dict[str, Any]
+    strokes: list[Stroke]
+    words: list[WordInk]
+    style: dict[str, Any]
     canvas_width: int
     canvas_height: int
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "text": self.text,
             "strokes": [
@@ -113,7 +113,7 @@ class InkDocument:
         }
 
     @staticmethod
-    def from_dict(data: Dict[str, Any]) -> "InkDocument":
+    def from_dict(data: dict[str, Any]) -> InkDocument:
         strokes = []
         for stroke_data in data.get("strokes", []):
             points = [Point(**pt) for pt in stroke_data.get("points", [])]
@@ -142,7 +142,7 @@ class InkDocument:
             "line_height",
             "control_points",
         }
-        parsed_style: Dict[str, Any] = {}
+        parsed_style: dict[str, Any] = {}
         for k, v in normalize_style(data.get("style", {})).items():
             key = str(k)
             if key in numeric_style_keys:

@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Any, Dict, List
+from typing import Any
 from .models import Point, Stroke
 
 
@@ -53,7 +53,7 @@ _STRING_KEYS = {
 }
 
 
-def merge_style(overrides: Dict[str, Any] | None, base: Dict[str, Any] | None = None) -> Dict[str, Any]:
+def merge_style(overrides: dict[str, Any] | None, base: dict[str, Any] | None = None) -> dict[str, Any]:
     result = dict(base or DEFAULT_STYLE)
     if overrides:
         for key, value in overrides.items():
@@ -69,7 +69,7 @@ def merge_style(overrides: Dict[str, Any] | None, base: Dict[str, Any] | None = 
     return result
 
 
-def strict_bezier_style_from_meta(*, style: Dict[str, Any], preset_font_meta: Dict[str, Any] | None) -> Dict[str, Any]:
+def strict_bezier_style_from_meta(*, style: dict[str, Any], preset_font_meta: dict[str, Any] | None) -> dict[str, Any]:
     meta = preset_font_meta or {}
     stroke_width = max(0.8, float(meta.get("stroke_width", style.get("stroke_width", 2.2))))
     font_size = max(12, float(meta.get("font_size", style.get("font_size", 60))))
@@ -84,8 +84,8 @@ def strict_bezier_style_from_meta(*, style: Dict[str, Any], preset_font_meta: Di
     }
 
 
-def raw_canvas_to_strokes(raw: List[List[Dict[str, float]]], default_width: float = 2.2) -> List[Stroke]:
-    strokes: List[Stroke] = []
+def raw_canvas_to_strokes(raw: list[list[dict[str, float]]], default_width: float = 2.2) -> list[Stroke]:
+    strokes: list[Stroke] = []
     for raw_stroke in raw:
         points = [
             Point(

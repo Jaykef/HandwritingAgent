@@ -9,7 +9,7 @@ import re
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import cv2
 import numpy as np
@@ -17,13 +17,17 @@ from PIL import Image, ImageOps
 
 from .segmentor import segment_and_classify_image
 
-SVG_TRACER_VERSION = "local-paper-v5"
+svg_tracer_version = "local-paper-v5"
 
 
 def _read_image(value: Any) -> Image.Image:
     if isinstance(value, str):
         raw = value.strip()
-        return Image.open(io.BytesIO(base64.b64decode(raw.partition(",")[2]))) if raw.startswith("data:image/") else Image.open(Path(raw).expanduser())
+        return (
+            Image.open(io.BytesIO(base64.b64decode(raw.partition(",")[2])))
+            if raw.startswith("data:image/")
+            else Image.open(Path(raw).expanduser())
+        )
     if not isinstance(value, dict):
         raise ValueError("`input_image` must be a path, data URL, or object.")
     raw = str(value.get("data_url") or "")
@@ -37,8 +41,10 @@ def _read_image(value: Any) -> Image.Image:
 
 def _hex(rgb: Any, default: str = "#000000") -> str:
     values = np.asarray(rgb).reshape(-1)
-    return default if values.size < 3 else "#%02x%02x%02x" % tuple(
-        int(max(0, min(255, round(float(value))))) for value in values[:3]
+    return (
+        default
+        if values.size < 3
+        else "#" + "".join(f"{int(max(0, min(255, round(float(value))))):02x}" for value in values[:3])
     )
 
 
@@ -127,7 +133,7 @@ def trace_png_to_svg(image_path: str | Path, output_svg: str | Path | None = Non
         f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg">'
         f'<rect class="paper-fill" x="0" y="0" width="{width}" height="{height}" fill="{paper}"/>'
         f'<g class="handwriting" data-ink-color="{ink}" data-pressure="layered" '
-        f'data-tracer-version="{SVG_TRACER_VERSION}">{paths}</g></svg>'
+        f'data-tracer-version="{svg_tracer_version}">{paths}</g></svg>'
     )
     if output_svg is not None:
         Path(output_svg).write_text(svg, encoding="utf-8")
@@ -142,9 +148,13 @@ def image_metrics(value: Any) -> dict[str, Any]:
     result = {"width": width, "height": height, "paper_bg": _hex(paper)}
     if mask.any():
         ys, xs = np.nonzero(mask)
-        result.update(ink_bbox=[int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1],
-                      ink_width=float(np.ptp(xs) + 1), ink_height=float(np.ptp(ys) + 1),
-                      font_size=float(np.ptp(ys) + 1), text_color=_hex(np.percentile(pixels[mask], 5, axis=0)))
+        result.update(
+            ink_bbox=[int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1],
+            ink_width=float(np.ptp(xs) + 1),
+            ink_height=float(np.ptp(ys) + 1),
+            font_size=float(np.ptp(ys) + 1),
+            text_color=_hex(np.percentile(pixels[mask], 5, axis=0)),
+        )
         stroke_width, skew_x = _stroke_width(mask), _skew(mask)
         if stroke_width is not None:
             result["stroke_width"] = stroke_width
@@ -153,7 +163,7 @@ def image_metrics(value: Any) -> dict[str, Any]:
     return result
 
 
-def _source_path(value: Any) -> tuple[Path, Optional[Path]]:
+def _source_path(value: Any) -> tuple[Path, Path | None]:
     if isinstance(value, dict) and value.get("path"):
         return Path(str(value["path"])).expanduser(), None
     if isinstance(value, str) and not value.strip().startswith("data:image/"):
@@ -171,21 +181,33 @@ def _word_boxes(glyphs: list[dict[str, Any]], text: str) -> list[dict[str, Any]]
         return glyphs
     grouped, cursor = [], 0
     for index, word in enumerate(words):
-        members, cursor = glyphs[cursor:cursor + len(word)], cursor + len(word)
-        grouped.append({"index": index, "label": word, "kind": "word",
-                        "x0": min(item["x0"] for item in members), "x1": max(item["x1"] for item in members),
-                        "y0": min(item["y0"] for item in members), "y1": max(item["y1"] for item in members),
-                        "confidence": min(item["confidence"] for item in members)})
+        members, cursor = glyphs[cursor : cursor + len(word)], cursor + len(word)
+        grouped.append(
+            {
+                "index": index,
+                "label": word,
+                "kind": "word",
+                "x0": min(item["x0"] for item in members),
+                "x1": max(item["x1"] for item in members),
+                "y0": min(item["y0"] for item in members),
+                "y1": max(item["y1"] for item in members),
+                "confidence": min(item["confidence"] for item in members),
+            }
+        )
     return grouped
 
 
 def _glyph_bank(
-    trace_svg: str, boxes: list[dict[str, Any]], sample_text: str, unit_count: int = 0,
+    trace_svg: str,
+    boxes: list[dict[str, Any]],
+    sample_text: str,
+    unit_count: int = 0,
 ) -> tuple[str, str, str, str]:
     root = ET.fromstring(trace_svg)
     width, height = int(float(root.get("width", 1))), int(float(root.get("height", 1)))
     ink = "".join(
-        ET.tostring(child, encoding="unicode") for child in root
+        ET.tostring(child, encoding="unicode")
+        for child in root
         if not (str(child.tag).rsplit("}", 1)[-1] == "rect" and "paper-fill" in str(child.get("class", "")))
     )
     glyphs = []
@@ -196,12 +218,31 @@ def _glyph_bank(
         except (KeyError, TypeError, ValueError):
             continue
         if x1 > x0 and y1 > y0:
-            glyphs.append({"index": int(box.get("index", index)), "label": str(box.get("ch", "") or ""), "kind": "character",
-                           "x0": x0, "x1": x1, "y0": y0, "y1": y1,
-                           "confidence": float(box.get("confidence", 0) or 0)})
+            glyphs.append(
+                {
+                    "index": int(box.get("index", index)),
+                    "label": str(box.get("ch", "") or ""),
+                    "kind": "character",
+                    "x0": x0,
+                    "x1": x1,
+                    "y0": y0,
+                    "y1": y1,
+                    "confidence": float(box.get("confidence", 0) or 0),
+                }
+            )
     if not glyphs:
-        glyphs = [{"index": 0, "label": str(sample_text or ""), "kind": "word", "x0": 0.0, "x1": float(width),
-                   "y0": 0.0, "y1": float(height), "confidence": 0.0}]
+        glyphs = [
+            {
+                "index": 0,
+                "label": str(sample_text or ""),
+                "kind": "word",
+                "x0": 0.0,
+                "x1": float(width),
+                "y0": 0.0,
+                "y1": float(height),
+                "confidence": 0.0,
+            }
+        ]
     characters = [char for char in sample_text if not char.isspace()]
     cursive = len(characters) > 1 and unit_count > 0 and unit_count < len(characters) * 0.72
     if cursive:
@@ -238,32 +279,51 @@ def _glyph_bank(
 
 
 def source_bundle(
-    input_image: Any, target_text: str, sample_text: str = "", *, provider: str | None = None,
-    model: str | None = None, thinking_level: str | None = None, thinking_enabled: bool | None = None,
+    input_image: Any,
+    target_text: str,
+    sample_text: str = "",
+    *,
+    provider: str | None = None,
+    model: str | None = None,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
 ) -> dict[str, str]:
     """Trace, annotate, and serialize a reusable glyph bank for one style sample."""
     path, temporary = _source_path(input_image)
     try:
         trace, _ = trace_png_to_svg(path)
         annotation = segment_and_classify_image(
-            str(path), transcript_hint=sample_text, provider=provider, model=model,
-            thinking_level=thinking_level, thinking_enabled=thinking_enabled,
+            str(path),
+            transcript_hint=sample_text,
+            provider=provider,
+            model=model,
+            thinking_level=thinking_level,
+            thinking_enabled=thinking_enabled,
             annotate=bool(provider) and not bool(sample_text),
         )
         text = str(annotation.get("transcript") or sample_text or "")
         bank_xml, bank_svg, chars, granularity = _glyph_bank(
-            trace, list(annotation.get("boxes", []) or []), text or target_text,
+            trace,
+            list(annotation.get("boxes", []) or []),
+            text or target_text,
             int(annotation.get("unit_count", 0) or 0),
         )
         return {
-            "sample_text": text, "raw_svg": trace, "attachment_xml": f"<handwriting_context>{trace}{bank_xml}</handwriting_context>",
-            "visible_svg": trace, "excerpt_svg": bank_svg[:24000], "prompt_svg": bank_svg[:24000],
-            "mode": "sample_trace_context", "glyph_bank_xml": bank_xml, "glyph_bank_svg": bank_svg,
-            "glyph_bank_order": granularity, "glyph_bank_chars": chars,
+            "sample_text": text,
+            "raw_svg": trace,
+            "attachment_xml": f"<handwriting_context>{trace}{bank_xml}</handwriting_context>",
+            "visible_svg": trace,
+            "excerpt_svg": bank_svg[:24000],
+            "prompt_svg": bank_svg[:24000],
+            "mode": "sample_trace_context",
+            "glyph_bank_xml": bank_xml,
+            "glyph_bank_svg": bank_svg,
+            "glyph_bank_order": granularity,
+            "glyph_bank_chars": chars,
         }
     finally:
         if temporary:
             temporary.unlink(missing_ok=True)
 
 
-__all__ = ["SVG_TRACER_VERSION", "_read_image", "image_metrics", "source_bundle", "trace_png_to_svg"]
+__all__ = ["svg_tracer_version", "_read_image", "image_metrics", "source_bundle", "trace_png_to_svg"]

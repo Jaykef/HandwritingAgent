@@ -3,7 +3,8 @@ from __future__ import annotations
 import base64
 import json
 import re
-from typing import Any, Callable, Optional
+from typing import Any
+from collections.abc import Callable
 
 import cv2
 import numpy as np
@@ -43,10 +44,10 @@ def _json_response(raw: str) -> Any:
 
 def _read_page(
     image: np.ndarray,
-    provider: Optional[str],
-    model: Optional[str],
-    thinking_level: Optional[str],
-    thinking_enabled: Optional[bool],
+    provider: str | None,
+    model: str | None,
+    thinking_level: str | None,
+    thinking_enabled: bool | None,
 ) -> dict[str, Any]:
     prompt = (
         "Read the exact handwritten text in this image. Preserve letters, digits, punctuation, and spaces. "
@@ -133,11 +134,18 @@ def _join_fragments(line: list[tuple[int, int, int, int]]) -> list[tuple[int, in
             continue
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         if groups:
-            target = min(groups, key=lambda group: abs(cx - (group[0][0] + group[0][2]) / 2) + 0.25 * abs(cy - (group[0][1] + group[0][3]) / 2))
+            target = min(
+                groups,
+                key=lambda group: abs(cx - (group[0][0] + group[0][2]) / 2)
+                + 0.25 * abs(cy - (group[0][1] + group[0][3]) / 2),
+            )
             target.append(box)
         else:
             groups.append([box])
-    return [(min(b[0] for b in group), min(b[1] for b in group), max(b[2] for b in group), max(b[3] for b in group)) for group in groups]
+    return [
+        (min(b[0] for b in group), min(b[1] for b in group), max(b[2] for b in group), max(b[3] for b in group))
+        for group in groups
+    ]
 
 
 def _split_box(mask: np.ndarray, box: tuple[int, int, int, int], count: int) -> list[tuple[int, int, int, int]]:
@@ -156,7 +164,9 @@ def _split_box(mask: np.ndarray, box: tuple[int, int, int, int], count: int) -> 
     return [(x0 + a, y0, x0 + b, y1) for a, b in zip(bounds, bounds[1:]) if b - a > 1]
 
 
-def _fit_count(mask: np.ndarray, boxes: list[tuple[int, int, int, int]], target: int) -> list[tuple[int, int, int, int]]:
+def _fit_count(
+    mask: np.ndarray, boxes: list[tuple[int, int, int, int]], target: int
+) -> list[tuple[int, int, int, int]]:
     boxes = list(boxes)
     while len(boxes) > target > 0:
         pairs = [(max(0, boxes[i + 1][0] - boxes[i][2]), i) for i in range(len(boxes) - 1)]
@@ -176,7 +186,7 @@ def _segment_characters_with_boxes(
     image: np.ndarray,
     *,
     transcript_hint: str = "",
-    expected_char_count: Optional[int] = None,
+    expected_char_count: int | None = None,
     padding: int = 3,
 ) -> dict[str, Any]:
     height, width = image.shape[:2]
@@ -195,10 +205,15 @@ def _segment_characters_with_boxes(
     for index, (x0, y0, x1, y1) in enumerate(boxes):
         x0, y0 = max(0, x0 - padding), max(0, y0 - padding)
         x1, y1 = min(width, x1 + padding), min(height, y1 + padding)
-        crops.append({"index": index, "x0": x0, "y0": y0, "x1": x1, "y1": y1,
-                      "image": image[y0:y1, x0:x1].copy()})
-    return {"width": width, "height": height, "image": image, "boxes": crops,
-            "component_count": len(components), "unit_count": unit_count}
+        crops.append({"index": index, "x0": x0, "y0": y0, "x1": x1, "y1": y1, "image": image[y0:y1, x0:x1].copy()})
+    return {
+        "width": width,
+        "height": height,
+        "image": image,
+        "boxes": crops,
+        "component_count": len(components),
+        "unit_count": unit_count,
+    }
 
 
 def _annotated_page(image: np.ndarray, boxes: list[dict[str, Any]]) -> dict[str, str]:
@@ -213,10 +228,14 @@ def _annotated_page(image: np.ndarray, boxes: list[dict[str, Any]]) -> dict[str,
 def _parse_labels(raw: str, count: int) -> list[str]:
     data = _json_response(raw)
     if isinstance(data, list):
-        labels = [str(item.get("ch", item.get("label", "")) if isinstance(item, dict) else item).strip() for item in data]
+        labels = [
+            str(item.get("ch", item.get("label", "")) if isinstance(item, dict) else item).strip() for item in data
+        ]
     elif isinstance(data, dict):
         source = data.get("labels", data.get("items", []))
-        labels = [str(item.get("ch", item.get("label", "")) if isinstance(item, dict) else item).strip() for item in source]
+        labels = [
+            str(item.get("ch", item.get("label", "")) if isinstance(item, dict) else item).strip() for item in source
+        ]
     else:
         labels = []
     return [(labels[i][:48] if i < len(labels) else "") for i in range(count)]
@@ -226,33 +245,50 @@ def _label_boxes(
     image: np.ndarray,
     boxes: list[dict[str, Any]],
     hint: str,
-    provider: Optional[str],
-    model: Optional[str],
-    responder: Optional[Callable],
-    thinking_level: Optional[str],
-    thinking_enabled: Optional[bool],
+    provider: str | None,
+    model: str | None,
+    responder: Callable | None,
+    thinking_level: str | None,
+    thinking_enabled: bool | None,
 ) -> tuple[list[str], dict[str, Any]]:
     count = len(boxes)
-    prompt = (f"Read each numbered handwriting box independently and return a JSON array with exactly {count} labels in # order. "
-              f"Use the complete visible substring if a box contains joined letters. Script hint: {'CJK' if any(_is_cjk_char(ch) for ch in hint) else 'Latin/digits/punctuation'}.")
+    prompt = (
+        f"Read each numbered handwriting box independently and return a JSON array with exactly {count} labels in # order. "
+        f"Use the complete visible substring if a box contains joined letters. Script hint: {'CJK' if any(_is_cjk_char(ch) for ch in hint) else 'Latin/digits/punctuation'}."
+    )
     payload = _annotated_page(image, boxes)
     error = ""
     try:
         if responder:
             raw, resolved = str(responder(payload, prompt, provider, model) or ""), str(model or "")
         else:
-            response = complete_image(provider=str(provider or get_default_provider()).lower(), model=model,
-                                      image=payload, prompt=prompt, system="You are a precise handwriting OCR engine. Return JSON only.",
-                                      max_tokens=max(512, count * 24), temperature=0, retries=1,
-                                      thinking_level=thinking_level, thinking_enabled=thinking_enabled)
+            response = complete_image(
+                provider=str(provider or get_default_provider()).lower(),
+                model=model,
+                image=payload,
+                prompt=prompt,
+                system="You are a precise handwriting OCR engine. Return JSON only.",
+                max_tokens=max(512, count * 24),
+                temperature=0,
+                retries=1,
+                thinking_level=thinking_level,
+                thinking_enabled=thinking_enabled,
+            )
             raw, resolved = str(response.text or ""), str(response.model or model or "")
         labels = _parse_labels(raw, count)
     except Exception as exc:
         raw, resolved, labels = "", str(model or ""), [""] * count
         error = str(exc)
-    annotation = {"raw_text": raw, "parsed_labels": labels, "parsed_count": sum(bool(label) for label in labels),
-                  "expected_count": count, "provider": str(provider or ""), "model": resolved,
-                  "request_mode": "annotated_page_single_image", "prompt": prompt}
+    annotation = {
+        "raw_text": raw,
+        "parsed_labels": labels,
+        "parsed_count": sum(bool(label) for label in labels),
+        "expected_count": count,
+        "provider": str(provider or ""),
+        "model": resolved,
+        "request_mode": "annotated_page_single_image",
+        "prompt": prompt,
+    }
     if error:
         annotation["errors"] = [error]
     return labels, annotation
@@ -262,44 +298,72 @@ def segment_and_classify_image(
     image_path: str,
     *,
     transcript_hint: str = "",
-    provider: Optional[str] = None,
-    model: Optional[str] = None,
-    thinking_level: Optional[str] = None,
-    thinking_enabled: Optional[bool] = None,
-    llm_ocr_responder: Optional[Callable[[dict[str, Any], str, Optional[str], Optional[str]], str]] = None,
+    provider: str | None = None,
+    model: str | None = None,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
+    llm_ocr_responder: Callable[[dict[str, Any], str, str | None, str | None], str] | None = None,
     annotate: bool = True,
 ) -> dict[str, Any]:
     image = cv2.imread(str(image_path))
     if image is None:
         raise FileNotFoundError(f"Could not read handwriting source image: {image_path}")
-    page = _read_page(image, provider, model, thinking_level, thinking_enabled) if annotate else {
-        "transcript": "", "char_count": 0, "raw": ""
-    }
+    page = (
+        _read_page(image, provider, model, thinking_level, thinking_enabled)
+        if annotate
+        else {"transcript": "", "char_count": 0, "raw": ""}
+    )
     source_text = str(page.get("transcript") or "")
     target_count = int(page.get("char_count") or len(_hint_chars(source_text)) or len(_hint_chars(transcript_hint)))
-    segmented = _segment_characters_with_boxes(image, transcript_hint=source_text or transcript_hint,
-                                                expected_char_count=target_count or None)
+    segmented = _segment_characters_with_boxes(
+        image, transcript_hint=source_text or transcript_hint, expected_char_count=target_count or None
+    )
     boxes = list(segmented["boxes"])
     labels = (_hint_chars(source_text or transcript_hint) + [""] * len(boxes))[: len(boxes)]
-    annotation = {"raw_text": str(page.get("raw") or ""), "parsed_labels": labels,
-                  "parsed_count": sum(bool(label) for label in labels), "expected_count": len(boxes),
-                  "provider": str(provider or ""), "model": str(model or ""),
-                  "request_mode": "page_transcript" if annotate else "local_transcript_hint"}
+    annotation = {
+        "raw_text": str(page.get("raw") or ""),
+        "parsed_labels": labels,
+        "parsed_count": sum(bool(label) for label in labels),
+        "expected_count": len(boxes),
+        "provider": str(provider or ""),
+        "model": str(model or ""),
+        "request_mode": "page_transcript" if annotate else "local_transcript_hint",
+    }
     if not any(labels) and annotate and boxes:
         labels, annotation = _label_boxes(
-            segmented["image"], boxes, transcript_hint, provider, model, llm_ocr_responder,
-            thinking_level, thinking_enabled,
+            segmented["image"],
+            boxes,
+            transcript_hint,
+            provider,
+            model,
+            llm_ocr_responder,
+            thinking_level,
+            thinking_enabled,
         )
     output_boxes = []
     for box, label in zip(boxes, labels):
         box.pop("image", None)
         output_boxes.append({**box, "ch": label, "confidence": 1.0 if label else 0.0})
     transcript = source_text or transcript_hint or "".join(labels)
-    return {"width": segmented["width"], "height": segmented["height"], "image": segmented["image"],
-            "boxes": output_boxes, "transcript": transcript, "labels": labels,
-            "ocr_model": "llm_ocr" if annotate else "local_segmentation",
-            "ocr_transcript": source_text, "classification_strategy": "llm_ocr" if annotate else "local_hint",
-            "component_count": segmented["component_count"], "unit_count": segmented["unit_count"], "paired_alnum_bank": False,
-            "llm_ocr_annotation": {**annotation, "pre_transcript": source_text, "pre_char_count": target_count,
-                                   "pre_background_color": _paper_color(image), "pre_raw": page.get("raw", "")},
-            "background_color": _paper_color(image)}
+    return {
+        "width": segmented["width"],
+        "height": segmented["height"],
+        "image": segmented["image"],
+        "boxes": output_boxes,
+        "transcript": transcript,
+        "labels": labels,
+        "ocr_model": "llm_ocr" if annotate else "local_segmentation",
+        "ocr_transcript": source_text,
+        "classification_strategy": "llm_ocr" if annotate else "local_hint",
+        "component_count": segmented["component_count"],
+        "unit_count": segmented["unit_count"],
+        "paired_alnum_bank": False,
+        "llm_ocr_annotation": {
+            **annotation,
+            "pre_transcript": source_text,
+            "pre_char_count": target_count,
+            "pre_background_color": _paper_color(image),
+            "pre_raw": page.get("raw", ""),
+        },
+        "background_color": _paper_color(image),
+    }

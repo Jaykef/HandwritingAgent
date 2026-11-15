@@ -365,7 +365,7 @@ function buildHistoryItemUrls(outPrefix = "") {
   const base = String(outPrefix || "").trim().replace(/\.json$/i, "");
   if (!base) return {};
   if (base.startsWith("experiment:")) return {};
-  const root = `/outputs/${base}`;
+  const root = `/output/${base}`;
   return {
     json: `${root}.json`,
     svg: `${root}.svg`,
@@ -433,7 +433,7 @@ function normalizeLegacyResultsItem(item) {
     size: Number(item.size) || 0,
     summary: "",
     paths: { json: name },
-    urls: { ...buildHistoryItemUrls(outPrefix), json: String(item.url || "").trim() || `/outputs/${name}` },
+    urls: { ...buildHistoryItemUrls(outPrefix), json: String(item.url || "").trim() || `/output/${name}` },
   };
 }
 
@@ -530,7 +530,7 @@ function debugOutputSvgUrl(urls = {}) {
 function resultBaseFromResultUrl(resultUrl = "", ext = "svg") {
   const raw = String(resultUrl || "").trim();
   if (!raw) return "";
-  const match = raw.match(new RegExp(`/(?:outputs|results)/(.+?)\\.${ext}(?:[?#].*)?$`, "i"));
+  const match = raw.match(new RegExp(`/(?:output|results)/(.+?)\\.${ext}(?:[?#].*)?$`, "i"));
   return match ? String(match[1] || "").trim() : "";
 }
 
@@ -592,7 +592,7 @@ function rawSvgViewEditable(data = state.lastOutputData) {
     return data?.raw_svg_editable !== false && rawSvgUrl.startsWith("/experiment-history/");
   }
   return data?.readonly !== true
-    && (rawSvgUrl.startsWith("/outputs/") || rawSvgUrl.startsWith("/results/"));
+    && (rawSvgUrl.startsWith("/output/") || rawSvgUrl.startsWith("/results/"));
 }
 
 function rawSvgEditorEl() {

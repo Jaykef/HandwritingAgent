@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from PIL import Image, ImageColor
 
@@ -28,6 +28,7 @@ from .svgio import (
     xml_tag,
 )
 
+
 def _safe_float(value: Any, default: float) -> float:
     try:
         return float(value)
@@ -40,7 +41,7 @@ def _thinking_xml(value: Any) -> str:
     return "".join(ch for ch in text if ch in "\t\n\r" or ord(ch) >= 0x20)
 
 
-def _char_blocks(raw: str) -> List[str]:
+def _char_blocks(raw: str) -> list[str]:
     try:
         root = ET.fromstring(str(raw or "").strip())
     except ET.ParseError:
@@ -57,7 +58,7 @@ def _extract_thinking_text(raw: str) -> str:
     return str(match.group(1) or "").strip() if match else ""
 
 
-def _diagram_xml(text: str, elements: List[Dict[str, Any]]) -> List[str]:
+def _diagram_xml(text: str, elements: list[dict[str, Any]]) -> list[str]:
     if not elements:
         return [f"<diagram>{_xml_escape(text)}</diagram>"] if text else []
     allowed = {
@@ -107,15 +108,15 @@ def _charwise_raw_output_xml(
     text: str,
     provider: str,
     model: str,
-    raw_answers: List[Dict[str, Any]],
+    raw_answers: list[dict[str, Any]],
     partial: bool,
     mode: str,
     prompt_text: str = "",
     preserve_full_raw: bool = False,
     include_thinking: bool = True,
     diagram_text: str = "",
-    diagram_elements: Optional[List[Dict[str, Any]]] = None,
-    thinking_level: Optional[str] = None,
+    diagram_elements: list[dict[str, Any]] | None = None,
+    thinking_level: str | None = None,
 ) -> str:
     interaction = "conversational" if mode == "conversational" else "non_conversational"
     level = str(thinking_level or "medium").lower() if include_thinking else "none"
@@ -149,13 +150,13 @@ def _response_contract(*, suppress_reasoning: bool, svg_style_block: str, canvas
     thinking = "" if suppress_reasoning else "<thinking>task, sample analysis, and writing plan</thinking>\n"
     return (
         "Return exactly:\n"
-        f"{thinking}<svg width=\"{canvas_width}\" height=\"{canvas_height}\" "
-        f"viewBox=\"0 0 {canvas_width} {canvas_height}\" xmlns=\"http://www.w3.org/2000/svg\">...</svg>\n\n"
+        f'{thinking}<svg width="{canvas_width}" height="{canvas_height}" '
+        f'viewBox="0 0 {canvas_width} {canvas_height}" xmlns="http://www.w3.org/2000/svg">...</svg>\n\n'
         "Include this style block exactly once:\n"
         f"{svg_style_block.strip()}\n\n"
-        "Put handwriting inside <g class=\"handwriting\">. Use ordered <g class=\"char\" data-char-index=\"...\" "
-        "data-char=\"...\"> groups for visible characters whenever practical; each pen path must carry its "
-        "data-char-index and data-stroke-index. A connected cursive word may instead use a <g class=\"word\"> with "
+        'Put handwriting inside <g class="handwriting">. Use ordered <g class="char" data-char-index="..." '
+        'data-char="..."> groups for visible characters whenever practical; each pen path must carry its '
+        'data-char-index and data-stroke-index. A connected cursive word may instead use a <g class="word"> with '
         "one or more paths, but preserve left-to-right writing order and mark each path with its first character index. "
         "Use only fresh vector geometry: no fonts, text elements, raster data, Markdown, or copied reference paths."
     )
@@ -183,10 +184,14 @@ def _build_source_image_prompt(
     if sample_reference_attachment_name:
         reference.append(f"- traced context is attached as {sample_reference_attachment_name}")
     elif sample_reference_svg:
-        reference.extend((
-            "- green rectangles and labels mark segmented character or word references; they are metadata, not ink.",
-            "BEGIN LABELED REFERENCE GLYPH BANK SVG", sample_reference_svg, "END LABELED REFERENCE GLYPH BANK SVG",
-        ))
+        reference.extend(
+            (
+                "- green rectangles and labels mark segmented character or word references; they are metadata, not ink.",
+                "BEGIN LABELED REFERENCE GLYPH BANK SVG",
+                sample_reference_svg,
+                "END LABELED REFERENCE GLYPH BANK SVG",
+            )
+        )
     if sample_reference_exact_match:
         reference.append("- target and sample match; preserve observed geometry while writing fresh paths")
     instruction = str(conversational_instruction or "").replace("\n", "\\n").strip()
@@ -201,8 +206,12 @@ def _build_source_image_prompt(
         retry_feedback=retry_feedback.strip(),
         reference_section="\n".join(reference),
         thinking_prose_direction="Vary phrasing while keeping task, sample analysis, and imitation plan in order.",
-        response_contract=_response_contract(suppress_reasoning=suppress_reasoning, svg_style_block=svg_style_block,
-                                             canvas_width=canvas_width, canvas_height=canvas_height),
+        response_contract=_response_contract(
+            suppress_reasoning=suppress_reasoning,
+            svg_style_block=svg_style_block,
+            canvas_width=canvas_width,
+            canvas_height=canvas_height,
+        ),
     )
     template = (
         NO_THINKING_PROMPT
@@ -212,6 +221,7 @@ def _build_source_image_prompt(
         else NON_CONVERSATION_PROMPT
     )
     return template.format(**values)
+
 
 def rasterize(svg_path, png_path):
     """Write a sharp PNG from an SVG at the configured preview scale."""
@@ -288,8 +298,8 @@ def rasterize(svg_path, png_path):
 def restyle_svg(
     svg_text: str,
     *,
-    style_overrides: Optional[Dict[str, Any]] = None,
-    saved_style: Optional[Dict[str, Any]] = None,
+    style_overrides: dict[str, Any] | None = None,
+    saved_style: dict[str, Any] | None = None,
 ) -> str:
     """Apply typography edits once, directly to source SVG geometry and paint."""
     raw = strip_namespaces(str(svg_text or "").strip())
@@ -307,14 +317,14 @@ def restyle_svg(
     drawables = {"path", "circle", "ellipse", "line", "polyline", "polygon"}
     ignored = {"paper-fill", "background-fill", "paper", "guideline", "debug", "grid"}
 
-    def number(value: Any, default: Optional[float] = None) -> Optional[float]:
+    def number(value: Any, default: float | None = None) -> float | None:
         try:
             result = float(value)
         except (TypeError, ValueError):
             return default
         return result if math.isfinite(result) else default
 
-    def positive(value: Any) -> Optional[float]:
+    def positive(value: Any) -> float | None:
         result = number(value)
         return result if result is not None and result > 0 else None
 
@@ -331,7 +341,7 @@ def restyle_svg(
     def classes(node: ET.Element) -> set[str]:
         return {token.lower() for token in str(node.get("class", "") or "").replace(",", " ").split() if token}
 
-    def data(node: ET.Element, name: str) -> Optional[str]:
+    def data(node: ET.Element, name: str) -> str | None:
         current = node.get(f"data-source-{name}")
         if current is not None:
             return current
@@ -340,8 +350,8 @@ def restyle_svg(
             (value for key, value in node.attrib.items() if key.startswith("data-") and key.endswith(suffix)), None
         )
 
-    def style_map(node: ET.Element) -> Dict[str, str]:
-        result: Dict[str, str] = {}
+    def style_map(node: ET.Element) -> dict[str, str]:
+        result: dict[str, str] = {}
         for part in str(node.get("style", "") or "").split(";"):
             if ":" in part:
                 key, value = part.split(":", 1)
@@ -372,8 +382,8 @@ def restyle_svg(
     def user_set(key: str) -> bool:
         return first(overrides.get(key), default=0.0) >= 0.5
 
-    def semantic_groups() -> List[ET.Element]:
-        groups: List[ET.Element] = []
+    def semantic_groups() -> list[ET.Element]:
+        groups: list[ET.Element] = []
 
         def walk(node: ET.Element, inside_text: bool = False) -> None:
             token = classes(node)
@@ -389,17 +399,20 @@ def restyle_svg(
         if groups:
             return groups
         indexed = [
-            node for node in root.iter()
+            node
+            for node in root.iter()
             if xml_tag(node.tag) in drawables
             and (node.get("data-char-index") is not None or node.get("data-word-index") is not None)
         ]
         if indexed:
             return indexed
-        containers = [node for node in root.iter() if xml_tag(node.tag) == "g" and classes(node) & {"handwriting", "ink"}]
+        containers = [
+            node for node in root.iter() if xml_tag(node.tag) == "g" and classes(node) & {"handwriting", "ink"}
+        ]
         return containers or ink_nodes()
 
-    def ink_nodes() -> List[ET.Element]:
-        result: List[ET.Element] = []
+    def ink_nodes() -> list[ET.Element]:
+        result: list[ET.Element] = []
 
         def walk(node: ET.Element, active: bool = False) -> None:
             token = classes(node)
@@ -422,14 +435,14 @@ def restyle_svg(
             node.set("data-source-base-transform", saved)
         return saved
 
-    def group_bbox(node: ET.Element) -> Optional[Tuple[float, float, float, float]]:
+    def group_bbox(node: ET.Element) -> tuple[float, float, float, float] | None:
         current = node.get("transform")
         base = base_transform(node)
         if base:
             node.set("transform", base)
         else:
             node.attrib.pop("transform", None)
-        primitives: List[Dict[str, Any]] = []
+        primitives: list[dict[str, Any]] = []
         try:
             _collect_svg_primitives(
                 node=node,
@@ -528,13 +541,19 @@ def restyle_svg(
     boxes = [(node, group_bbox(node)) for node in groups]
     boxes = [(node, box) for node, box in boxes if box is not None]
     spacing_requested = any(key in overrides for key in ("letter_spacing", "word_spacing", "line_height"))
-    shifts: Dict[int, float] = {id(node): 0.0 for node, _ in boxes}
-    line_shifts: Dict[int, float] = {id(node): 0.0 for node, _ in boxes}
+    shifts: dict[int, float] = {id(node): 0.0 for node, _ in boxes}
+    line_shifts: dict[int, float] = {id(node): 0.0 for node, _ in boxes}
     if spacing_requested and len(boxes) > 1:
-        text_lines = {index: str(saved_style.get("text", "") or "")[:index].count("\n")
-                      for index, char in enumerate(str(saved_style.get("text", "") or "")) if not char.isspace()}
-        slot_lines = {int(item.get("index", -1)): int(item.get("line", 0))
-                      for item in saved_style.get("char_slots", []) if isinstance(item, dict)}
+        text_lines = {
+            index: str(saved_style.get("text", "") or "")[:index].count("\n")
+            for index, char in enumerate(str(saved_style.get("text", "") or ""))
+            if not char.isspace()
+        }
+        slot_lines = {
+            int(item.get("index", -1)): int(item.get("line", 0))
+            for item in saved_style.get("char_slots", [])
+            if isinstance(item, dict)
+        }
         explicit = []
         for entry in boxes:
             line = number(entry[0].get("data-line"))
@@ -542,8 +561,10 @@ def restyle_svg(
             line = text_lines.get(int(char), slot_lines.get(int(char), line)) if char is not None else line
             explicit.append((entry, int(line) if line is not None else None))
         if explicit and all(line is not None for _, line in explicit):
-            grouped = {line: [entry for entry, item_line in explicit if item_line == line]
-                       for line in sorted({line for _, line in explicit if line is not None})}
+            grouped = {
+                line: [entry for entry, item_line in explicit if item_line == line]
+                for line in sorted({line for _, line in explicit if line is not None})
+            }
             lines = list(grouped.values())
         else:
             heights = [max(1.0, box[3] - box[2]) for _, box in boxes]
@@ -569,7 +590,7 @@ def restyle_svg(
                 ),
             )
             dx = 0.0
-            previous: Optional[ET.Element] = None
+            previous: ET.Element | None = None
             for node, _ in ordered:
                 if previous is not None:
                     dx += (letter - source_letter) * letter_unit
@@ -625,22 +646,27 @@ def restyle_svg(
         final_width = max(1.0, base_width * scale + abs(tangent) * base_height * scale + max_x - min_x)
         final_height = max(1.0, base_height * scale + max_y - min_y)
         for node, _ in boxes:
-            managed = (f"translate({fmt(skew_offset + shifts[id(node)])} "
-                       f"{fmt(y_offset + line_shifts[id(node)])}) skewX({fmt(skew)}) scale({fmt(scale)})")
+            managed = (
+                f"translate({fmt(skew_offset + shifts[id(node)])} "
+                f"{fmt(y_offset + line_shifts[id(node)])}) skewX({fmt(skew)}) scale({fmt(scale)})"
+            )
             transform = " ".join(part for part in (managed, base_transform(node)) if part).strip()
             node.set("transform", transform)
         root.set("width", fmt(final_width))
         root.set("height", fmt(final_height))
         root.set("viewBox", f"0 0 {fmt(final_width)} {fmt(final_height)}")
-        paper_rects = [rect for rect in root.iter()
-                       if xml_tag(rect.tag) == "rect" and classes(rect) & {"paper-fill", "background-fill", "paper"}]
+        paper_rects = [
+            rect
+            for rect in root.iter()
+            if xml_tag(rect.tag) == "rect" and classes(rect) & {"paper-fill", "background-fill", "paper"}
+        ]
         if not paper_rects:
             paper_rects = [rect for rect in list(root) if xml_tag(rect.tag) == "rect"][:1]
         for rect in paper_rects:
-                rect.set("x", "0")
-                rect.set("y", "0")
-                rect.set("width", fmt(final_width))
-                rect.set("height", fmt(final_height))
+            rect.set("x", "0")
+            rect.set("y", "0")
+            rect.set("width", fmt(final_width))
+            rect.set("height", fmt(final_height))
 
     background = str(overrides.get("paper_bg", "") or "").strip()
     background_requested = "paper_bg" in overrides or user_set("paper_bg_user_set")
@@ -664,6 +690,7 @@ def restyle_svg(
     if background_requested and re.fullmatch(r"#[0-9a-fA-F]{3,8}", background):
         root.set("data-source-paper-bg", background)
     return serialize()
+
 
 __all__ = [
     "_build_source_image_prompt",

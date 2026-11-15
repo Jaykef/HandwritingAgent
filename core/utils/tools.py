@@ -7,7 +7,7 @@ import io
 import re
 from html import escape
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 from ..synthesis.models import InkDocument, Point, normalize_style
@@ -15,34 +15,68 @@ from .geometry import _as_bool, _clamp_control_points, _points_to_path, _prepare
 
 FONT_DIR = Path(__file__).resolve().parents[2] / "assets" / "fonts"
 _FONT_SPECS = {
-    "gauntly": ("GauntlyRegular-nRoOJ.ttf", 60, .7, 2, .74, -2.6), "einstein": ("Einstein.ttf", 60, .7, 2, .74, -2.6),
-    "plain_sans": (next((str(p) for p in (Path("/System/Library/Fonts/Supplemental/Arial.ttf"), Path("/System/Library/Fonts/Helvetica.ttc")) if p.exists()), "GauntlyRegular-nRoOJ.ttf"), 60, .7, 2, .76, 0),
-    "yrdzst_extralight": ("YRDZST-Extralight.ttf", 58, 2, 5, .92, 0), "fzkai_z03_regular": ("FZKai-Z03-Regular.ttf", 50, 2, 5, .92, 0),
-    "hanyi_senty_garden": ("HanyiSentyGarden.ttf", 60, 2, 6, .92, 0), "pecita_book": ("Pecita.otf", 60, 1.5, 5, .90, 0),
-    "brotherland_signature": ("BrotherlandSignatureBold.otf", 60, 1, 2, .90, 0), "darlington_demo": ("DarlingtonDemo.ttf", 58, 1, 3, .88, 0),
-    "halimun": ("Halimun.ttf", 36, .7, 2.5, .82, 0), "skeetch": ("emerald/fonts/type1/emerald/fskmw.pfb", 60, 1.2, 2, .90, 0),
-    "tall_paul": ("emerald/fonts/type1/emerald/ftpmw.pfb", 60, 1.1, 2, .88, 0), "sujie": ("Sujie.otf", 60, 2, 4, .92, 0),
-    "hanyi_senty_snow_mountain": ("HanyiSentySnowMountain.ttf", 60, 2, 5, .92, 0), "my_handwriting": ("MyHandwriting.ttf", 60, 1, 4, .92, 0),
+    "gauntly": ("GauntlyRegular-nRoOJ.ttf", 60, 0.7, 2, 0.74, -2.6),
+    "einstein": ("Einstein.ttf", 60, 0.7, 2, 0.74, -2.6),
+    "plain_sans": (
+        next(
+            (
+                str(p)
+                for p in (
+                    Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
+                    Path("/System/Library/Fonts/Helvetica.ttc"),
+                )
+                if p.exists()
+            ),
+            "GauntlyRegular-nRoOJ.ttf",
+        ),
+        60,
+        0.7,
+        2,
+        0.76,
+        0,
+    ),
+    "yrdzst_extralight": ("YRDZST-Extralight.ttf", 58, 2, 5, 0.92, 0),
+    "fzkai_z03_regular": ("FZKai-Z03-Regular.ttf", 50, 2, 5, 0.92, 0),
+    "hanyi_senty_garden": ("HanyiSentyGarden.ttf", 60, 2, 6, 0.92, 0),
+    "pecita_book": ("Pecita.otf", 60, 1.5, 5, 0.90, 0),
+    "brotherland_signature": ("BrotherlandSignatureBold.otf", 60, 1, 2, 0.90, 0),
+    "darlington_demo": ("DarlingtonDemo.ttf", 58, 1, 3, 0.88, 0),
+    "halimun": ("Halimun.ttf", 36, 0.7, 2.5, 0.82, 0),
+    "skeetch": ("emerald/fonts/type1/emerald/fskmw.pfb", 60, 1.2, 2, 0.90, 0),
+    "tall_paul": ("emerald/fonts/type1/emerald/ftpmw.pfb", 60, 1.1, 2, 0.88, 0),
+    "sujie": ("Sujie.otf", 60, 2, 4, 0.92, 0),
+    "hanyi_senty_snow_mountain": ("HanyiSentySnowMountain.ttf", 60, 2, 5, 0.92, 0),
+    "my_handwriting": ("MyHandwriting.ttf", 60, 1, 4, 0.92, 0),
 }
 
 
-def resolve_style_preset(glyph_style: str) -> Dict[str, Any]:
+def resolve_style_preset(glyph_style: str) -> dict[str, Any]:
     key = str(glyph_style or "").strip().lower()
     if key not in _FONT_SPECS:
         raise ValueError(f"Unsupported glyph_style: {glyph_style!r}")
     filename, size, spacing, width, spacing_mul, slant = _FONT_SPECS[key]
     path = Path(filename) if Path(filename).is_absolute() else FONT_DIR / filename
-    return {"source": "font", "font_path": str(path), "solid_fill": True, "font_size": float(size),
-            "letter_spacing": float(spacing), "trace_width": float(width), "speed": 10.0, "variant_scale": 1.0,
-            "entry_pull": .016 if slant else 0., "exit_pull": .022 if slant else 0., "slant_delta": float(slant),
-            "spacing_mul": float(spacing_mul)}
+    return {
+        "source": "font",
+        "font_path": str(path),
+        "solid_fill": True,
+        "font_size": float(size),
+        "letter_spacing": float(spacing),
+        "trace_width": float(width),
+        "speed": 10.0,
+        "variant_scale": 1.0,
+        "entry_pull": 0.016 if slant else 0.0,
+        "exit_pull": 0.022 if slant else 0.0,
+        "slant_delta": float(slant),
+        "spacing_mul": float(spacing_mul),
+    }
 
 
-def wrap_font_source_text(text: str, _style: Dict[str, Any], **_: Any) -> str:
+def wrap_font_source_text(text: str, _style: dict[str, Any], **_: Any) -> str:
     return "\n".join(line.rstrip() for line in str(text or "").split("\n"))
 
 
-def render_font_sample(text: str, style: Dict[str, Any]) -> Optional[Dict[str, str]]:
+def render_font_sample(text: str, style: dict[str, Any]) -> dict[str, str] | None:
     value = str(text or "").strip()
     if not value:
         return None

@@ -5,7 +5,8 @@ import os
 import re
 import sys
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 
 NO_THINKING_PROMPT = """
 You are an expert handwriting synthesis agent. Discretely imitate the supplied handwriting to write the exact target text. Respond immediately without reasoning, commentary, or a <thinking> block.
@@ -135,7 +136,10 @@ def run(args: Any, batch_runner: Callable[..., None]) -> int:
         }
         try:
             suffix = f" sample={sample:04d}" if sample is not None else ""
-            print(f"[ablation] subject={subject} provider={provider} model={model} thinking={thinking}{suffix}", flush=True)
+            print(
+                f"[ablation] subject={subject} provider={provider} model={model} thinking={thinking}{suffix}",
+                flush=True,
+            )
             batch_runner(
                 data_dir=data_dir,
                 manifest_path=manifest,
@@ -162,5 +166,11 @@ def run(args: Any, batch_runner: Callable[..., None]) -> int:
             completed.append({**metadata, "out_dir": str(out_dir), "status": "failed", "error": str(exc)})
 
     failed = sum(item["status"] == "failed" for item in completed)
-    print(json.dumps({"ablation": "custom", "ablation_config": folder, "runs": completed, "failed": failed}, ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {"ablation": "custom", "ablation_config": folder, "runs": completed, "failed": failed},
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     return int(bool(failed))

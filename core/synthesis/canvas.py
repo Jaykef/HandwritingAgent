@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import math
 import re
-from typing import Any, Dict, Iterable, List, Tuple
+from typing import Any
+from collections.abc import Iterable
 
 from .models import InkDocument
 from ..utils.geometry import _clamp, _median, _quantile_sorted
@@ -15,7 +16,7 @@ def canvas_grid_metrics(
     grid_cols: int,
     grid_rows: int,
     mode: str = "fill",
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """Resolve grid origin, size, and cell metrics for debug canvas overlays."""
     cols = int(max(0, grid_cols))
     rows = int(max(0, grid_rows))
@@ -53,13 +54,13 @@ def canvas_grid_metrics(
 
 
 def canvas_grid_line_segments(
-    metrics: Dict[str, float],
+    metrics: dict[str, float],
     *,
     grid_cols: int,
     grid_rows: int,
     square_tiles: bool = False,
     tile_px: float = 12.0,
-) -> List[Dict[str, float | str]]:
+) -> list[dict[str, float | str]]:
     """Return vertical/horizontal grid guide segments in canvas coordinates."""
     origin_x = float(metrics.get("origin_x", 0.0) or 0.0)
     origin_y = float(metrics.get("origin_y", 0.0) or 0.0)
@@ -70,7 +71,7 @@ def canvas_grid_line_segments(
     if grid_w <= 0.0 or grid_h <= 0.0:
         return []
 
-    segments: List[Dict[str, float | str]] = []
+    segments: list[dict[str, float | str]] = []
     if square_tiles:
         step = max(2.0, min(64.0, float(tile_px or 12.0)))
         x = origin_x
@@ -93,13 +94,13 @@ def canvas_grid_line_segments(
 
 
 def guide_line_segments(
-    bands: Iterable[Dict[str, float]],
+    bands: Iterable[dict[str, float]],
     *,
     x0: float,
     x1: float,
-) -> List[Dict[str, float | str]]:
+) -> list[dict[str, float | str]]:
     """Expand guide bands into top, middle, and bottom horizontal guide lines."""
-    lines: List[Dict[str, float | str]] = []
+    lines: list[dict[str, float | str]] = []
     for band in bands:
         try:
             top_y = float(band.get("top_y", 0.0))
@@ -110,7 +111,11 @@ def guide_line_segments(
             top_y, bottom_y = bottom_y, top_y
         mid_value = band.get("mid_y", None)
         try:
-            mid_y = float(mid_value) if mid_value is not None and math.isfinite(float(mid_value)) else top_y + ((bottom_y - top_y) * 0.5)
+            mid_y = (
+                float(mid_value)
+                if mid_value is not None and math.isfinite(float(mid_value))
+                else top_y + ((bottom_y - top_y) * 0.5)
+            )
         except Exception:
             mid_y = top_y + ((bottom_y - top_y) * 0.5)
         lines.extend(
@@ -128,8 +133,8 @@ def debug_guide_top_bottom(
     *,
     origin_y: float,
     grid_h: float,
-    style: Dict[str, Any],
-) -> Tuple[float, float]:
+    style: dict[str, Any],
+) -> tuple[float, float]:
     """Derive top/bottom handwriting guide lines from slots or stroke geometry."""
     try:
         raw_slots = style.get("char_slots", []) if isinstance(style, dict) else []
@@ -139,9 +144,9 @@ def debug_guide_top_bottom(
         grid_rows = 0
     if isinstance(raw_slots, list) and raw_slots and grid_h > 0.0 and grid_rows > 1:
         cell_h = max(1.0, float(grid_h) / float(grid_rows))
-        tops: List[float] = []
-        bottoms: List[float] = []
-        heights: List[float] = []
+        tops: list[float] = []
+        bottoms: list[float] = []
+        heights: list[float] = []
         for entry in raw_slots:
             if not isinstance(entry, dict):
                 continue
@@ -167,7 +172,9 @@ def debug_guide_top_bottom(
                 filtered = [float(b) for b, h in zip(bottoms, heights) if float(h) <= float(med_h * 1.35)]
                 if len(filtered) >= 2:
                     core_bottoms = filtered
-            bottom = float(_quantile_sorted(sorted(float(v) for v in core_bottoms), 0.68 if len(core_bottoms) >= 4 else 0.80))
+            bottom = float(
+                _quantile_sorted(sorted(float(v) for v in core_bottoms), 0.68 if len(core_bottoms) >= 4 else 0.80)
+            )
             min_y = float(origin_y + 2.0)
             max_y = float(origin_y + grid_h - 2.0)
             if bottom > max_y:
@@ -182,8 +189,8 @@ def debug_guide_top_bottom(
             bottom = _clamp(bottom, top + 2.0, max_y)
             return float(top), float(bottom)
 
-    y_mins: List[float] = []
-    y_maxs: List[float] = []
+    y_mins: list[float] = []
+    y_maxs: list[float] = []
     for stroke in doc.strokes:
         ys = [float(p.y) for p in stroke.points if math.isfinite(float(p.y))]
         if ys:
@@ -229,14 +236,11 @@ def debug_guide_top_bottom(
     return float(top), float(bottom)
 
 
-def source_svg_element_y_values(elem: Dict[str, Any]) -> List[float]:
+def source_svg_element_y_values(elem: dict[str, Any]) -> list[float]:
     elem_type = str(elem.get("type", "path") or "path").strip().lower()
-    values: List[float] = []
+    values: list[float] = []
     if elem_type == "path":
-        nums = [
-            float(token)
-            for token in re.findall(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", str(elem.get("d", "") or ""))
-        ]
+        nums = [float(token) for token in re.findall(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", str(elem.get("d", "") or ""))]
         return [float(v) for v in nums[1::2] if math.isfinite(float(v))]
     if elem_type in {"circle", "ellipse"}:
         try:
@@ -261,24 +265,23 @@ def source_svg_element_y_values(elem: Dict[str, Any]) -> List[float]:
         return [y, y + h]
     if elem_type in {"polyline", "polygon"}:
         nums = [
-            float(token)
-            for token in re.findall(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", str(elem.get("points", "") or ""))
+            float(token) for token in re.findall(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", str(elem.get("points", "") or ""))
         ]
         return [float(v) for v in nums[1::2] if math.isfinite(float(v))]
     return []
 
 
 def source_svg_guide_bands(
-    source_elements: List[Dict[str, Any]],
-    char_slots: List[Dict[str, Any]],
+    source_elements: list[dict[str, Any]],
+    char_slots: list[dict[str, Any]],
     *,
     grid_h: float,
     origin_y: float,
-) -> List[Dict[str, float]]:
+) -> list[dict[str, float]]:
     """Derive guide bands from source SVG path geometry."""
     if not source_elements:
         return []
-    line_by_index: Dict[int, int] = {}
+    line_by_index: dict[int, int] = {}
     for entry in list(char_slots or []):
         if not isinstance(entry, dict):
             continue
@@ -287,7 +290,7 @@ def source_svg_guide_bands(
         except Exception:
             continue
 
-    grouped: Dict[int, List[Tuple[float, float]]] = {}
+    grouped: dict[int, list[tuple[float, float]]] = {}
     for char_data in source_elements:
         if not isinstance(char_data, dict):
             continue
@@ -295,7 +298,7 @@ def source_svg_guide_bands(
             char_idx = int(char_data.get("char_index", -1))
         except Exception:
             char_idx = -1
-        y_values: List[float] = []
+        y_values: list[float] = []
         for elem in list(char_data.get("elements", []) or []):
             if isinstance(elem, dict):
                 y_values.extend(source_svg_element_y_values(elem))
@@ -306,7 +309,7 @@ def source_svg_guide_bands(
 
     min_y = float(origin_y + 2.0)
     max_y = float(origin_y + grid_h - 2.0) if grid_h > 0.0 else float("inf")
-    bands: List[Dict[str, float]] = []
+    bands: list[dict[str, float]] = []
     for line_idx in sorted(grouped.keys()):
         spans = grouped.get(line_idx, [])
         if not spans:
@@ -319,9 +322,7 @@ def source_svg_guide_bands(
         if len(bottoms) >= 3 and len(heights) == len(bottoms):
             med_h = float(_quantile_sorted(sorted(float(v) for v in heights), 0.5))
             filtered = [
-                float(bottom)
-                for bottom, height in zip(bottoms, heights)
-                if float(height) <= float(med_h * 1.55)
+                float(bottom) for bottom, height in zip(bottoms, heights) if float(height) <= float(med_h * 1.55)
             ]
             if len(filtered) >= 2:
                 core_bottoms = filtered

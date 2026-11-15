@@ -11,7 +11,7 @@ import re
 import threading
 import time
 from dataclasses import dataclass
-from typing import Any, Dict, Optional
+from typing import Any
 
 import requests
 from google import genai
@@ -19,17 +19,17 @@ from google.genai import types
 from openai import OpenAI
 from PIL import Image
 
-DEFAULT_MODELS: Dict[str, str] = {
+default_models: dict[str, str] = {
     "openai": "gpt-5.6-sol",
     "gemini": "gemini-3.5-flash",
     "anthropic": "claude-opus-4-7",
 }
-SUPPORTED_PROVIDERS = frozenset(DEFAULT_MODELS)
+supported_providers = frozenset(default_models)
 _LOGGER = logging.getLogger(__name__)
 
 GEMINI_SDK_MIN_VERSION = "1.73.1"
 _GEMINI_CLIENT_CACHE_LOCK = threading.Lock()
-_GEMINI_CLIENT_CACHE: Dict[str, Any] = {}
+_GEMINI_CLIENT_CACHE: dict[str, Any] = {}
 
 ANTHROPIC_API_URL = (
     os.getenv("ANTHROPIC_API_URL", "https://api.anthropic.com/v1/messages").strip()
@@ -45,9 +45,7 @@ _OPENAI_REASONING_SKIP = frozenset({"skip", "false", "off", "no", "disable", "di
 _OPENAI_TEXT_VERBOSITY_ALLOWED = frozenset({"low", "medium", "high"})
 
 
-def _openai_reasoning(
-    thinking_level: Optional[str] = None, thinking_enabled: Optional[bool] = None
-) -> Optional[Dict[str, Any]]:
+def _openai_reasoning(thinking_level: str | None = None, thinking_enabled: bool | None = None) -> dict[str, Any] | None:
     """
     Build the `reasoning` object for `client.responses.create`.
     Effort levels: none, minimal, low, medium, high, xhigh (model-dependent).
@@ -65,14 +63,14 @@ def _openai_reasoning(
             f"Use one of: {', '.join(sorted(_OPENAI_REASONING_ALLOWED))} "
             f"or one of: {', '.join(sorted(_OPENAI_REASONING_SKIP))} to disable."
         )
-    out: Dict[str, Any] = {"effort": raw}
+    out: dict[str, Any] = {"effort": raw}
     summary = os.getenv("OPENAI_REASONING_SUMMARY", "").strip().lower()
     if summary in ("auto", "detailed", "concise"):
         out["summary"] = summary
     return out
 
 
-def _openai_build_text_param() -> Optional[Dict[str, Any]]:
+def _openai_build_text_param() -> dict[str, Any] | None:
     """Build optional Responses API text configuration."""
     raw = os.getenv("OPENAI_TEXT_VERBOSITY", "").strip().lower()
     if not raw:
@@ -84,7 +82,7 @@ def _openai_build_text_param() -> Optional[Dict[str, Any]]:
     return {"verbosity": raw}
 
 
-def _openai_tokens(requested: int, reasoning: Optional[Dict[str, Any]]) -> int:
+def _openai_tokens(requested: int, reasoning: dict[str, Any] | None) -> int:
     """Reasoning consumes output token budget; keep a floor so responses do not end incomplete mid-think."""
     req = max(1, int(requested))
     if not reasoning:
@@ -112,7 +110,7 @@ def _openai_extract_output_text(response: Any) -> str:
     return text
 
 
-def _openai_has_temperature(model: Optional[str]) -> bool:
+def _openai_has_temperature(model: str | None) -> bool:
     """
     GPT-5 reasoning models may reject sampling params like `temperature`.
     Keep this conservative and omit `temperature` for gpt-5* ids.
@@ -188,7 +186,7 @@ def _load_gemini_sdk() -> tuple[Any, Any]:
     return genai, types
 
 
-def _gemini_model_name(model: Optional[str]) -> str:
+def _gemini_model_name(model: str | None) -> str:
     raw = str(model or "").strip().lower()
     alias_map = {
         "gemini-3.1-pro-preview": "gemini-3-pro-preview",
@@ -199,9 +197,9 @@ def _gemini_model_name(model: Optional[str]) -> str:
     return alias_map.get(raw, raw)
 
 
-def models() -> Dict[str, str]:
+def models() -> dict[str, str]:
     gemini_base = _gemini_model_name(
-        os.getenv("GEMINI_MODEL", DEFAULT_MODELS["gemini"]).strip() or DEFAULT_MODELS["gemini"]
+        os.getenv("GEMINI_MODEL", default_models["gemini"]).strip() or default_models["gemini"]
     )
     gemini_generated_image = _gemini_model_name(
         os.getenv("GEMINI_GENERATED_IMAGE_MODEL", "").strip()
@@ -210,8 +208,8 @@ def models() -> Dict[str, str]:
     )
     gemini_text_default = _gemini_model_name(os.getenv("GEMINI_TEXT_MODEL", "").strip() or "gemini-3.5-flash")
     return {
-        "openai": os.getenv("OPENAI_MODEL", DEFAULT_MODELS["openai"]).strip() or DEFAULT_MODELS["openai"],
-        "anthropic": os.getenv("ANTHROPIC_MODEL", DEFAULT_MODELS["anthropic"]).strip() or DEFAULT_MODELS["anthropic"],
+        "openai": os.getenv("OPENAI_MODEL", default_models["openai"]).strip() or default_models["openai"],
+        "anthropic": os.getenv("ANTHROPIC_MODEL", default_models["anthropic"]).strip() or default_models["anthropic"],
         "gemini": gemini_base,
         "gemini_text": gemini_text_default,
         "gemini_image": _gemini_model_name(os.getenv("GEMINI_IMAGE_MODEL", gemini_base).strip() or gemini_base),
@@ -234,7 +232,7 @@ def get_default_provider() -> str:
     return "openai"
 
 
-def _anthropic_model_name(model: Optional[str]) -> str:
+def _anthropic_model_name(model: str | None) -> str:
     raw = str(model or "").strip().lower()
     # Accept common alias/typo variants and normalize to a supported model id.
     alias_map = {
@@ -243,13 +241,13 @@ def _anthropic_model_name(model: Optional[str]) -> str:
     return alias_map.get(raw, raw)
 
 
-def _is_anthropic_opus_47(model: Optional[str]) -> bool:
+def _is_anthropic_opus_47(model: str | None) -> bool:
     return _anthropic_model_name(model).startswith("claude-opus-4-7")
 
 
 def _anthropic_overrides(
-    model: Optional[str], thinking_level: Optional[str] = None, thinking_enabled: Optional[bool] = None
-) -> Dict[str, Any]:
+    model: str | None, thinking_level: str | None = None, thinking_enabled: bool | None = None
+) -> dict[str, Any]:
     if not _is_anthropic_opus_47(model):
         return {}
     if thinking_enabled is False:
@@ -262,7 +260,7 @@ def _anthropic_overrides(
     return {"thinking": {"type": "adaptive"}, "output_config": {"effort": level}}
 
 
-def _anthropic_json_prefill(response_mime_type: Optional[str], response_json_schema: Any) -> str:
+def _anthropic_json_prefill(response_mime_type: str | None, response_json_schema: Any) -> str:
     mime = str(response_mime_type or "").strip().lower()
     if mime != "application/json":
         return ""
@@ -281,7 +279,7 @@ def _anthropic_apply_prefill(text: str, prefix: str) -> str:
     return f"{prefix}{stripped}"
 
 
-def _anthropic_image_limits(model: Optional[str]) -> tuple[int, int]:
+def _anthropic_image_limits(model: str | None) -> tuple[int, int]:
     if _is_anthropic_opus_47(model):
         return 2576, 3_750_000
     return 1568, 1_150_000
@@ -319,7 +317,7 @@ def _resize_image(data_url: str, *, max_longest: int, max_pixels: int) -> str:
         except Exception:
             return data_url
     out = BytesIO()
-    save_kwargs: Dict[str, Any] = {}
+    save_kwargs: dict[str, Any] = {}
     has_alpha = "A" in str(getattr(resized, "mode", ""))
     mime = "image/png" if has_alpha else "image/jpeg"
     fmt = "PNG" if has_alpha else "JPEG"
@@ -331,7 +329,7 @@ def _resize_image(data_url: str, *, max_longest: int, max_pixels: int) -> str:
     return f"data:{mime};base64,{base64.b64encode(out.getvalue()).decode('ascii')}"
 
 
-def _anthropic_image(image: Any, model: Optional[str]) -> tuple[str, str]:
+def _anthropic_image(image: Any, model: str | None) -> tuple[str, str]:
     data_url = _image_to_data_url(image)
     max_longest, max_pixels = _anthropic_image_limits(model)
     data_url = _resize_image(
@@ -382,7 +380,7 @@ def _anthropic_text(message: Any) -> tuple[str, str]:
     )
 
 
-def _anthropic_headers(*, betas: Optional[list[str]] = None) -> Dict[str, str]:
+def _anthropic_headers(*, betas: list[str] | None = None) -> dict[str, str]:
     headers = {
         "x-api-key": _require_key("ANTHROPIC_API_KEY"),
         "anthropic-version": ANTHROPIC_API_VERSION,
@@ -394,7 +392,7 @@ def _anthropic_headers(*, betas: Optional[list[str]] = None) -> Dict[str, str]:
     return headers
 
 
-def _anthropic_max_tokens(max_tokens: Optional[int], *, model: Optional[str], image: bool = False) -> int:
+def _anthropic_max_tokens(max_tokens: int | None, *, model: str | None, image: bool = False) -> int:
     if max_tokens is not None:
         return max(1, int(max_tokens))
     if _is_anthropic_opus_47(model):
@@ -403,8 +401,8 @@ def _anthropic_max_tokens(max_tokens: Optional[int], *, model: Optional[str], im
 
 
 def _anthropic_post_messages(
-    payload: Dict[str, Any], *, timeout: float, betas: Optional[list[str]] = None
-) -> Dict[str, Any]:
+    payload: dict[str, Any], *, timeout: float, betas: list[str] | None = None
+) -> dict[str, Any]:
     response = requests.post(
         ANTHROPIC_API_URL,
         headers=_anthropic_headers(betas=betas),
@@ -442,8 +440,8 @@ class ProviderResponse:
     model: str
     text: str
     thinking: str = ""
-    reasoning_tokens: Optional[int] = None
-    raw_response: Optional[Dict[str, Any]] = None
+    reasoning_tokens: int | None = None
+    raw_response: dict[str, Any] | None = None
 
 
 @dataclass
@@ -465,10 +463,10 @@ class ProviderError(RuntimeError):
 
 
 _PROVIDER_RESPONSE_TRACE_LOCK = threading.RLock()
-_PROVIDER_RESPONSE_TRACE: Optional[list[Dict[str, Any]]] = []
+_PROVIDER_RESPONSE_TRACE: list[dict[str, Any]] | None = []
 
 
-def _trace() -> list[Dict[str, Any]]:
+def _trace() -> list[dict[str, Any]]:
     """Return the response buffer while its lock is held."""
     global _PROVIDER_RESPONSE_TRACE
     if not isinstance(_PROVIDER_RESPONSE_TRACE, list):
@@ -482,7 +480,7 @@ def clear_trace() -> None:
         _trace().clear()
 
 
-def get_trace(*, clear: bool = False) -> list[Dict[str, Any]]:
+def get_trace(*, clear: bool = False) -> list[dict[str, Any]]:
     """Return serialisable provider responses; tracing never affects generation."""
     with _PROVIDER_RESPONSE_TRACE_LOCK:
         trace = _trace()
@@ -492,7 +490,7 @@ def get_trace(*, clear: bool = False) -> list[Dict[str, Any]]:
     return items
 
 
-def take_trace() -> list[Dict[str, Any]]:
+def take_trace() -> list[dict[str, Any]]:
     """Return and clear the recorded responses."""
     return get_trace(clear=True)
 
@@ -536,7 +534,7 @@ def _record(response: ProviderResponse, *, suppress_reasoning: bool = False) -> 
     """Record provider output best-effort; telemetry must never fail generation."""
     try:
         _warn_thinking(response=response, suppress_reasoning=suppress_reasoning)
-        item: Dict[str, Any] = {
+        item: dict[str, Any] = {
             "provider": str(response.provider or ""),
             "model": str(response.model or ""),
             "text": str(response.text or ""),
@@ -655,7 +653,7 @@ def _gemini_images(response: Any) -> tuple[list[GeneratedImage], str]:
         data = getattr(inline, "data", None)
         if data is None and isinstance(inline, dict):
             data = inline.get("data")
-        raw: Optional[bytes] = None
+        raw: bytes | None = None
         if isinstance(data, (bytes, bytearray)):
             raw = bytes(data)
         elif isinstance(data, str) and data.strip():
@@ -679,20 +677,20 @@ def _gemini_images(response: Any) -> tuple[list[GeneratedImage], str]:
     return images, _clean_text("\n".join(text_parts))
 
 
-def _gemini_model_token(model: Optional[str]) -> str:
+def _gemini_model_token(model: str | None) -> str:
     return str(model or "").strip().lower()
 
 
-def _gemini_is_flash_model(model: Optional[str]) -> bool:
+def _gemini_is_flash_model(model: str | None) -> bool:
     token = _gemini_model_token(model)
     return "flash" in token and "pro" not in token
 
 
-def _gemini_is_pro_model(model: Optional[str]) -> bool:
+def _gemini_is_pro_model(model: str | None) -> bool:
     return "pro" in _gemini_model_token(model)
 
 
-def _gemini_default_thinking(model: Optional[str], *, image_mode: bool) -> str:
+def _gemini_default_thinking(model: str | None, *, image_mode: bool) -> str:
     override_keys = (
         ("GEMINI_IMAGE_THINKING_LEVEL", "GEMINI_THINKING_LEVEL")
         if image_mode
@@ -705,7 +703,7 @@ def _gemini_default_thinking(model: Optional[str], *, image_mode: bool) -> str:
     return "medium"
 
 
-def _gemini_temperature_value(model: Optional[str], temperature: Optional[float]) -> Optional[float]:
+def _gemini_temperature_value(model: str | None, temperature: float | None) -> float | None:
     override = str(os.getenv("GEMINI_TEMPERATURE", "") or "").strip()
     if override:
         try:
@@ -723,11 +721,11 @@ def _gemini_temperature_value(model: Optional[str], temperature: Optional[float]
 
 
 def _gemini_thinking(
-    model: Optional[str],
-    thinking_level: Optional[str],
+    model: str | None,
+    thinking_level: str | None,
     *,
     image_mode: bool,
-) -> Optional[str]:
+) -> str | None:
     token = _gemini_model_token(model)
     level = str(thinking_level or "").strip().lower() or _gemini_default_thinking(token, image_mode=image_mode)
     if not level:
@@ -745,11 +743,11 @@ def _gemini_thinking(
 
 def _gemini_thinking_config(
     types_module: Any,
-    thinking_level: Optional[str],
+    thinking_level: str | None,
     *,
-    model: Optional[str],
+    model: str | None,
     image_mode: bool,
-    thinking_enabled: Optional[bool] = None,
+    thinking_enabled: bool | None = None,
 ) -> Any:
     if thinking_enabled is False:
         return None
@@ -759,7 +757,7 @@ def _gemini_thinking_config(
     fields = set(getattr(getattr(types_module, "ThinkingConfig", None), "model_fields", {}).keys())
     if "thinking_level" in fields:
         return types_module.ThinkingConfig(thinking_level=level)
-    config_kwargs: Dict[str, Any] = {}
+    config_kwargs: dict[str, Any] = {}
     if "include_thoughts" in fields:
         config_kwargs["include_thoughts"] = True
     if "thinking_budget" in fields:
@@ -870,7 +868,7 @@ def _gemini_call_with_fallback(make_call: Any) -> Any:
     if not candidates:
         raise ProviderError("Missing API key: GEMINI_API_KEY or GOOGLE_API_KEY")
 
-    last_error: Optional[Exception] = None
+    last_error: Exception | None = None
     last_source = candidates[0][0]
     invalid_key_seen = False
     transport_retries = _gemini_retries()
@@ -909,8 +907,13 @@ def _gemini_call_with_fallback(make_call: Any) -> Any:
 
 
 def _openai_complete(
-    prompt: str, system: Optional[str], model: Optional[str], max_tokens: int, temperature: float,
-    thinking_level: Optional[str] = None, thinking_enabled: Optional[bool] = None,
+    prompt: str,
+    system: str | None,
+    model: str | None,
+    max_tokens: int,
+    temperature: float,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
 ) -> ProviderResponse:
     api_key = _require_key("OPENAI_API_KEY")
     client = _openai_client(api_key)
@@ -923,7 +926,7 @@ def _openai_complete(
     while attempts < 3:
         attempts += 1
         max_out = _openai_tokens(int(max_tokens), reasoning)
-        kwargs: Dict[str, Any] = {"model": use_model, "input": prompt, "max_output_tokens": max_out}
+        kwargs: dict[str, Any] = {"model": use_model, "input": prompt, "max_output_tokens": max_out}
         if _openai_has_temperature(use_model):
             kwargs["temperature"] = float(temperature)
         if system:
@@ -1009,7 +1012,7 @@ def _openai_vision_detail() -> str:
     return raw
 
 
-def _openai_image_to_input_item(image: Any) -> Dict[str, Any]:
+def _openai_image_to_input_item(image: Any) -> dict[str, Any]:
     detail = _openai_vision_detail()
     data_url = _image_to_data_url(image)
     # OpenAI vision docs note that `low` uses a 512x512 version, while higher-fidelity
@@ -1023,15 +1026,15 @@ def _openai_image_to_input_item(image: Any) -> Dict[str, Any]:
 
 def _openai_complete_image(
     prompt: str,
-    system: Optional[str],
-    model: Optional[str],
+    system: str | None,
+    model: str | None,
     image: Any,
-    max_tokens: Optional[int],
+    max_tokens: int | None,
     temperature: float,
-    response_mime_type: Optional[str] = None,
+    response_mime_type: str | None = None,
     response_json_schema: Any = None,
-    thinking_level: Optional[str] = None,
-    thinking_enabled: Optional[bool] = None,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
 ) -> ProviderResponse:
     api_key = _require_key("OPENAI_API_KEY")
     client = _openai_client(api_key)
@@ -1046,7 +1049,7 @@ def _openai_complete_image(
     last_text = ""
     while attempts < 3:
         attempts += 1
-        kwargs: Dict[str, Any] = {
+        kwargs: dict[str, Any] = {
             "model": use_model,
             "instructions": system or None,
             "input": [
@@ -1081,15 +1084,15 @@ def _openai_complete_image(
 
 def _anthropic_complete_image(
     prompt: str,
-    system: Optional[str],
-    model: Optional[str],
+    system: str | None,
+    model: str | None,
     image: Any,
-    max_tokens: Optional[int],
+    max_tokens: int | None,
     temperature: float,
-    response_mime_type: Optional[str] = None,
+    response_mime_type: str | None = None,
     response_json_schema: Any = None,
-    thinking_level: Optional[str] = None,
-    thinking_enabled: Optional[bool] = None,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
 ) -> ProviderResponse:
     use_model = _anthropic_model_name(model or models()["anthropic"])
     content = []
@@ -1098,7 +1101,7 @@ def _anthropic_complete_image(
         content.append({"type": "image", "source": {"type": "base64", "media_type": mime, "data": b64}})
     content.append({"type": "text", "text": prompt})
     json_prefill = _anthropic_json_prefill(response_mime_type, response_json_schema)
-    messages: list[Dict[str, Any]] = [
+    messages: list[dict[str, Any]] = [
         {
             "role": "user",
             "content": content,
@@ -1106,7 +1109,7 @@ def _anthropic_complete_image(
     ]
     if json_prefill:
         messages.append({"role": "assistant", "content": json_prefill})
-    payload: Dict[str, Any] = {
+    payload: dict[str, Any] = {
         "model": use_model,
         "max_tokens": _anthropic_max_tokens(max_tokens, model=use_model, image=True),
         "messages": messages,
@@ -1129,22 +1132,22 @@ def _anthropic_complete_image(
 
 def _gemini_complete_image(
     prompt: str,
-    system: Optional[str],
-    model: Optional[str],
+    system: str | None,
+    model: str | None,
     image: Any,
     attachments: Any,
-    max_tokens: Optional[int],
+    max_tokens: int | None,
     temperature: float,
-    response_mime_type: Optional[str] = None,
+    response_mime_type: str | None = None,
     response_json_schema: Any = None,
-    thinking_level: Optional[str] = None,
-    thinking_enabled: Optional[bool] = None,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
 ) -> ProviderResponse:
     _genai, types = _load_gemini_sdk()
     defaults = models()
     use_model = _gemini_model_name(model or defaults.get("gemini_image") or defaults["gemini"])
     temperature_value = _gemini_temperature_value(use_model, temperature)
-    config_kwargs: Dict[str, Any] = {"system_instruction": system or None}
+    config_kwargs: dict[str, Any] = {"system_instruction": system or None}
     if temperature_value is not None:
         config_kwargs["temperature"] = temperature_value
     if max_tokens is not None:
@@ -1221,8 +1224,8 @@ def _gemini_complete_image(
 
 def _gemini_generate_image(
     prompt: str,
-    system: Optional[str],
-    model: Optional[str],
+    system: str | None,
+    model: str | None,
     image: Any = None,
     temperature: float = 0.4,
 ) -> ProviderImageResponse:
@@ -1230,7 +1233,7 @@ def _gemini_generate_image(
     defaults = models()
     use_model = _gemini_model_name(model or defaults.get("gemini_generated_image") or "gemini-3.1-flash-image-preview")
     temperature_value = _gemini_temperature_value(use_model, temperature)
-    config_kwargs: Dict[str, Any] = {"system_instruction": system or None}
+    config_kwargs: dict[str, Any] = {"system_instruction": system or None}
     if temperature_value is not None:
         config_kwargs["temperature"] = temperature_value
     config = types.GenerateContentConfig(**config_kwargs)
@@ -1254,12 +1257,17 @@ def _gemini_generate_image(
 
 
 def _anthropic_complete(
-    prompt: str, system: Optional[str], model: Optional[str], max_tokens: int, temperature: float,
-    thinking_level: Optional[str] = None, thinking_enabled: Optional[bool] = None,
+    prompt: str,
+    system: str | None,
+    model: str | None,
+    max_tokens: int,
+    temperature: float,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
 ) -> ProviderResponse:
     use_model = _anthropic_model_name(model or models()["anthropic"])
 
-    payload: Dict[str, Any] = {
+    payload: dict[str, Any] = {
         "model": use_model,
         "max_tokens": _anthropic_max_tokens(max_tokens, model=use_model, image=False),
         "messages": [{"role": "user", "content": prompt}],
@@ -1283,19 +1291,19 @@ def _anthropic_complete(
 
 def _gemini_complete(
     prompt: str,
-    system: Optional[str],
-    model: Optional[str],
+    system: str | None,
+    model: str | None,
     max_tokens: int,
     temperature: float,
-    thinking_level: Optional[str] = None,
-    thinking_enabled: Optional[bool] = None,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
 ) -> ProviderResponse:
     _genai, types = _load_gemini_sdk()
     defaults = models()
     use_model = _gemini_model_name(model or defaults.get("gemini_text") or defaults["gemini"])
     temperature_value = _gemini_temperature_value(use_model, temperature)
 
-    config_kwargs: Dict[str, Any] = {
+    config_kwargs: dict[str, Any] = {
         "max_output_tokens": int(max_tokens),
         "system_instruction": system or None,
     }
@@ -1327,27 +1335,25 @@ def _gemini_complete(
 def complete_text(
     provider: str,
     prompt: str,
-    system: Optional[str] = None,
-    model: Optional[str] = None,
+    system: str | None = None,
+    model: str | None = None,
     max_tokens: int = 256,
     temperature: float = 0.2,
     retries: int = 2,
-    thinking_level: Optional[str] = None,
-    thinking_enabled: Optional[bool] = None,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
     suppress_reasoning: bool = False,
 ) -> ProviderResponse:
     provider_norm = (provider or "").strip().lower()
-    if provider_norm not in SUPPORTED_PROVIDERS:
-        raise ProviderError(f"Unsupported provider. Use one of: {', '.join(sorted(SUPPORTED_PROVIDERS))}")
-    last_error: Optional[Exception] = None
+    if provider_norm not in supported_providers:
+        raise ProviderError(f"Unsupported provider. Use one of: {', '.join(sorted(supported_providers))}")
+    last_error: Exception | None = None
 
     for attempt in range(retries + 1):
         try:
             temp = max(0.0, float(temperature) - (0.05 * attempt))
             if provider_norm == "openai":
-                response = _openai_complete(
-                    prompt, system, model, max_tokens, temp, thinking_level, thinking_enabled
-                )
+                response = _openai_complete(prompt, system, model, max_tokens, temp, thinking_level, thinking_enabled)
             elif provider_norm == "anthropic":
                 response = _anthropic_complete(
                     prompt, system, model, max_tokens, temp, thinking_level, thinking_enabled
@@ -1382,33 +1388,49 @@ def complete_image(
     prompt: str,
     image: Any,
     attachments: Any = None,
-    system: Optional[str] = None,
-    model: Optional[str] = None,
-    max_tokens: Optional[int] = 512,
+    system: str | None = None,
+    model: str | None = None,
+    max_tokens: int | None = 512,
     temperature: float = 0.2,
     retries: int = 1,
-    response_mime_type: Optional[str] = None,
+    response_mime_type: str | None = None,
     response_json_schema: Any = None,
-    thinking_level: Optional[str] = None,
-    thinking_enabled: Optional[bool] = None,
+    thinking_level: str | None = None,
+    thinking_enabled: bool | None = None,
     suppress_reasoning: bool = False,
 ) -> ProviderResponse:
     provider_norm = (provider or "").strip().lower()
-    if provider_norm not in SUPPORTED_PROVIDERS:
-        raise ProviderError(f"Unsupported provider. Use one of: {', '.join(sorted(SUPPORTED_PROVIDERS))}")
-    last_error: Optional[Exception] = None
+    if provider_norm not in supported_providers:
+        raise ProviderError(f"Unsupported provider. Use one of: {', '.join(sorted(supported_providers))}")
+    last_error: Exception | None = None
     for attempt in range(retries + 1):
         try:
             temp = max(0.0, float(temperature) - (0.05 * attempt))
             if provider_norm == "openai":
                 response = _openai_complete_image(
-                    prompt, system, model, image, max_tokens, temp, response_mime_type, response_json_schema,
-                    thinking_level, thinking_enabled,
+                    prompt,
+                    system,
+                    model,
+                    image,
+                    max_tokens,
+                    temp,
+                    response_mime_type,
+                    response_json_schema,
+                    thinking_level,
+                    thinking_enabled,
                 )
             elif provider_norm == "anthropic":
                 response = _anthropic_complete_image(
-                    prompt, system, model, image, max_tokens, temp, response_mime_type, response_json_schema,
-                    thinking_level, thinking_enabled,
+                    prompt,
+                    system,
+                    model,
+                    image,
+                    max_tokens,
+                    temp,
+                    response_mime_type,
+                    response_json_schema,
+                    thinking_level,
+                    thinking_enabled,
                 )
             else:
                 response = _gemini_complete_image(
@@ -1443,13 +1465,13 @@ def generate_image(
     prompt: str,
     image: Any = None,
     *,
-    system: Optional[str] = None,
-    model: Optional[str] = None,
+    system: str | None = None,
+    model: str | None = None,
     temperature: float = 0.4,
     retries: int = 1,
 ) -> ProviderImageResponse:
     provider_norm = (provider or "").strip().lower()
-    last_error: Optional[Exception] = None
+    last_error: Exception | None = None
     for attempt in range(retries + 1):
         try:
             temp = max(0.0, float(temperature) - (0.05 * attempt))

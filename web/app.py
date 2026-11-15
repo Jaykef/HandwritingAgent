@@ -12,7 +12,7 @@ import uuid
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request, send_from_directory
@@ -33,7 +33,7 @@ from core.utils.providers import (
     models,
 )
 
-RESULTS_DIR = ROOT_DIR / "outputs"
+RESULTS_DIR = ROOT_DIR / "output"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 SAMPLES_DIR = ROOT_DIR / "samples"
 FONT_DIR = ROOT_DIR / "assets" / "fonts"
@@ -64,7 +64,7 @@ EXPERIMENT_HISTORY_SOURCES = {
         "root": ROOT_DIR / "experiments" / "Experiment-3" / "Chemistry" / "generated",
     },
 }
-RUNS: Dict[str, Dict[str, Any]] = {}
+RUNS: dict[str, dict[str, Any]] = {}
 RUNS_LOCK = threading.Lock()
 _HISTORY_LAYOUTS_NORMALIZED = False
 _PINNED_HISTORY_TEXT_ORDER = {
@@ -214,7 +214,7 @@ def _resolve_generation_output(value: str | None, text: str) -> tuple[str, str, 
     return "", "", _resolve_output_prefix(requested)
 
 
-def _results_rel_for_path(path_like: str | Path | None) -> Optional[str]:
+def _results_rel_for_path(path_like: str | Path | None) -> str | None:
     if not path_like:
         return None
     try:
@@ -288,11 +288,11 @@ def _normalize_generated_text(text: str | None) -> str:
     return " ".join(str(text or "").split())
 
 
-def _find_existing_generated_prefix_for_text(text: str | None) -> Optional[str]:
+def _find_existing_generated_prefix_for_text(text: str | None) -> str | None:
     normalized_text = _normalize_generated_text(text)
     if not normalized_text:
         return None
-    latest_prefix: Optional[str] = None
+    latest_prefix: str | None = None
     latest_mtime = float("-inf")
     for path in RESULTS_DIR.rglob("*.json"):
         try:
@@ -351,7 +351,7 @@ def _touch_generated_asset(path_like: str | Path | None) -> None:
 
 
 def _asset_version_for_paths(*path_likes: str | Path | None) -> str:
-    versions: List[int] = []
+    versions: list[int] = []
     for path_like in path_likes:
         if not path_like:
             continue
@@ -372,7 +372,7 @@ def _send_uncached_generated_file(path: Path):
     return response
 
 
-def _artifact_maps_from_prefix(out_prefix: str) -> Dict[str, Dict[str, str]]:
+def _artifact_maps_from_prefix(out_prefix: str) -> dict[str, dict[str, str]]:
     rel_base = _results_rel_for_path(out_prefix) or Path(out_prefix).name
     paths = {
         "json": f"{rel_base}.json",
@@ -388,13 +388,13 @@ def _artifact_maps_from_prefix(out_prefix: str) -> Dict[str, Dict[str, str]]:
         "debug": f"{rel_base}_debug.svg",
         "debug_rough": f"{rel_base}_debug_rough.svg",
     }
-    urls = {k: f"/outputs/{v}" for k, v in paths.items()}
+    urls = {k: f"/output/{v}" for k, v in paths.items()}
     return {"paths": paths, "urls": urls}
 
 
-def _payload_from_saved_prefix(out_prefix: str, summary: str = "Generated handwriting.") -> Dict[str, Any]:
+def _payload_from_saved_prefix(out_prefix: str, summary: str = "Generated handwriting.") -> dict[str, Any]:
     artifacts = _artifact_maps_from_prefix(out_prefix)
-    canvas: Dict[str, int] = {}
+    canvas: dict[str, int] = {}
     try:
         saved = json.loads(Path(f"{out_prefix}.json").read_text(encoding="utf-8"))
         width, height = int(saved.get("canvas_width", 0) or 0), int(saved.get("canvas_height", 0) or 0)
@@ -402,14 +402,18 @@ def _payload_from_saved_prefix(out_prefix: str, summary: str = "Generated handwr
             canvas = {"width": width, "height": height}
     except (OSError, ValueError, json.JSONDecodeError):
         pass
-    context_files: List[Path] = []
+    context_files: list[Path] = []
     try:
         context_paths = HandwritingAgent._context_paths(out_prefix)
         context_dir = context_paths["dir"]
         if not context_paths["font_source_png"].is_file():
-            context_paths["font_source_png"] = next(iter(sorted(context_dir.glob("*_font_source.png"))), context_paths["font_source_png"])
+            context_paths["font_source_png"] = next(
+                iter(sorted(context_dir.glob("*_font_source.png"))), context_paths["font_source_png"]
+            )
         if not context_paths["input_canvas_json"].is_file():
-            context_paths["input_canvas_json"] = next(iter(sorted(context_dir.glob("*_input_canvas.json"))), context_paths["input_canvas_json"])
+            context_paths["input_canvas_json"] = next(
+                iter(sorted(context_dir.glob("*_input_canvas.json"))), context_paths["input_canvas_json"]
+            )
         for key, path in context_paths.items():
             if key != "dir" and path.is_file():
                 rel = _results_rel_for_path(path)
@@ -429,21 +433,29 @@ def _payload_from_saved_prefix(out_prefix: str, summary: str = "Generated handwr
     }
 
 
-def _payload_from_result(result: Any) -> Dict[str, Any]:
+def _payload_from_result(result: Any) -> dict[str, Any]:
     json_path = Path(str(getattr(result, "json_path", "") or ""))
-    prefix = json_path.with_suffix("") if json_path else Path(str(getattr(result, "svg_path", "") or "")).with_suffix("")
-    saved: Dict[str, Any] = {}
+    prefix = (
+        json_path.with_suffix("") if json_path else Path(str(getattr(result, "svg_path", "") or "")).with_suffix("")
+    )
+    saved: dict[str, Any] = {}
     try:
         saved = json.loads(json_path.read_text(encoding="utf-8"))
     except Exception:
         pass
     payload = _payload_from_saved_prefix(str(prefix), str(getattr(result, "summary", "") or "Generated handwriting."))
-    payload.update({key: saved.get(key) for key in ("text", "prompt", "input_source", "interaction_mode") if saved.get(key) is not None})
+    payload.update(
+        {
+            key: saved.get(key)
+            for key in ("text", "prompt", "input_source", "interaction_mode")
+            if saved.get(key) is not None
+        }
+    )
     payload["style"] = saved.get("style", {}) if isinstance(saved.get("style"), dict) else {}
     return payload
 
 
-def _context_urls(paths: Dict[str, Any], profile: str | None = None) -> Dict[str, Optional[str]]:
+def _context_urls(paths: dict[str, Any], profile: str | None = None) -> dict[str, str | None]:
     items = dict(paths or {})
     if profile:
         items["writing_style_profile"] = profile
@@ -451,13 +463,13 @@ def _context_urls(paths: Dict[str, Any], profile: str | None = None) -> Dict[str
 
 
 def _prepared_context_payload(
-    prepared: Dict[str, Any],
+    prepared: dict[str, Any],
     *,
     text: str,
     summary: str,
     mode: str,
     include_profile: bool = True,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Keep every pre-synthesis endpoint on the same response contract."""
     paths = prepared.get("paths", {}) if isinstance(prepared.get("paths"), dict) else {}
     profile = prepared.get("writing_style_profile_path") if include_profile else None
@@ -479,11 +491,11 @@ def _prepared_context_payload(
 
 
 def _start_edited_context_generation(
-    payload: Dict[str, Any],
+    payload: dict[str, Any],
     *,
     operation: str,
     method_name: str,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     out_prefix = _optional_str(payload, "out_prefix")
     if not out_prefix:
         raise ValueError("`out_prefix` is required.")
@@ -503,7 +515,7 @@ def _start_edited_context_generation(
         try:
             _update_run(run["id"], status="running", message="Saving edits...")
 
-            def on_progress(info: Dict[str, Any]) -> None:
+            def on_progress(info: dict[str, Any]) -> None:
                 if not isinstance(info, dict):
                     return
                 _update_run(
@@ -581,13 +593,21 @@ def _seed_run_artifacts(out_prefix: str) -> None:
 
 
 def _annotate_generated_bundle(
-    *, out_prefix: str, prompt: str, input_image: Optional[Dict[str, Any]] = None,
-    input_canvas: Optional[Dict[str, Any]] = None, interaction_mode: str = "non_conversational",
+    *,
+    out_prefix: str,
+    prompt: str,
+    input_image: dict[str, Any] | None = None,
+    input_canvas: dict[str, Any] | None = None,
+    interaction_mode: str = "non_conversational",
     input_source: str = "",
 ) -> None:
-    source = _save_history_source(out_prefix, input_image=input_image, input_canvas=input_canvas, input_source=input_source)
+    source = _save_history_source(
+        out_prefix, input_image=input_image, input_canvas=input_canvas, input_source=input_source
+    )
     _save_prompt_to_raw_xml(out_prefix, prompt, interaction_mode)
-    _save_generated_metadata_to_json(out_prefix, prompt=prompt, interaction_mode=interaction_mode, input_source=source or input_source)
+    _save_generated_metadata_to_json(
+        out_prefix, prompt=prompt, interaction_mode=interaction_mode, input_source=source or input_source
+    )
 
 
 def _sync_experiment_prompt_metadata(source: str, bundle_name: str) -> None:
@@ -611,7 +631,7 @@ def _sync_experiment_prompt_metadata(source: str, bundle_name: str) -> None:
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _create_run(*, operation: str, text: str, out_prefix: str) -> Dict[str, Any]:
+def _create_run(*, operation: str, text: str, out_prefix: str) -> dict[str, Any]:
     artifacts = _payload_from_saved_prefix(out_prefix)
     return {
         "id": uuid.uuid4().hex,
@@ -621,7 +641,13 @@ def _create_run(*, operation: str, text: str, out_prefix: str) -> Dict[str, Any]
         "status": "queued",
         "stage": "startup",
         "message": "Queued...",
-        "progress": {"completed_chars": 0, "total_chars": 0, "current_char_index": None, "current_char": "", "current_stroke_count": 0},
+        "progress": {
+            "completed_chars": 0,
+            "total_chars": 0,
+            "current_char_index": None,
+            "current_char": "",
+            "current_stroke_count": 0,
+        },
         "paths": artifacts["paths"],
         "urls": artifacts["urls"],
         "created_at": _now_iso(),
@@ -629,12 +655,12 @@ def _create_run(*, operation: str, text: str, out_prefix: str) -> Dict[str, Any]
     }
 
 
-def _store_run(run: Dict[str, Any]) -> None:
+def _store_run(run: dict[str, Any]) -> None:
     with RUNS_LOCK:
         RUNS[str(run["id"])] = run
 
 
-def _get_run(run_id: str) -> Optional[Dict[str, Any]]:
+def _get_run(run_id: str) -> dict[str, Any] | None:
     with RUNS_LOCK:
         run = RUNS.get(str(run_id))
         return dict(run) if run else None
@@ -657,7 +683,7 @@ def _xml_local_name(tag: Any) -> str:
     return str(tag or "").split("}")[-1].strip().lower()
 
 
-def _decode_input_image_bytes(input_image: Optional[Dict[str, Any]]) -> Optional[bytes]:
+def _decode_input_image_bytes(input_image: dict[str, Any] | None) -> bytes | None:
     if not isinstance(input_image, dict):
         return None
     data_url = str(input_image.get("data_url", "") or "").strip()
@@ -676,7 +702,7 @@ def _decode_input_image_bytes(input_image: Optional[Dict[str, Any]]) -> Optional
     return None
 
 
-def _save_history_source_image(out_prefix: str, input_image: Optional[Dict[str, Any]]) -> Optional[str]:
+def _save_history_source_image(out_prefix: str, input_image: dict[str, Any] | None) -> str | None:
     image_bytes = _decode_input_image_bytes(input_image)
     if not image_bytes:
         return None
@@ -692,8 +718,8 @@ def _save_history_source_image(out_prefix: str, input_image: Optional[Dict[str, 
 
 def _save_history_source_canvas(
     out_prefix: str,
-    input_canvas: Optional[Dict[str, Any]],
-) -> Optional[str]:
+    input_canvas: dict[str, Any] | None,
+) -> str | None:
     if not isinstance(input_canvas, dict) or not input_canvas.get("strokes"):
         return None
     try:
@@ -733,8 +759,8 @@ def _save_history_source_canvas(
 def _save_history_source(
     out_prefix: str,
     *,
-    input_image: Optional[Dict[str, Any]] = None,
-    input_canvas: Optional[Dict[str, Any]] = None,
+    input_image: dict[str, Any] | None = None,
+    input_canvas: dict[str, Any] | None = None,
     input_source: str | None = None,
 ) -> str:
     if _save_history_source_canvas(out_prefix, input_canvas):
@@ -748,7 +774,7 @@ def _save_prompt_to_raw_xml(
     out_prefix: str,
     prompt: str | None,
     interaction_mode: str | None = None,
-) -> Optional[str]:
+) -> str | None:
     prompt_text = str(prompt or "").strip()
     interaction = mode_value(interaction_mode)
     if not prompt_text and not interaction:
@@ -789,7 +815,7 @@ def _save_generated_metadata_to_json(
     prompt: str | None = None,
     interaction_mode: str | None = None,
     input_source: str | None = None,
-) -> Optional[str]:
+) -> str | None:
     prompt_text = str(prompt or "").strip()
     interaction = mode_value(interaction_mode)
     source = str(input_source or "").strip().lower()
@@ -822,7 +848,7 @@ def _save_generated_metadata_to_json(
     return str(json_path)
 
 
-def _read_generated_raw_xml_metadata(out_prefix: str) -> Dict[str, str]:
+def _read_generated_raw_xml_metadata(out_prefix: str) -> dict[str, str]:
     raw_path = Path(f"{out_prefix}_llm_raw.xml")
     if not raw_path.exists():
         return {}
@@ -830,7 +856,7 @@ def _read_generated_raw_xml_metadata(out_prefix: str) -> Dict[str, str]:
         root = ET.fromstring(raw_path.read_text(encoding="utf-8"))
     except Exception:
         return {}
-    meta: Dict[str, str] = {}
+    meta: dict[str, str] = {}
     root_mode = str(root.get("mode", "") or "").strip().lower()
     if root_mode in {"non_conversational", "conversational"}:
         meta["interaction_mode"] = root_mode
@@ -854,7 +880,7 @@ def _history_excerpt(text: str, limit: int = 120) -> str:
     return compact[: max(0, limit - 1)].rstrip() + "…"
 
 
-def _history_created_datetime(path: Path, payload: Dict[str, Any]) -> datetime:
+def _history_created_datetime(path: Path, payload: dict[str, Any]) -> datetime:
     try:
         rel = path.resolve().relative_to(RESULTS_DIR.resolve())
     except Exception:
@@ -864,13 +890,19 @@ def _history_created_datetime(path: Path, payload: Dict[str, Any]) -> datetime:
     for name in (path.parent.name, path.stem):
         time_match = re.match(r"generated-(\d{2})(\d{2})(\d{2})(?:-|$)", name)
         if day and time_match:
-            return day.replace(hour=int(time_match.group(1)), minute=int(time_match.group(2)), second=int(time_match.group(3)))
+            return day.replace(
+                hour=int(time_match.group(1)), minute=int(time_match.group(2)), second=int(time_match.group(3))
+            )
     for key in ("created_at", "generated_at"):
         raw = payload.get(key)
         if not raw:
             continue
         try:
-            parsed = datetime.fromtimestamp(float(raw)) if isinstance(raw, (int, float)) else datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+            parsed = (
+                datetime.fromtimestamp(float(raw))
+                if isinstance(raw, (int, float))
+                else datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+            )
             return parsed.astimezone().replace(tzinfo=None) if parsed.tzinfo else parsed
         except (TypeError, ValueError, OSError):
             pass
@@ -882,18 +914,24 @@ def _history_created_datetime(path: Path, payload: Dict[str, Any]) -> datetime:
     except OSError:
         created = datetime.now()
     if day:
-        return day.replace(hour=created.hour, minute=created.minute, second=created.second, microsecond=created.microsecond) if birth is not None else day
+        return (
+            day.replace(
+                hour=created.hour, minute=created.minute, second=created.second, microsecond=created.microsecond
+            )
+            if birth is not None
+            else day
+        )
     return created
 
 
-def _experiment_history_manifest_rows(root: Path) -> Dict[str, Dict[str, Any]]:
+def _experiment_history_manifest_rows(root: Path) -> dict[str, dict[str, Any]]:
     manifest_path = root / "generation_results.json"
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except Exception:
         manifest = {}
     rows = manifest.get("rows") if isinstance(manifest, dict) else []
-    out: Dict[str, Dict[str, Any]] = {}
+    out: dict[str, dict[str, Any]] = {}
     if not isinstance(rows, list):
         return out
     for row in rows:
@@ -910,19 +948,17 @@ def _experiment_history_manifest_rows(root: Path) -> Dict[str, Dict[str, Any]]:
     return out
 
 
-def _experiment_primary_json(bundle_dir: Path) -> Optional[Path]:
+def _experiment_primary_json(bundle_dir: Path) -> Path | None:
     preferred = bundle_dir / "generated.json"
     if preferred.exists():
         return preferred
     candidates = sorted(
-        path
-        for path in bundle_dir.glob("*.json")
-        if not path.name.endswith("_writing_style_profile.json")
+        path for path in bundle_dir.glob("*.json") if not path.name.endswith("_writing_style_profile.json")
     )
     return candidates[0] if candidates else None
 
 
-def _experiment_path_rel(source: str, path: Path | None) -> Optional[str]:
+def _experiment_path_rel(source: str, path: Path | None) -> str | None:
     if not path or not path.exists():
         return None
     try:
@@ -934,18 +970,18 @@ def _experiment_path_rel(source: str, path: Path | None) -> Optional[str]:
             return None
 
 
-def _experiment_bundle_artifacts(source: str, base: Path, bundle_dir: Path) -> Dict[str, Dict[str, Optional[str]]]:
+def _experiment_bundle_artifacts(source: str, base: Path, bundle_dir: Path) -> dict[str, dict[str, str | None]]:
     root = _experiment_history_root(source)
 
-    def file_path(suffix: str) -> Optional[Path]:
+    def file_path(suffix: str) -> Path | None:
         path = Path(f"{base.as_posix()}{suffix}")
         return path if path.exists() else None
 
-    def context_path(suffix: str) -> Optional[Path]:
+    def context_path(suffix: str) -> Path | None:
         path = bundle_dir / "context" / f"context_{base.name}_{suffix}"
         return path if path.exists() else None
 
-    def first_context_file(*names: str) -> Optional[Path]:
+    def first_context_file(*names: str) -> Path | None:
         context_dir = bundle_dir / "context"
         if not context_dir.exists():
             return None
@@ -969,7 +1005,7 @@ def _experiment_bundle_artifacts(source: str, base: Path, bundle_dir: Path) -> D
         )
     font_source = first_context_file("sample_image.png") or context_path("font_source.png") or sample_fallback
 
-    paths: Dict[str, Optional[str]] = {
+    paths: dict[str, str | None] = {
         "json": _experiment_path_rel(source, file_path(".json") or base.with_suffix(".json")),
         "svg": _experiment_path_rel(source, file_path(".svg")),
         "svg_paper": _experiment_path_rel(source, file_path("_paper.svg")),
@@ -983,16 +1019,23 @@ def _experiment_bundle_artifacts(source: str, base: Path, bundle_dir: Path) -> D
         "debug_rough": _experiment_path_rel(source, file_path("_debug_rough.svg")),
         "context_xml": _experiment_path_rel(source, first_context_file("context.xml")),
         "context_meta": _experiment_path_rel(source, context_path("preset_meta.json")),
-        "context_debug": _experiment_path_rel(source, first_context_file("preset_debug.svg") or context_path("preset_context_debug.svg")),
+        "context_debug": _experiment_path_rel(
+            source, first_context_file("preset_debug.svg") or context_path("preset_context_debug.svg")
+        ),
         "preset_json": _experiment_path_rel(source, context_path("preset.json")),
         "preset_png": _experiment_path_rel(source, context_path("preset.png")),
-        "preset_svg": _experiment_path_rel(source, first_context_file("sample_converted.svg") or context_path("preset.svg")),
+        "preset_svg": _experiment_path_rel(
+            source, first_context_file("sample_converted.svg") or context_path("preset.svg")
+        ),
         "preset_grid": _experiment_path_rel(source, context_path("preset_grid.svg")),
         "font_source_png": _experiment_path_rel(source, font_source),
-        "glyph_bank_svg": _experiment_path_rel(source, first_context_file("glyph_bank.svg") or context_path("glyph_bank.svg")),
+        "glyph_bank_svg": _experiment_path_rel(
+            source, first_context_file("glyph_bank.svg") or context_path("glyph_bank.svg")
+        ),
         "glyph_bank_debug": _experiment_path_rel(source, context_path("glyph_bank_debug.svg")),
     }
-    def url_for_rel(value: str | None) -> Optional[str]:
+
+    def url_for_rel(value: str | None) -> str | None:
         if not value:
             return None
         try:
@@ -1009,7 +1052,7 @@ def _experiment_generated_index(name: str) -> int:
     return int(match.group(1)) if match else 10**9
 
 
-def _normalize_experiment_history_style(style: Dict[str, Any]) -> Dict[str, Any]:
+def _normalize_experiment_history_style(style: dict[str, Any]) -> dict[str, Any]:
     normalized = dict(style or {})
     try:
         speed = float(normalized.get("speed"))
@@ -1041,7 +1084,7 @@ def _sync_experiment_parent_artifacts(source: str, bundle_name: str, result: Any
         stale_parent_svg.unlink()
 
 
-def _generation_result_payload(result: Any, source: str = "", bundle_name: str = "") -> Dict[str, Any]:
+def _generation_result_payload(result: Any, source: str = "", bundle_name: str = "") -> dict[str, Any]:
     if not source or not bundle_name:
         return _payload_from_result(result)
     _sync_experiment_prompt_metadata(source, bundle_name)
@@ -1051,7 +1094,7 @@ def _generation_result_payload(result: Any, source: str = "", bundle_name: str =
     return item
 
 
-def _list_experiment_history_items(source: str) -> List[Dict[str, Any]]:
+def _list_experiment_history_items(source: str) -> list[dict[str, Any]]:
     normalized = _normalize_history_source(source)
     config = EXPERIMENT_HISTORY_SOURCES.get(normalized)
     if not config:
@@ -1061,8 +1104,11 @@ def _list_experiment_history_items(source: str) -> List[Dict[str, Any]]:
     if not raw_dir.exists():
         return []
     rows_by_dir = _experiment_history_manifest_rows(root)
-    items: List[Dict[str, Any]] = []
-    for bundle_dir in sorted((path for path in raw_dir.glob("generated_*") if path.is_dir()), key=lambda path: _experiment_generated_index(path.name)):
+    items: list[dict[str, Any]] = []
+    for bundle_dir in sorted(
+        (path for path in raw_dir.glob("generated_*") if path.is_dir()),
+        key=lambda path: _experiment_generated_index(path.name),
+    ):
         json_path = _experiment_primary_json(bundle_dir)
         if not json_path:
             continue
@@ -1080,7 +1126,10 @@ def _list_experiment_history_items(source: str) -> List[Dict[str, Any]]:
         raw_meta = _read_generated_raw_xml_metadata(str(json_path.with_suffix("")))
         raw_prompt = _normalize_generated_text(raw_meta.get("text") or raw_meta.get("prompt") or "")
         raw_interaction = mode_value(raw_meta.get("interaction_mode") or "")
-        text = raw_prompt or str(payload.get("text", "") or row.get("target_text", "") or row.get("source_text", "") or "").strip()
+        text = (
+            raw_prompt
+            or str(payload.get("text", "") or row.get("target_text", "") or row.get("source_text", "") or "").strip()
+        )
         prompt = raw_prompt or str(payload.get("prompt", "") or row.get("prompt", "") or text or "").strip()
         source_text = str(payload.get("source_text", "") or row.get("source_text", "") or "").strip()
         target_text = str(payload.get("target_text", "") or row.get("target_text", "") or "").strip()
@@ -1103,7 +1152,7 @@ def _list_experiment_history_items(source: str) -> List[Dict[str, Any]]:
                 target_text=target_text,
             )
         artifacts = _experiment_bundle_artifacts(normalized, json_path.with_suffix(""), bundle_dir)
-        artifact_paths: List[Path] = [json_path]
+        artifact_paths: list[Path] = [json_path]
         for rel_path in artifacts["paths"].values():
             if not rel_path:
                 continue
@@ -1131,7 +1180,7 @@ def _list_experiment_history_items(source: str) -> List[Dict[str, Any]]:
                 "name": history_name,
                 "folder": str(config["label"]),
                 "display_name": history_name,
-                        "prompt": prompt,
+                "prompt": prompt,
                 "text": text,
                 "source_text": source_text,
                 "target_text": target_text,
@@ -1175,9 +1224,9 @@ def _normalize_generated_run_layouts() -> None:
     _HISTORY_LAYOUTS_NORMALIZED = True
 
 
-def _list_generated_history_items() -> List[Dict[str, Any]]:
+def _list_generated_history_items() -> list[dict[str, Any]]:
     _normalize_generated_run_layouts()
-    items: List[Dict[str, Any]] = []
+    items: list[dict[str, Any]] = []
     for path in RESULTS_DIR.rglob("*.json"):
         try:
             rel = path.relative_to(RESULTS_DIR)
@@ -1247,7 +1296,7 @@ def _list_generated_history_items() -> List[Dict[str, Any]]:
                 "name": history_name,
                 "folder": rel.parts[0],
                 "display_name": history_name,
-                        "input_source": input_source,
+                "input_source": input_source,
                 "prompt": prompt,
                 "text": text,
                 "source_text": source_text,
@@ -1268,7 +1317,7 @@ def _list_generated_history_items() -> List[Dict[str, Any]]:
             }
         )
 
-    def _history_sort_key(item: Dict[str, Any]) -> tuple:
+    def _history_sort_key(item: dict[str, Any]) -> tuple:
         for key in ("text", "prompt", "name", "display_name", "text_excerpt"):
             token = _history_order_token(item.get(key, ""))
             if token in _PINNED_HISTORY_TEXT_ORDER:
@@ -1280,11 +1329,7 @@ def _list_generated_history_items() -> List[Dict[str, Any]]:
         return (1, 0, str(item.get("created_at", "")), str(item.get("id", "")))
 
     items.sort(key=_history_sort_key)
-    showcase_count = sum(
-        1
-        for item in items
-        if _history_sort_key(item)[0] == 0
-    )
+    showcase_count = sum(1 for item in items if _history_sort_key(item)[0] == 0)
     if showcase_count < len(items):
         showcase_items = items[:showcase_count]
         other_items = sorted(
@@ -1296,7 +1341,7 @@ def _list_generated_history_items() -> List[Dict[str, Any]]:
     return items
 
 
-def _experiment_history_item(source: str, bundle_name: str) -> Dict[str, Any]:
+def _experiment_history_item(source: str, bundle_name: str) -> dict[str, Any]:
     expected = f"experiment:{_normalize_history_source(source)}:{bundle_name}"
     for item in _list_experiment_history_items(source):
         if str(item.get("out_prefix", "") or "") == expected:
@@ -1305,7 +1350,7 @@ def _experiment_history_item(source: str, bundle_name: str) -> Dict[str, Any]:
     raise FileNotFoundError("Experiment history item was not found after save.")
 
 
-def _delete_generated_history_item(out_prefix: str) -> Dict[str, Any]:
+def _delete_generated_history_item(out_prefix: str) -> dict[str, Any]:
     resolved = Path(_resolve_output_prefix(out_prefix))
     try:
         rel = resolved.relative_to(RESULTS_DIR.resolve())
@@ -1314,12 +1359,16 @@ def _delete_generated_history_item(out_prefix: str) -> Dict[str, Any]:
     if not rel.parts or not rel.parts[0].startswith("generated-"):
         raise ValueError("Only generated history items can be deleted.")
 
-    deleted: List[str] = []
-    run_dir = resolved.parent if (
-        resolved.parent.name == resolved.name
-        and resolved.parent.name.startswith("generated-")
-        and resolved.parent.parent != RESULTS_DIR.resolve()
-    ) else None
+    deleted: list[str] = []
+    run_dir = (
+        resolved.parent
+        if (
+            resolved.parent.name == resolved.name
+            and resolved.parent.name.startswith("generated-")
+            and resolved.parent.parent != RESULTS_DIR.resolve()
+        )
+        else None
+    )
     if run_dir and run_dir.exists():
         deleted.append(run_dir.relative_to(RESULTS_DIR).as_posix())
         shutil.rmtree(run_dir)
@@ -1343,7 +1392,7 @@ def _delete_generated_history_item(out_prefix: str) -> Dict[str, Any]:
     return {"deleted": deleted, "out_prefix": rel.as_posix()}
 
 
-def _parse_style(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def _parse_style(payload: dict[str, Any]) -> dict[str, Any] | None:
     style = payload.get("style", None)
     if style is None:
         style = {}
@@ -1355,7 +1404,7 @@ def _parse_style(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return parsed or None
 
 
-def _optional_str(payload: Dict[str, Any], key: str) -> Optional[str]:
+def _optional_str(payload: dict[str, Any], key: str) -> str | None:
     value = payload.get(key)
     if value is None or not isinstance(value, str):
         return None
@@ -1363,7 +1412,7 @@ def _optional_str(payload: Dict[str, Any], key: str) -> Optional[str]:
     return stripped or None
 
 
-def _coerce_bool(value: Any, *, default: Optional[bool] = None) -> Optional[bool]:
+def _coerce_bool(value: Any, *, default: bool | None = None) -> bool | None:
     if value is None:
         return default
     if isinstance(value, bool):
@@ -1380,7 +1429,7 @@ def _coerce_bool(value: Any, *, default: Optional[bool] = None) -> Optional[bool
     raise ValueError("`thinking_enabled` must be true/false or on/off.")
 
 
-def _parse_thinking_enabled(payload: Dict[str, Any]) -> Optional[bool]:
+def _parse_thinking_enabled(payload: dict[str, Any]) -> bool | None:
     if "thinking_enabled" in payload:
         return _coerce_bool(payload.get("thinking_enabled"), default=None)
     style = payload.get("style")
@@ -1389,7 +1438,7 @@ def _parse_thinking_enabled(payload: Dict[str, Any]) -> Optional[bool]:
     return None
 
 
-def _parse_thinking_level(payload: Dict[str, Any]) -> str:
+def _parse_thinking_level(payload: dict[str, Any]) -> str:
     style = payload.get("style")
     value = payload.get("thinking_level")
     if value is None and isinstance(style, dict):
@@ -1397,14 +1446,14 @@ def _parse_thinking_level(payload: Dict[str, Any]) -> str:
     return str(value or "medium").strip().lower()
 
 
-def _parse_interaction_mode(payload: Dict[str, Any]) -> str:
+def _parse_interaction_mode(payload: dict[str, Any]) -> str:
     raw = mode_value(payload.get("interaction_mode", "non_conversational"))
     if raw:
         return raw
     raise ValueError("Unsupported `interaction_mode`.")
 
 
-def _parse_input_canvas(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def _parse_input_canvas(payload: dict[str, Any]) -> dict[str, Any] | None:
     raw = payload.get("input_canvas", None)
     if raw is None:
         return None
@@ -1420,11 +1469,11 @@ def _parse_input_canvas(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if not isinstance(strokes_raw, list):
         raise ValueError("`input_canvas.strokes` must be an array.")
 
-    strokes: List[List[Dict[str, float]]] = []
+    strokes: list[list[dict[str, float]]] = []
     for stroke in strokes_raw:
         if not isinstance(stroke, list):
             continue
-        pts: List[Dict[str, float]] = []
+        pts: list[dict[str, float]] = []
         for pt in stroke:
             if not isinstance(pt, dict):
                 continue
@@ -1451,7 +1500,7 @@ def _parse_input_canvas(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     }
 
 
-def _parse_input_image(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def _parse_input_image(payload: dict[str, Any]) -> dict[str, Any] | None:
     raw = payload.get("input_image", None)
     if raw is None:
         return None
@@ -1463,7 +1512,7 @@ def _parse_input_image(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if not isinstance(raw, dict):
         raise ValueError("`input_image` must be a string or object.")
 
-    out: Dict[str, Any] = {}
+    out: dict[str, Any] = {}
     for key in ("data_url", "base64", "path", "name", "type"):
         value = raw.get(key)
         if value is None:
@@ -1478,17 +1527,17 @@ def _parse_input_image(payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return out
 
 
-def _parse_edited_boxes(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+def _parse_edited_boxes(payload: dict[str, Any]) -> list[dict[str, Any]]:
     raw = payload.get("edited_boxes", None)
     if raw is None:
         return []
     if not isinstance(raw, list):
         raise ValueError("`edited_boxes` must be an array.")
-    out: List[Dict[str, Any]] = []
+    out: list[dict[str, Any]] = []
     for item in raw:
         if not isinstance(item, dict):
             continue
-        box: Dict[str, Any] = {}
+        box: dict[str, Any] = {}
         if "i" in item and item.get("i") is not None:
             box["i"] = int(round(float(item.get("i"))))
         if "index" in item and item.get("index") is not None:
@@ -1510,7 +1559,7 @@ def _parse_edited_boxes(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
-def _results_url_for_path(path_like: str | Path | None) -> Optional[str]:
+def _results_url_for_path(path_like: str | Path | None) -> str | None:
     if not path_like:
         return None
     try:
@@ -1525,10 +1574,10 @@ def _results_url_for_path(path_like: str | Path | None) -> Optional[str]:
         version = f"?v={int(path.stat().st_mtime_ns)}"
     except OSError:
         version = ""
-    return f"/outputs/{rel}{version}"
+    return f"/output/{rel}{version}"
 
 
-def _experiment_history_url_for_path(source: str, path_like: str | Path | None) -> Optional[str]:
+def _experiment_history_url_for_path(source: str, path_like: str | Path | None) -> str | None:
     if not path_like:
         return None
     try:
@@ -1577,7 +1626,7 @@ def create_app() -> Flask:
             static_version=static_version,
         )
 
-    @app.route("/outputs/<path:filename>")
+    @app.route("/output/<path:filename>")
     @app.route("/results/<path:filename>")
     def get_result_file(filename: str):
         path = _safe_results_path(filename)
@@ -1900,10 +1949,7 @@ def create_app() -> Flask:
         try:
             payload = request.get_json(force=True) or {}
             interaction_mode = _parse_interaction_mode(payload)
-            history_interaction_mode = (
-                mode_value(payload.get("history_interaction_mode"))
-                or interaction_mode
-            )
+            history_interaction_mode = mode_value(payload.get("history_interaction_mode")) or interaction_mode
             text = str(payload.get("text", "")).strip()
             prompt_text = str(payload.get("prompt", "") or "").strip() or text
             input_canvas = _parse_input_canvas(payload)
@@ -1952,12 +1998,14 @@ def create_app() -> Flask:
             def _worker() -> None:
                 try:
                     _update_run(
-                        run["id"], status="running", stage="startup",
+                        run["id"],
+                        status="running",
+                        stage="startup",
                         message="Preparing handwriting imitation context...",
                     )
                     agent = HandwritingAgent(seed=seed)
 
-                    def _on_progress(info: Dict[str, Any]) -> None:
+                    def _on_progress(info: dict[str, Any]) -> None:
                         if not isinstance(info, dict):
                             return
                         msg = str(info.get("message", "") or "Generating handwriting...")
@@ -1976,16 +2024,8 @@ def create_app() -> Flask:
                             stage=info.get("stage", None),
                             message=msg,
                             progress=progress,
-                            paths=(
-                                experiment_artifacts["paths"]
-                                if experiment_artifacts
-                                else info.get("paths", None)
-                            ),
-                            urls=(
-                                experiment_artifacts["urls"]
-                                if experiment_artifacts
-                                else info.get("urls", None)
-                            ),
+                            paths=(experiment_artifacts["paths"] if experiment_artifacts else info.get("paths", None)),
+                            urls=(experiment_artifacts["urls"] if experiment_artifacts else info.get("urls", None)),
                         )
 
                     result = agent.generate(
@@ -1996,7 +2036,7 @@ def create_app() -> Flask:
                         provider=provider,
                         model=model,
                         planning_mode=planning_mode,
-                                mode=worker_interaction_mode,
+                        mode=worker_interaction_mode,
                         input_canvas=input_canvas,
                         input_image=input_image,
                         progress_callback=_on_progress,
@@ -2062,10 +2102,7 @@ def create_app() -> Flask:
         try:
             payload = request.get_json(force=True) or {}
             interaction_mode = _parse_interaction_mode(payload)
-            history_interaction_mode = (
-                mode_value(payload.get("history_interaction_mode"))
-                or interaction_mode
-            )
+            history_interaction_mode = mode_value(payload.get("history_interaction_mode")) or interaction_mode
             text = str(payload.get("text", "")).strip()
             prompt_text = str(payload.get("prompt", "") or "").strip() or text
             input_canvas = _parse_input_canvas(payload)

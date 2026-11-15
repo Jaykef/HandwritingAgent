@@ -51,7 +51,9 @@ def thinking_options(provider: Any, model: Any = None) -> tuple[str, ...]:
     return options
 
 
-def thinking_state(provider: Any, level: Any = None, enabled: Any = None, model: Any = None) -> tuple[str | None, bool | None]:
+def thinking_state(
+    provider: Any, level: Any = None, enabled: Any = None, model: Any = None
+) -> tuple[str | None, bool | None]:
     options = thinking_options(provider, model)
     if not options:
         return None, None

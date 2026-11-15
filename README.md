@@ -40,11 +40,11 @@ from core import HandwritingAgent
 agent = HandwritingAgent(seed=42)
 result = agent.generate(
     text="A calm and modest life",
-    output="test",
-    provider="gemini",
+    style={"path": "samples/einstein.png"},
     model="gemini-3.6-flash",
     mode="non_conversational",
-    input_image={"path": "samples/einstein.png"},
+    thinking="low",
+    output="output"
 )
 print(result.svg_path, result.png_path)
 ```
@@ -55,10 +55,10 @@ Generate handwriting directly from a reference image and target text:
 
 ```bash
 python3 hwagent.py \
-  --style samples/lincoln.png \
   --text "The pursuit of happiness." \
-  --provider gemini \
+  --style samples/lincoln.png \
   --model gemini-3.6-flash \
+  --mode non_conversational \
   --thinking low \
   --output output
 ```
