@@ -17,12 +17,10 @@ python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
 ```
 
-Export your key(s) to supported provider variables: OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY.
+Export your OpenAI API key:
 
 ```bash
 export OPENAI_API_KEY=YOUR_OPENAI_API_KEY
-export GEMINI_API_KEY=YOUR_GEMINI_API_KEY
-export ANTHROPIC_API_KEY=YOUR_ANTHROPIC_API_KEY
 ```
 
 ## Quick start
@@ -35,7 +33,7 @@ python3 web/app.py
 
 Access the app at [http://127.0.0.1:8090](http://127.0.0.1:8090) in your browser which should appear as shown in the gif below. The app allows for easy use of the underlying framework providing user-friendly features for generating and previewing diverse handwriting styles.
 
-![demo](assets/hwagent.gif)
+![demo](assets/demo.gif)
 
 
 ## Generate Via code
@@ -47,7 +45,6 @@ agent = HandwritingAgent(seed=42)
 result = agent.generate(
     text="A calm and modest life",
     style={"path": "samples/einstein.png"},
-    model="gemini-3.6-flash",
     mode="non_conversational",
     thinking="low",
     output="output"
@@ -63,13 +60,12 @@ Generate handwriting directly from a reference image and target text:
 python3 hwagent.py \
   --text "The pursuit of happiness." \
   --style samples/lincoln.png \
-  --model gemini-3.6-flash \
   --mode non_conversational \
   --thinking low \
   --output output
 ```
 
-Generate batched or ranged samples:
+Generate by batch or range
 
 ```bash
 python3 hwagent.py --subject iam_words --range 0-9
@@ -87,34 +83,15 @@ Use `python3 hwagent.py --help` to view all available options.
 All experiments were done in one notebook: [`experiments/experiments.ipynb`](experiments/experiments.ipynb). The notebook contains the complete workflow from downloading and preprocessing data to evaluating generated samples using respective synthesis methods:
 
 - Experiment 1: Evaluates the agent's synthesis capability on IAM-WORDS and IAM-LINES datasets.
-- Experiment 2: Multilingual synthesis evaluation on CASIA-HWDB dataset, with qualitative .
+- Experiment 2: Multilingual synthesis evaluation on CASIA-HWDB dataset.
 - Experiment 3: Evaluates how well the agent generalize to handwritten mathematics (CROHME 2014), chemistry (EDU-CHEM), and physics (handwritten lecture notes) expressions.
 
-We recommend running experiments in Google Colab since some evaluations require GPU for reproducing reported results. We evaluate with a fixed 250-sample subsets for each experiment. Dataset archives and derived samples remain subject to their original licenses and access terms:
+All experiments require GPU for evaluating and reproducing results. We evaluate with a fixed 250-sample subsets for each experiment. Dataset archives and derived samples remain subject to their original licenses and access terms:
 
 - [IAM Handwriting Database 3.0](https://fki.tic.heia-fr.ch/databases/download-the-iam-handwriting-database) Database (words and lines) for RQ1 
 - [CASIA-HWDB1.1](https://nlpr.ia.ac.cn/databases/Download/Offline/CharData/Gnt1.1Test.zip) for Chinese handwriting in RQ2
 - [CROHME 2014](https://huggingface.co/datasets/Kitajiang/test2_CROHME2014) for mathematical expressions in RQ3
 - [EDU-CHEMC](https://drive.google.com/drive/folders/1e6BVAYWY386B6o1bncb1PC2z9BdMqjiR) and curated [Physics 311](http://spiff.rit.edu/classes/phys311.old/phys311.html) lecture notes for science expressions in RQ3
-
-Supporting baseline utilities are available under `experiments/methods/`. Existing aggregate results are stored in `experiments/results/`.
-
-## Experiments
-
-All experiments were done in one notebook: [`experiments/experiments.ipynb`](experiments/experiments.ipynb). The notebook contains the complete workflow from downloding and preprocessing data to evaluating generated samples using respective synthesis methods:
-
-- Experiment 1: Evaluates the agent's synthesis capability on IAM-WORDS and IAM-LINES datasets.
-- Experiment 2: Multilingual synthesis evaluation on CASIA-HWDB dataset, with qualitative .
-- Experiment 3: Evaluates how well the agent generalize to handwritten mathematics (CROHME 2014), chemistry (EDU-CHEM), and physics (handwritten lecture notes) expressions.
-
-We recommend running experiments in Google Colab since some evaluations require GPU for reproducing reported results. We evaluate with a fixed 250-sample subsets for each experiment. Dataset archives and derived samples remain subject to their original licenses and access terms:
-
-- [IAM Handwriting Database 3.0](https://fki.tic.heia-fr.ch/databases/download-the-iam-handwriting-database) Database (words and lines) for RQ1 
-- [CASIA-HWDB1.1](https://nlpr.ia.ac.cn/databases/Download/Offline/CharData/Gnt1.1Test.zip) for Chinese handwriting in RQ2
-- [CROHME 2014](https://huggingface.co/datasets/Kitajiang/test2_CROHME2014) for mathematical expressions in RQ3
-- [EDU-CHEMC](https://drive.google.com/drive/folders/1e6BVAYWY386B6o1bncb1PC2z9BdMqjiR) and curated [Physics 311](http://spiff.rit.edu/classes/phys311.old/phys311.html) lecture notes for science expressions in RQ3
-
-Results are stored in `experiments/results/`.
 
 ### Ablation
 
@@ -148,7 +125,7 @@ core/
   pre_synthesis/       Reference processing, segmentation, and context preparation
   synthesis/           Agent orchestration, prompts, SVG parsing, and handwriting models
   post_synthesis/      Composition and output normalization
-  utils/               Providers, geometry, rendering, fonts, and SVG utilities
+  utils/               OpenAI provider, geometry, rendering, fonts, and SVG utilities
 web/                   Flask web app
 experiments/
   experiments.ipynb    All experiments and evaluation workflows
@@ -156,9 +133,8 @@ experiments/
   Experiment-2/        Multilingual handwriting synthesis
   Experiment-3/        Math, chemistry, and physics generation
   ablations/           Script and data for ablation on reasoning
-  data/                Dataset preparation files and fixed subsets
 assets/fonts/          Local handwriting and math font assets
-outputs/               Frontend generated samples go here
+output/                Frontend generated samples go here
 hwagent.py             Supporting HandwritingAgent batch generator
 ```
 
