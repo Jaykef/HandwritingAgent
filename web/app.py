@@ -8,6 +8,7 @@ import re
 import shutil
 import sys
 import threading
+import traceback
 import uuid
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -24,12 +25,13 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from core import HandwritingAgent
+from core.utils.helpers import ink_palette
 from core.synthesis.modes import infer_mode, mode_value, thinking_options
 from core.utils.providers import (
     ProviderError,
     available,
     complete_text,
-    get_default_provider,
+    get_provider,
     models,
 )
 
@@ -407,9 +409,15 @@ def _payload_from_saved_prefix(out_prefix: str, summary: str = "Generated handwr
         context_paths = HandwritingAgent._context_paths(out_prefix)
         context_dir = context_paths["dir"]
         if not context_paths["font_source_png"].is_file():
-            context_paths["font_source_png"] = next(
-                iter(sorted(context_dir.glob("*_font_source.png"))), context_paths["font_source_png"]
+            candidates = sorted(context_dir.glob("*_font_source.png"))
+            candidates.extend(
+                path
+                for path in sorted(context_dir.iterdir())
+                if path.is_file()
+                and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+                and not path.name.startswith(("preset", "glyph_bank"))
             )
+            context_paths["font_source_png"] = next(iter(candidates), context_paths["font_source_png"])
         if not context_paths["input_canvas_json"].is_file():
             context_paths["input_canvas_json"] = next(
                 iter(sorted(context_dir.glob("*_input_canvas.json"))), context_paths["input_canvas_json"]
@@ -671,12 +679,31 @@ def _update_run(run_id: str, **changes: Any) -> None:
         run = RUNS.get(str(run_id))
         if not run:
             return
+        if run.get("status") == "cancelled" and changes.get("status") != "cancelled":
+            return
         run.update({key: value for key, value in changes.items() if value is not None})
         run["updated_at"] = _now_iso()
 
 
 def _fail_run(run_id: str, error: Exception) -> None:
-    _update_run(run_id, status="failed", stage="failed", message="Generation failed.", error=str(error))
+    message = str(error).strip() or repr(error)
+    detail = f"{type(error).__name__}: {message}\n\n{traceback.format_exc().strip()}"
+    for key in ("OPENAI_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"):
+        secret = os.getenv(key, "")
+        if secret:
+            detail = detail.replace(secret, "[redacted]")
+    _update_run(run_id, status="failed", stage="failed", message="Generation failed.", error=detail)
+
+
+def _cancel_run(run_id: str) -> dict[str, Any] | None:
+    with RUNS_LOCK:
+        run = RUNS.get(str(run_id))
+        if not run:
+            return None
+        if run.get("status") in {"succeeded", "failed", "cancelled"}:
+            return dict(run)
+        run.update(status="cancelled", stage="cancelled", message="Generation stopped.", updated_at=_now_iso())
+        return dict(run)
 
 
 def _xml_local_name(tag: Any) -> str:
@@ -788,6 +815,8 @@ def _save_prompt_to_raw_xml(
         return None
     if interaction:
         root.set("mode", interaction)
+    if (interaction or root.get("mode")) != "conversational" and root.get("diagram") != "yes":
+        return None
     prompt_node = None
     insert_at = 0
     children = list(root)
@@ -991,6 +1020,24 @@ def _experiment_bundle_artifacts(source: str, base: Path, bundle_dir: Path) -> d
                 return path
         return None
 
+    def context_image() -> Path | None:
+        preferred = first_context_file("sample_image.png", "font_source.png")
+        if preferred:
+            return preferred
+        context_dir = bundle_dir / "context"
+        if not context_dir.exists():
+            return None
+        return next(
+            (
+                path
+                for path in sorted(context_dir.iterdir())
+                if path.is_file()
+                and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+                and not path.name.startswith(("preset", "glyph_bank"))
+            ),
+            None,
+        )
+
     sample_fallback = None
     index = _experiment_generated_index(bundle_dir.name)
     if index < 10**9:
@@ -1003,7 +1050,7 @@ def _experiment_bundle_artifacts(source: str, base: Path, bundle_dir: Path) -> d
             ),
             None,
         )
-    font_source = first_context_file("sample_image.png") or context_path("font_source.png") or sample_fallback
+    font_source = context_image() or context_path("font_source.png") or sample_fallback
 
     paths: dict[str, str | None] = {
         "json": _experiment_path_rel(source, file_path(".json") or base.with_suffix(".json")),
@@ -1176,7 +1223,6 @@ def _list_experiment_history_items(source: str) -> list[dict[str, Any]]:
                 "history_source": normalized,
                 "readonly": True,
                 "deletable": False,
-                "raw_svg_editable": True,
                 "name": history_name,
                 "folder": str(config["label"]),
                 "display_name": history_name,
@@ -1200,7 +1246,7 @@ def _list_experiment_history_items(source: str) -> list[dict[str, Any]]:
                 "urls": artifacts["urls"],
             }
         )
-    return items
+    return sorted(items, key=lambda item: (str(item.get("updated_at", "")), str(item.get("id", ""))), reverse=True)
 
 
 def _normalize_generated_run_layouts() -> None:
@@ -1317,28 +1363,7 @@ def _list_generated_history_items() -> list[dict[str, Any]]:
             }
         )
 
-    def _history_sort_key(item: dict[str, Any]) -> tuple:
-        for key in ("text", "prompt", "name", "display_name", "text_excerpt"):
-            token = _history_order_token(item.get(key, ""))
-            if token in _PINNED_HISTORY_TEXT_ORDER:
-                return (0, _PINNED_HISTORY_TEXT_ORDER[token], "", "")
-        out_prefix = str(item.get("out_prefix", "") or "")
-        run_name = Path(out_prefix).name
-        if run_name in _SHOWCASE_HISTORY_ORDER:
-            return (0, _PINNED_HISTORY_TEXT_COUNT + _SHOWCASE_HISTORY_ORDER[run_name], "", "")
-        return (1, 0, str(item.get("created_at", "")), str(item.get("id", "")))
-
-    items.sort(key=_history_sort_key)
-    showcase_count = sum(1 for item in items if _history_sort_key(item)[0] == 0)
-    if showcase_count < len(items):
-        showcase_items = items[:showcase_count]
-        other_items = sorted(
-            items[showcase_count:],
-            key=lambda item: (str(item.get("created_at", "")), str(item.get("id", ""))),
-            reverse=True,
-        )
-        items = showcase_items + other_items
-    return items
+    return sorted(items, key=lambda item: (str(item.get("created_at", "")), str(item.get("id", ""))), reverse=True)
 
 
 def _experiment_history_item(source: str, bundle_name: str) -> dict[str, Any]:
@@ -1401,6 +1426,9 @@ def _parse_style(payload: dict[str, Any]) -> dict[str, Any] | None:
     parsed = dict(style)
     if payload.get("thinking_level") is not None:
         parsed["thinking_level"] = str(payload["thinking_level"]).strip().lower()
+    thinking_enabled = _parse_thinking_enabled(payload)
+    if thinking_enabled is not None:
+        parsed["thinking_enabled"] = thinking_enabled
     return parsed or None
 
 
@@ -1692,19 +1720,15 @@ def create_app() -> Flask:
     @app.route("/api/providers", methods=["GET"])
     def providers() -> Any:
         defaults = models()
-        provider = str(request.args.get("provider") or get_default_provider()).strip().lower()
-        if provider not in defaults:
-            provider = get_default_provider()
+        provider = get_provider()
         model = str(request.args.get("model") or defaults.get(provider) or "").strip()
         return jsonify(
             {
                 "defaults": defaults,
-                "default_provider": get_default_provider(),
+                "default_provider": provider,
                 "thinking_options": list(thinking_options(provider, model)),
                 "availability": {
                     "openai": available("openai"),
-                    "anthropic": available("anthropic"),
-                    "gemini": available("gemini"),
                 },
             }
         )
@@ -2041,6 +2065,8 @@ def create_app() -> Flask:
                         input_image=input_image,
                         progress_callback=_on_progress,
                     )
+                    if (_get_run(run["id"]) or {}).get("status") == "cancelled":
+                        return
                     _annotate_generated_bundle(
                         out_prefix=out_prefix,
                         prompt=prompt_text,
@@ -2093,6 +2119,13 @@ def create_app() -> Flask:
     @app.route("/api/runs/<run_id>", methods=["GET"])
     def run_status(run_id: str) -> Any:
         run = _get_run(run_id)
+        if run is None:
+            return jsonify({"error": f"Run not found: {run_id}"}), 404
+        return jsonify(run)
+
+    @app.route("/api/runs/<run_id>/cancel", methods=["POST"])
+    def cancel_run(run_id: str) -> Any:
+        run = _cancel_run(run_id)
         if run is None:
             return jsonify({"error": f"Run not found: {run_id}"}), 404
         return jsonify(run)
@@ -2233,44 +2266,18 @@ def create_app() -> Flask:
         except Exception as exc:
             return jsonify({"error": str(exc)}), 500
 
-    @app.route("/api/output/raw-svg-save", methods=["POST"])
-    def output_raw_svg_save() -> Any:
+    @app.get("/api/output/ink-colors")
+    def output_ink_colors() -> Any:
+        requested = request.args.get("out_prefix", "")
         try:
-            payload = request.get_json(force=True) or {}
-            requested_prefix = (
-                _optional_str(payload, "out_prefix")
-                or _optional_str(payload, "result_base")
-                or _optional_str(payload, "json_path")
-                or ""
-            )
-            experiment_source = ""
-            experiment_bundle = ""
-            if str(requested_prefix or "").strip().startswith("experiment:"):
-                experiment_source, experiment_bundle, out_prefix = _resolve_experiment_output_prefix(requested_prefix)
+            if requested.startswith("experiment:"):
+                _, _, prefix = _resolve_experiment_output_prefix(requested)
             else:
-                out_prefix = _resolve_output_prefix(requested_prefix)
-            raw_svg_text = str(payload.get("raw_svg", "") or "").strip()
-            if not raw_svg_text:
-                return jsonify({"error": "`raw_svg` is required."}), 400
-            style = _parse_style(payload)
-            seed = int(payload.get("seed", 42))
-            agent = HandwritingAgent(seed=seed)
-            result = agent.update_saved_source_raw_svg(
-                out_prefix=out_prefix,
-                raw_svg_text=raw_svg_text,
-                style_overrides=style,
-            )
-            if experiment_source and experiment_bundle:
-                _sync_experiment_prompt_metadata(experiment_source, experiment_bundle)
-                _sync_experiment_parent_artifacts(experiment_source, experiment_bundle, result)
-                item = _experiment_history_item(experiment_source, experiment_bundle)
-                item["summary"] = result.summary
-                return jsonify(item)
-            return jsonify(_payload_from_result(result))
-        except (ValueError, ProviderError) as exc:
-            return jsonify({"error": str(exc)}), 400
-        except Exception as exc:
-            return jsonify({"error": str(exc)}), 500
+                prefix = _resolve_output_prefix(requested)
+                Path(prefix).relative_to(RESULTS_DIR.resolve())
+            return jsonify(ink_palette(Path(f"{prefix}.svg").read_text(encoding="utf-8")))
+        except (ValueError, OSError, ET.ParseError):
+            return jsonify({"error": "Output palette unavailable."}), 400
 
     return app
 

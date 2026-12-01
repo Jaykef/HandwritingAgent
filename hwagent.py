@@ -6,16 +6,16 @@ import argparse
 import sys
 from pathlib import Path
 
-from core.run import ensure_provider, parse_index, parse_range, run_batch, run_single, sample, single_output, subjects
+from core.run import parse_index, parse_range, run_batch, run_single, sample, single_output, subjects
 from core.synthesis.modes import normalize_mode, thinking_state
-from core.utils.providers import get_default_provider, models
+from core.utils.providers import get_provider, models
 from experiments.ablations.ablation import run as run_ablation
 
 
 def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(description="Generate handwriting for the paper experiments.")
     add = cli.add_argument
-    add("--provider")
+    add("--provider", choices=("openai",))
     add("--model")
     add("--thinking")
     add("--show-thinking", action="store_true")
@@ -44,13 +44,7 @@ def main() -> int:
         args.index_range = parse_range(args.range)
         if args.ablation:
             return run_ablation(args, run_batch)
-        inferred = next(
-            (provider for prefix, provider in (("gemini", "gemini"), ("claude", "anthropic"))
-             if str(args.model or "").lower().startswith(prefix)),
-            None,
-        )
-        provider = str(args.provider or inferred or get_default_provider()).strip().lower()
-        ensure_provider(provider)
+        provider = get_provider(args.provider, require_key=True)
         model = str(args.model or models()[provider]).strip()
         thinking, _ = thinking_state(provider, args.thinking, model=model)
         subject_key = args.subject or "iam_lines"

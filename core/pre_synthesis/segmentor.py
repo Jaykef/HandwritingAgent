@@ -9,7 +9,7 @@ from collections.abc import Callable
 import cv2
 import numpy as np
 
-from ..utils.providers import complete_image, get_default_provider
+from ..utils.providers import complete_image, get_provider
 
 
 def _hint_chars(text: str) -> list[str]:
@@ -55,7 +55,7 @@ def _read_page(
     )
     try:
         response = complete_image(
-            provider=str(provider or get_default_provider()).lower(),
+            provider=get_provider(provider),
             model=model,
             image=_encode_png(image),
             prompt=prompt,
@@ -263,7 +263,7 @@ def _label_boxes(
             raw, resolved = str(responder(payload, prompt, provider, model) or ""), str(model or "")
         else:
             response = complete_image(
-                provider=str(provider or get_default_provider()).lower(),
+                provider=get_provider(provider),
                 model=model,
                 image=payload,
                 prompt=prompt,

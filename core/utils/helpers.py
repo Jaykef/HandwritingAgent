@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import math
 import os
 import re
@@ -17,7 +18,7 @@ from PIL import Image, ImageColor
 from experiments.ablations.ablation import NO_THINKING_PROMPT
 
 from ..synthesis.models import normalize_style
-from ..synthesis.prompts import CONVERSATIONAL_PROMPT, NON_CONVERSATION_PROMPT
+from ..synthesis.prompts import CONVERSATIONAL_PROMPT, DIAGRAM_PROMPT, CANVAS_GRID_INSTRUCTIONS, NON_CONVERSATION_PROMPT
 from .geometry import IDENTITY, _bbox_from_points, _collect_svg_primitives, _xml_escape
 from .svgio import (
     _reference_trace_copy_ratio,
@@ -37,8 +38,8 @@ def _safe_float(value: Any, default: float) -> float:
 
 
 def _thinking_xml(value: Any) -> str:
-    text = str(value or "").replace("&", "＆").replace("<", "＜").replace(">", "＞")
-    return "".join(ch for ch in text if ch in "\t\n\r" or ord(ch) >= 0x20)
+    text = html.unescape(str(value or ""))
+    return html.escape("".join(ch for ch in text if ch in "\t\n\r" or ord(ch) >= 0x20), quote=False)
 
 
 def _char_blocks(raw: str) -> list[str]:
@@ -117,10 +118,11 @@ def _charwise_raw_output_xml(
     diagram_text: str = "",
     diagram_elements: list[dict[str, Any]] | None = None,
     thinking_level: str | None = None,
+    answer_xml: str = "",
 ) -> str:
     interaction = "conversational" if mode == "conversational" else "non_conversational"
     level = str(thinking_level or "medium").lower() if include_thinking else "none"
-    if level not in {"none", "minimal", "low", "medium", "high", "xhigh"}:
+    if level not in {"none", "minimal", "low", "medium", "high", "xhigh", "max"}:
         level = "medium" if include_thinking else "none"
     partial_attr = ' partial="true"' if partial else ""
     lines = [
@@ -131,7 +133,7 @@ def _charwise_raw_output_xml(
         _diagram_xml(str(diagram_text or "").strip(), [x for x in diagram_elements or [] if isinstance(x, dict)])
     )
     lines.append(f"<text>{_xml_escape(text)}</text>")
-    if str(prompt_text or "").strip():
+    if interaction == "conversational" and str(prompt_text or "").strip():
         lines.append(f"<prompt>{_xml_escape(str(prompt_text).strip())}</prompt>")
     thinking, blocks = "", []
     for item in raw_answers:
@@ -141,25 +143,37 @@ def _charwise_raw_output_xml(
         blocks.extend(parsed or ([raw] if preserve_full_raw and raw else []))
     if include_thinking and thinking:
         lines.append(f"<thinking>{_thinking_xml(thinking)}</thinking>")
-    if blocks:
+    raw_answer = str(answer_xml or "").strip()
+    if raw_answer:
+        try:
+            answer = ET.fromstring(raw_answer)
+            if interaction != "conversational":
+                for child in list(answer):
+                    if xml_tag(child.tag) == "prompt":
+                        answer.remove(child)
+                        raw_answer = ET.tostring(answer, encoding="unicode")
+            if xml_tag(answer.tag) != "answer":
+                raw_answer = ""
+        except ET.ParseError:
+            raw_answer = ""
+    if raw_answer:
+        lines.append(raw_answer)
+    elif blocks:
         lines.extend(["<answer>", *blocks, "</answer>"])
     return "\n".join([*lines, "</llm>"])
 
 
-def _response_contract(*, suppress_reasoning: bool, svg_style_block: str, canvas_width: int, canvas_height: int) -> str:
-    thinking = "" if suppress_reasoning else "<thinking>task, sample analysis, and writing plan</thinking>\n"
-    return (
-        "Return exactly:\n"
-        f'{thinking}<svg width="{canvas_width}" height="{canvas_height}" '
-        f'viewBox="0 0 {canvas_width} {canvas_height}" xmlns="http://www.w3.org/2000/svg">...</svg>\n\n'
-        "Include this style block exactly once:\n"
-        f"{svg_style_block.strip()}\n\n"
-        'Put handwriting inside <g class="handwriting">. Use ordered <g class="char" data-char-index="..." '
-        'data-char="..."> groups for visible characters whenever practical; each pen path must carry its '
-        'data-char-index and data-stroke-index. A connected cursive word may instead use a <g class="word"> with '
-        "one or more paths, but preserve left-to-right writing order and mark each path with its first character index. "
-        "Use only fresh vector geometry: no fonts, text elements, raster data, Markdown, or copied reference paths."
-    )
+def diagram_raw_output_xml(*, provider: str, model: str, thinking_level: str, mode: str, prompt: str, thinking: str, svg: str) -> str:
+    """Persist a formal diagram response in the same root LLM schema as handwriting."""
+    level = str(thinking_level or "medium").lower()
+    level = level if level in {"none", "minimal", "low", "medium", "high", "xhigh", "max"} else "medium"
+    interaction = "conversational" if mode == "conversational" else "non_conversational"
+    lines = [f'<llm provider="{_xml_escape(provider)}" model="{_xml_escape(model)}" thinking="{level}" mode="{interaction}" diagram="yes">']
+    lines.append(f"<prompt>{_xml_escape(prompt)}</prompt>")
+    if thinking:
+        lines.append(f"<thinking>{_thinking_xml(thinking)}</thinking>")
+    lines.extend(("<answer>", str(svg).strip(), "</answer>", "</llm>"))
+    return "\n".join(lines)
 
 
 def _build_source_image_prompt(
@@ -169,7 +183,10 @@ def _build_source_image_prompt(
     canvas_height: int,
     grid_cols: int,
     grid_rows: int,
-    svg_style_block: str,
+    sample_width: int,
+    sample_height: int,
+    measured_size: float | None,
+    requested_size: float | None,
     retry_feedback: str,
     conversational_instruction: str = "",
     diagram_mode: bool = False,
@@ -178,9 +195,21 @@ def _build_source_image_prompt(
     sample_reference_attachment_name: str = "",
     sample_reference_exact_match: bool = False,
     suppress_reasoning: bool = False,
+    mode: str = "non_conversational",
 ) -> str:
     sample = str(sample_reference_text or "").replace("\n", "\\n").strip()
     reference = [f"- reference transcript: {sample or '(empty)'}"]
+    reference.append(f"Sample dimensions: {sample_width} × {sample_height} px. Output dimensions: {canvas_width} × {canvas_height} px.")
+    if requested_size is not None:
+        reference.append(f"Use the requested nominal glyph height of {requested_size:g} output pixels.")
+    else:
+        reference.append("Choose the nominal glyph height from the visible sample at its original pixel scale. Preserve natural differences between letters.")
+        if measured_size and not diagram_mode:
+            reference.append(f"The estimated sample writing-line ink height is {measured_size:g} px, including ascenders and descenders.")
+    if diagram_mode:
+        reference.append('Record the typical handwritten label height in pixels as data-font-size-px on the root SVG.')
+    else:
+        reference.append(f"One grid interval spans {canvas_width / max(1, grid_cols - 1):.3g} px horizontally and {canvas_height / max(1, grid_rows - 1):.3g} px vertically. Use these scales when placing strokes.")
     if sample_reference_attachment_name:
         reference.append(f"- traced context is attached as {sample_reference_attachment_name}")
     elif sample_reference_svg:
@@ -196,29 +225,24 @@ def _build_source_image_prompt(
         reference.append("- target and sample match; preserve observed geometry while writing fresh paths")
     instruction = str(conversational_instruction or "").replace("\n", "\\n").strip()
     values = dict(
+        text=full_input_text,
         full_text=full_input_text,
+        grid_instructions=CANVAS_GRID_INSTRUCTIONS.format(grid_cols=grid_cols, grid_rows=grid_rows),
         conversational_instruction=instruction,
         canvas_width=canvas_width,
         canvas_height=canvas_height,
         grid_cols=grid_cols,
         grid_rows=grid_rows,
-        svg_style_block=svg_style_block.strip(),
         retry_feedback=retry_feedback.strip(),
         reference_section="\n".join(reference),
-        thinking_prose_direction="Vary phrasing while keeping task, sample analysis, and imitation plan in order.",
-        response_contract=_response_contract(
-            suppress_reasoning=suppress_reasoning,
-            svg_style_block=svg_style_block,
-            canvas_width=canvas_width,
-            canvas_height=canvas_height,
-        ),
+        glyph_bank="\n".join(reference),
+        text_xml=_xml_escape(full_input_text),
+        instruction_xml=_xml_escape(instruction),
+        optional_prompt_xml=f"  <prompt>{_xml_escape(instruction)}</prompt>\n" if instruction and mode == "conversational" else "",
+        diagram_summary="" if suppress_reasoning else "<thinking>Briefly describe the visible layout and color choices.</thinking>\n",
     )
-    template = (
-        NO_THINKING_PROMPT
-        if suppress_reasoning
-        else CONVERSATIONAL_PROMPT
-        if instruction or diagram_mode
-        else NON_CONVERSATION_PROMPT
+    template = DIAGRAM_PROMPT if diagram_mode else (
+        NO_THINKING_PROMPT if suppress_reasoning else CONVERSATIONAL_PROMPT if mode == "conversational" else NON_CONVERSATION_PROMPT
     )
     return template.format(**values)
 
@@ -266,7 +290,9 @@ def rasterize(svg_path, png_path):
             tag, count = re.subn(pattern, replacement, tag, count=1, flags=re.I)
             if not count:
                 tag = tag[:-1] + f" {replacement}>"
-        text = text[: root.start()] + tag + text[root.end() :]
+        # sips does not consistently paint an SVG root background style; make the paper explicit.
+        paper_rect = f'<rect class="paper-fill" x="0" y="0" width="100%" height="100%" fill="{paper}"/>'
+        text = text[: root.start()] + tag + paper_rect + text[root.end() :]
         preview = Path(tmp) / "input.svg"
         preview.write_text(text, encoding="utf-8")
         rendered = Path(tmp) / "output.png"
@@ -293,6 +319,61 @@ def rasterize(svg_path, png_path):
                 frame = frame.resize(target, Image.Resampling.LANCZOS)
             frame.convert("RGB").save(png_path)
     os.utime(png_path, None)
+
+
+def _ink_paints(root: ET.Element):
+    """Yield solid stroke/fill colors on visible artwork, including inherited paint."""
+    shapes = {"path", "circle", "ellipse", "line", "polyline", "polygon", "rect", "text", "tspan"}
+    excluded = {"paper-fill", "background-fill", "paper", "guideline", "debug", "grid"}
+    viewport = re.split(r"[\s,]+", root.get("viewBox", "").strip())
+    extent = viewport if len(viewport) == 4 else ["0", "0", root.get("width"), root.get("height")]
+    paper = next((child for child in root if xml_tag(child.tag) in shapes | {"g"}), None)
+    if paper is not None and xml_tag(paper.tag) == "rect":
+        bounds = [paper.get("x", "0"), paper.get("y", "0"), paper.get("width"), paper.get("height")]
+        try:
+            covers = all(math.isclose(float(a), float(b)) for a, b in zip(bounds, extent))
+        except (ValueError, TypeError):
+            covers = False
+        if not covers and bounds != ["0", "0", "100%", "100%"]:
+            paper = None
+    else:
+        paper = None
+
+    def walk(node, inherited):
+        tag = xml_tag(node.tag)
+        if node is paper or tag in {"defs", "clippath", "mask", "pattern", "marker", "symbol"} or excluded.intersection(node.get("class", "").lower().split()):
+            return
+        style = dict(part.split(":", 1) for part in node.get("style", "").split(";") if ":" in part)
+        style = {k.strip(): v.replace("!important", "").strip() for k, v in style.items()}
+        if style.get("display", node.get("display")) == "none":
+            return
+        paints = inherited.copy()
+        for key in ("color", "stroke", "fill"):
+            value = style.get(key, node.get(key))
+            if value and value.lower() not in {"inherit", "unset"}:
+                paints[key] = value
+        if tag in shapes:
+            for key in ("stroke", "fill"):
+                if key == "fill" and tag == "line":
+                    continue
+                value = paints[key]
+                if value.lower() == "currentcolor":
+                    value = paints["color"]
+                try:
+                    rgb = ImageColor.getrgb(value)
+                except ValueError:
+                    continue
+                if len(rgb) == 3:
+                    yield node, key, "#%02x%02x%02x" % rgb
+        for child in node:
+            yield from walk(child, paints)
+
+    yield from walk(root, {"stroke": "none", "fill": "black", "color": "black"})
+
+
+def ink_palette(svg_text: str) -> list[str]:
+    root = ET.fromstring(inline_attrs(svg_text))
+    return list(dict.fromkeys(color for _, _, color in _ink_paints(root)))
 
 
 def restyle_svg(
@@ -373,8 +454,15 @@ def restyle_svg(
         else:
             node.attrib.pop("style", None)
 
+    paint_parents = {child: parent for parent in root.iter() for child in parent}
+
     def paint(node: ET.Element, key: str) -> str:
-        return str(style_map(node).get(key) or node.get(key, "") or "").replace("!important", "").strip()
+        while node is not None:
+            value = (style_map(node).get(key) or node.get(key, "")).replace("!important", "").strip()
+            if value and value.lower() not in {"inherit", "unset"}:
+                return value
+            node = paint_parents.get(node)
+        return ""
 
     def serialize() -> str:
         return strip_namespaces(ET.tostring(root, encoding="unicode"))
@@ -384,28 +472,49 @@ def restyle_svg(
 
     def semantic_groups() -> list[ET.Element]:
         groups: list[ET.Element] = []
+        indexed: list[ET.Element] = []
 
-        def walk(node: ET.Element, inside_text: bool = False) -> None:
+        def walk(node: ET.Element) -> None:
             token = classes(node)
-            semantic = xml_tag(node.tag) == "g" and bool(token & {"char", "word"})
-            if semantic and not inside_text:
+            if token & ignored or xml_tag(node.tag) == "defs":
+                return
+            if xml_tag(node.tag) == "g" and token & {"char", "word"}:
                 groups.append(node)
-                inside_text = True
+                return
+            if xml_tag(node.tag) in drawables and (node.get("data-char-index") is not None or node.get("data-word-index") is not None):
+                indexed.append(node)
             for child in list(node):
                 if isinstance(child.tag, str):
-                    walk(child, inside_text)
+                    walk(child)
 
         walk(root)
+        if indexed:
+            # Grid answers emit one path per stroke. Group sibling paths by their
+            # character index so spacing and line-height never split a glyph.
+            parents = {child: parent for parent in root.iter() for child in parent}
+            grouped: dict[tuple[int, str], list[ET.Element]] = {}
+            for node in indexed:
+                parent = parents.get(node)
+                index = node.get("data-word-index") or node.get("data-char-index")
+                if parent is not None and index is not None:
+                    grouped.setdefault((id(parent), index), []).append(node)
+            semantic_nodes: list[ET.Element] = []
+            for nodes in grouped.values():
+                parent = parents[nodes[0]]
+                index = nodes[0].get("data-word-index") or nodes[0].get("data-char-index") or ""
+                if len(nodes) == 1:
+                    semantic_nodes.append(nodes[0])
+                    continue
+                wrapper = ET.Element("g", {"class": "char", "data-char-index": index})
+                positions = [list(parent).index(node) for node in nodes]
+                parent.insert(min(positions), wrapper)
+                for node in nodes:
+                    parent.remove(node)
+                    wrapper.append(node)
+                semantic_nodes.append(wrapper)
+            return groups + semantic_nodes
         if groups:
             return groups
-        indexed = [
-            node
-            for node in root.iter()
-            if xml_tag(node.tag) in drawables
-            and (node.get("data-char-index") is not None or node.get("data-word-index") is not None)
-        ]
-        if indexed:
-            return indexed
         containers = [
             node for node in root.iter() if xml_tag(node.tag) == "g" and classes(node) & {"handwriting", "ink"}
         ]
@@ -417,7 +526,10 @@ def restyle_svg(
         def walk(node: ET.Element, active: bool = False) -> None:
             token = classes(node)
             active = active or bool(token & {"handwriting", "ink", "char", "word"})
-            if active and xml_tag(node.tag) in drawables and not token & ignored:
+            if token & ignored or xml_tag(node.tag) == "defs":
+                return
+            indexed = node.get("data-char-index") is not None or node.get("data-word-index") is not None
+            if (active or indexed) and xml_tag(node.tag) in drawables:
                 result.append(node)
             for child in list(node):
                 if isinstance(child.tag, str):
@@ -508,6 +620,35 @@ def restyle_svg(
     color = str(overrides.get("text_color", "") or "").strip()
     color_requested = "text_color" in overrides or user_set("text_color_user_set")
     valid_color = bool(re.fullmatch(r"#[0-9a-fA-F]{3,8}", color))
+    base_stroke = positive(data(root, "base-stroke-width")) or positive(
+        saved_style.get("stroke_width")
+    ) or positive(hints.get("stroke_width")) or 2.2
+    root.set("data-source-base-stroke-width", fmt(base_stroke))
+
+    def pressure_scale(node: ET.Element) -> float:
+        stored = positive(node.get("data-pressure-scale"))
+        if stored is not None:
+            return stored
+        current = positive(node.get("stroke-width")) or positive(style_map(node).get("stroke-width"))
+        scale = current / base_stroke if current is not None else 1.0
+        scale = max(0.1, min(3.0, scale))
+        node.set("data-pressure-scale", fmt(scale))
+        return scale
+
+    replacements = overrides.get("ink_colors", {})
+    if not isinstance(replacements, dict) or any(
+        not isinstance(c, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", c)
+        for pair in replacements.items() for c in pair
+    ):
+        raise ValueError("Ink color replacements must be pairs of six-digit hex colors.")
+    if replacements:
+        replacements = {k.lower(): v.lower() for k, v in replacements.items()}
+        # Resolve inherited colors before changing any parent (e.g. text/tspan).
+        for node, key, original in list(_ink_paints(root)):
+            if original in replacements:
+                node.set(key, replacements[original])
+                set_style(node, key, replacements[original])
+
     for node in ink_nodes():
         stroke = paint(node, "stroke")
         fill = paint(node, "fill")
@@ -519,30 +660,29 @@ def restyle_svg(
                 set_style(node, "stroke", fill)
                 node.set("data-replay-fill-only", "1")
                 set_style(node, "paint-order", "stroke fill")
-            elif not visible_stroke and not visible_fill:
-                fallback = color if valid_color else str(hints.get("text_color") or "#000000")
-                node.set("stroke", fallback)
-                set_style(node, "stroke", fallback)
-                node.set("fill", "none")
-                set_style(node, "fill", "none")
-            node.set("stroke-width", fmt(width))
+            adjusted_width = width * pressure_scale(node)
+            node.set("stroke-width", fmt(adjusted_width))
             node.set("stroke-linecap", "round")
             node.set("stroke-linejoin", "round")
-            set_style(node, "stroke-width", fmt(width))
+            set_style(node, "stroke-width", fmt(adjusted_width))
         if color_requested and valid_color:
-            if visible_stroke or not visible_fill:
+            if visible_stroke or node.get("data-replay-fill-only") == "1":
                 node.set("stroke", color)
                 set_style(node, "stroke", color)
-            if visible_fill:
+            if visible_fill or not fill:
                 node.set("fill", color)
                 set_style(node, "fill", color)
 
     groups = semantic_groups()
     boxes = [(node, group_bbox(node)) for node in groups]
     boxes = [(node, box) for node, box in boxes if box is not None]
-    spacing_requested = any(key in overrides for key in ("letter_spacing", "word_spacing", "line_height"))
+    spacing_requested = any(key in overrides for key in ("letter_spacing", "word_spacing", "line_height")) or any(
+        abs(current - original) > 0.0001
+        for current, original in ((letter, source_letter), (word, source_word), (line_height, source_line))
+    )
     shifts: dict[int, float] = {id(node): 0.0 for node, _ in boxes}
     line_shifts: dict[int, float] = {id(node): 0.0 for node, _ in boxes}
+    line_count = 1
     if spacing_requested and len(boxes) > 1:
         text_lines = {
             index: str(saved_style.get("text", "") or "")[:index].count("\n")
@@ -560,23 +700,29 @@ def restyle_svg(
             char = number(entry[0].get("data-char-index"))
             line = text_lines.get(int(char), slot_lines.get(int(char), line)) if char is not None else line
             explicit.append((entry, int(line) if line is not None else None))
+        heights = [max(1.0, box[3] - box[1]) for _, box in boxes]
+        threshold = max(10.0, statistics.median(heights) * 0.75)
+
+        def physical_lines() -> list[list[tuple[ET.Element, tuple[float, float, float, float]]]]:
+            rows = []
+            for entry in sorted(boxes, key=lambda item: ((item[1][1] + item[1][3]) / 2, item[1][0])):
+                cy = (entry[1][1] + entry[1][3]) / 2
+                row_cy = statistics.mean((box[1] + box[3]) / 2 for _, box in rows[-1]) if rows else None
+                if row_cy is None or abs(cy - row_cy) > threshold:
+                    rows.append([entry])
+                else:
+                    rows[-1].append(entry)
+            return rows
+
         if explicit and all(line is not None for _, line in explicit):
             grouped = {
                 line: [entry for entry, item_line in explicit if item_line == line]
                 for line in sorted({line for _, line in explicit if line is not None})
             }
-            lines = list(grouped.values())
+            lines = list(grouped.values()) if len(grouped) > 1 else physical_lines()
         else:
-            heights = [max(1.0, box[3] - box[2]) for _, box in boxes]
-            threshold = max(10.0, statistics.median(heights) * 0.75)
-            lines = []
-            for entry in sorted(boxes, key=lambda item: ((item[1][2] + item[1][3]) / 2, item[1][0])):
-                cy = (entry[1][2] + entry[1][3]) / 2
-                line_cy = statistics.mean((box[2] + box[3]) / 2 for _, box in lines[-1]) if lines else None
-                if line_cy is None or abs(cy - line_cy) > threshold:
-                    lines.append([entry])
-                else:
-                    lines[-1].append(entry)
+            lines = physical_lines()
+        line_count = len(lines)
         text = str(saved_style.get("text", "") or "")
         letter_unit = max(2.0, base_font * 0.16)
         word_unit = max(letter_unit * 1.8, base_font * 0.65)
@@ -606,7 +752,7 @@ def restyle_svg(
                 previous = node
 
     geometry_requested = any(
-        key in overrides for key in ("font_size", "letter_spacing", "word_spacing", "line_height", "skew_x")
+        key in overrides for key in ("font_size", "letter_spacing", "word_spacing", "line_height", "skew_x", "stroke_width")
     )
     if geometry_requested:
         selected = {id(node) for node, _ in boxes}
@@ -614,6 +760,8 @@ def restyle_svg(
         for node, _ in boxes:
             parent = parents.get(node)
             while parent is not None and id(parent) not in selected:
+                if parent.get("data-source-skew-container") == "1":
+                    parent.attrib.pop("transform", None)
                 transform = str(style_map(parent).get("transform", "") or "")
                 if "skew" in transform.lower() or "scale" in transform.lower():
                     remove_style(parent, "transform", "transform-origin")
@@ -641,10 +789,13 @@ def restyle_svg(
         tangent = math.tan(math.radians(skew))
         min_x, max_x = min([0.0, *shifts.values()]), max([0.0, *shifts.values()])
         min_y, max_y = min([0.0, *line_shifts.values()]), max([0.0, *line_shifts.values()])
-        skew_offset = max(0.0, -tangent * base_height * scale) - min_x
-        y_offset = -min_y
-        final_width = max(1.0, base_width * scale + abs(tangent) * base_height * scale + max_x - min_x)
-        final_height = max(1.0, base_height * scale + max_y - min_y)
+        pressure = max((positive(node.get("data-pressure-scale")) or 1.0 for node in ink_nodes()), default=1.0)
+        ink_pad = max(1.0, (width or base_stroke) * pressure / 2 + 1.0)
+        line_pad = abs(line_height - source_line) * base_font / 2 if line_count == 1 else 0.0
+        skew_offset = max(0.0, -tangent * base_height * scale) - min_x + ink_pad
+        y_offset = -min_y + ink_pad + line_pad
+        final_width = max(1.0, base_width * scale + abs(tangent) * base_height * scale + max_x - min_x + 2 * ink_pad)
+        final_height = max(1.0, base_height * scale + max_y - min_y + 2 * (ink_pad + line_pad))
         for node, _ in boxes:
             managed = (
                 f"translate({fmt(skew_offset + shifts[id(node)])} "
@@ -695,6 +846,7 @@ def restyle_svg(
 __all__ = [
     "_build_source_image_prompt",
     "_charwise_raw_output_xml",
+    "diagram_raw_output_xml",
     "_extract_thinking_text",
     "_reference_trace_copy_ratio",
     "_safe_float",

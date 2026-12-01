@@ -56,6 +56,8 @@ _STRING_KEYS = {
 def merge_style(overrides: dict[str, Any] | None, base: dict[str, Any] | None = None) -> dict[str, Any]:
     result = dict(base or DEFAULT_STYLE)
     if overrides:
+        if overrides.get("font_size") is not None and "font_size_user_set" not in overrides:
+            result["font_size_user_set"] = 1.0
         for key, value in overrides.items():
             if key in _STRING_KEYS:
                 result[key] = str(value)

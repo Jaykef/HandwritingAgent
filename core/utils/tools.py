@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import io
+import math
 import re
 from html import escape
 from pathlib import Path
@@ -224,8 +225,27 @@ def _defs(text: str) -> str:
 def _pressure_runs(points: list[Point], base: float) -> list[tuple[list[Point], float]]:
     if len(points) < 2:
         return []
+    pressure = [max(0.35, min(2.1, point.p)) for point in points]
+    if max(pressure) - min(pressure) > 0.12:
+        # SVG strokes have one width each. Split only pressure-changing spans so a
+        # brush taper remains visible instead of averaging into a uniform stroke.
+        output: list[tuple[list[Point], float]] = []
+        for start, end, a, b in zip(points, points[1:], pressure, pressure[1:]):
+            steps = max(1, min(6, round(abs(b - a) * 4)))
+            for index in range(steps):
+                left, right = index / steps, (index + 1) / steps
+                def point_at(ratio: float) -> Point:
+                    return Point(
+                        start.x + (end.x - start.x) * ratio,
+                        start.y + (end.y - start.y) * ratio,
+                        start.t + (end.t - start.t) * ratio,
+                        a + (b - a) * ratio,
+                    )
+                run = [point_at(left), point_at(right)]
+                output.append((run, base * (run[0].p + run[1].p) / 2))
+        return output
     widths = [
-        max(0.1, base * 0.5 * (max(0.35, min(2.1, a.p)) + max(0.35, min(2.1, b.p)))) for a, b in zip(points, points[1:])
+        max(0.1, base * 0.5 * (a + b)) for a, b in zip(pressure, pressure[1:])
     ]
     tolerance = max(0.35, base * 0.14)
     if max(widths) - min(widths) <= tolerance:
@@ -274,6 +294,9 @@ def _stroke_markup(item: dict[str, Any], path_id: int, color: str, solid: bool, 
         int(item.get("stroke_idx", path_id - 1)),
         _num(item.get("width"), 1),
     )
+    dash = f' stroke-dasharray="{escape(str(item.get("dasharray") or ""), quote=True)}"' if item.get("dasharray") else ""
+    offset = f' stroke-dashoffset="{escape(str(item.get("dashoffset") or ""), quote=True)}"' if item.get("dashoffset") else ""
+    variable_pressure = max(point.p for point in points) - min(point.p for point in points) > 0.12
     if solid:
         path = _points_to_path(points, stroke_width=base, **options)
         return (
@@ -287,8 +310,9 @@ def _stroke_markup(item: dict[str, Any], path_id: int, color: str, solid: bool, 
     for run, (run_points, width) in enumerate(_pressure_runs(points, base), 1):
         path = _points_to_path(run_points, stroke_width=width, **options)
         if path:
+            pressure = width / max(base, 0.1)
             output.append(
-                f'<path id="s{path_id}_{run}" data-char-index="{char}" data-stroke-index="{stroke}" data-run-index="{run - 1}" d="{path}" stroke="{color}" stroke-width="{width:.2f}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<path id="s{path_id}_{run}" data-char-index="{char}" data-stroke-index="{stroke}" data-run-index="{run - 1}" data-pressure-scale="{pressure:.4f}" data-pressure-variable="{int(variable_pressure)}" d="{path}" stroke="{color}" stroke-width="{width:.2f}" fill="none" stroke-linecap="round" stroke-linejoin="round"{dash}{offset}/>'
             )
     return output
 
@@ -443,6 +467,15 @@ def to_svg(doc: InkDocument, bg: str = "white") -> str:
             f'height="{height:.4g}"',
             f'viewBox="{x:.4g} {y:.4g} {width:.4g} {height:.4g}"',
         ]
+    skew = _num(style.get("skew_x"), 0) if not source else 0.0
+    tangent = math.tan(math.radians(skew)) if abs(skew) > 0.01 else 0.0
+    pad = max(1.0, _num(style.get("stroke_width"), 2.2) * 1.1) if tangent else 0.0
+    skew_shift = max(0.0, -tangent * height) + pad
+    if tangent:
+        width += abs(tangent) * height + 2 * pad
+        height += 2 * pad
+        attrs = [f'width="{width:.4g}"', f'height="{height:.4g}"', f'viewBox="0 0 {width:.4g} {height:.4g}"']
+    attrs.extend((f'data-source-base-width="{doc.canvas_width}"', f'data-source-base-height="{doc.canvas_height}"', f'data-source-base-stroke-width="{_num(style.get("stroke_width"), 2.2):.4g}"'))
     attrs.append('xmlns="http://www.w3.org/2000/svg"')
     if images:
         attrs.append('xmlns:xlink="http://www.w3.org/1999/xlink"')
@@ -458,10 +491,9 @@ def to_svg(doc: InkDocument, bg: str = "white") -> str:
     if elements or extras:
         _source_markup(doc, style, lines, elements, extras, viewbox, exact, color, solid, options)
     else:
-        skew = _num(style.get("skew_x"), 0)
-        transform = _skew(skew, doc.canvas_width / 2, doc.canvas_height / 2)
+        transform = ([f"translate({skew_shift:.2f},{pad:.2f})", f"skewX({skew:.2f})"] if tangent else [])
         if transform:
-            lines.append(f'<g transform="{" ".join(transform)}">')
+            lines.append(f'<g data-source-skew-container="1" transform="{" ".join(transform)}">')
         for index, item in enumerate(_prepare_render_strokes(list(doc.strokes), style), 1):
             item_color = _safe_color(str(item.get("color", "") or color), color)
             lines.extend(_stroke_markup(item, index, item_color, solid, options))

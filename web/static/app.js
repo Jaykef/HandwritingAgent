@@ -1,6 +1,8 @@
 const state = {
   providerDefaults: {},
   thinkingOptions: [],
+  generationPending: false,
+  activeRunId: "",
   replayTimers: [],
   outputPrevCompletedChars: 0,
   outputLastAnimDuration: 0,
@@ -24,13 +26,11 @@ const state = {
   liveTypographyTimer: null,
   typographyRefreshRunning: false,
   typographyRefreshQueued: false,
+  typographyEditKeys: new Set(),
   outputAutoScrollRaf: null,
   outputAutoScrollTarget: null,
   sourcePaperBg: "",
   outputLoadingTimers: [],
-  rawSvgEditMode: false,
-  rawSvgDraft: "",
-  rawSvgSavePending: false,
   generatedHistoryItems: [],
   historySource: "results",
   historyLoading: false,
@@ -58,7 +58,6 @@ const els = {
   linkDebug: document.getElementById("linkDebug"),
   linkRawSvg: document.getElementById("linkRawSvg"),
   linkRaw: document.getElementById("linkRaw"),
-  rawSvgEditSaveButton: document.getElementById("rawSvgEditSaveButton"),
   providerName: document.getElementById("providerName"),
   providerModel: document.getElementById("providerModel"),
   thinkingEnabled: document.getElementById("thinkingEnabled"),
@@ -108,8 +107,10 @@ const els = {
   historySourceNext: document.getElementById("historySourceNext"),
   refreshHistoryButton: document.getElementById("refreshHistoryButton"),
   generateButton: document.getElementById("generateButton"),
+  resetSampleButton: document.getElementById("resetSampleButton"),
 };
 
+const literalPlaceholder = els.generateText.placeholder;
 const DEFAULT_REPLAY_SPEED = 10;
 const FONT_SAMPLE_DEFAULT_TEXT = "Einstein";
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
@@ -251,6 +252,7 @@ function showOutputError(error, title = "Generation stopped") {
 }
 
 function clearResultLinks() {
+  renderInkPalette();
   if (els.linkJson) els.linkJson.href = "#";
   if (els.linkSvg) els.linkSvg.href = "#";
   if (els.linkPng) els.linkPng.href = "#";
@@ -266,10 +268,6 @@ function clearResultLinks() {
     els.linkRaw.href = "#";
     els.linkRaw.style.display = "none";
   }
-  state.rawSvgEditMode = false;
-  state.rawSvgDraft = "";
-  state.rawSvgSavePending = false;
-  syncRawSvgEditorButton();
   syncOutputTabState();
 }
 
@@ -561,14 +559,17 @@ function currentRegenerationPrefix() {
 }
 
 function syncGenerateButtonLabel() {
+  els.resetSampleButton.disabled = state.generationPending;
   if (!els.generateButton) return;
+  if (state.generationPending) {
+    els.generateButton.textContent = "Stop Generating";
+    els.generateButton.classList.add("is-generating");
+    return;
+  }
+  els.generateButton.classList.remove("is-generating");
   els.generateButton.textContent = currentRegenerationPrefix()
     ? "Regenerate Handwriting"
     : "Generate Handwriting";
-}
-
-function rawSvgViewAvailable(data = state.lastOutputData) {
-  return !!String(data?.urls?.raw_svg || "").trim();
 }
 
 function isExperimentHistoryOutput(data = state.lastOutputData) {
@@ -583,46 +584,6 @@ function restoredHistorySpeed(item, style = {}) {
     return DEFAULT_REPLAY_SPEED;
   }
   return Number.isFinite(rawSpeed) && rawSpeed > 0 ? rawSpeed : DEFAULT_REPLAY_SPEED;
-}
-
-function rawSvgViewEditable(data = state.lastOutputData) {
-  const rawSvgUrl = String(data?.urls?.raw_svg || "").trim();
-  if (!rawSvgViewAvailable(data)) return false;
-  if (isExperimentHistoryOutput(data)) {
-    return data?.raw_svg_editable !== false && rawSvgUrl.startsWith("/experiment-history/");
-  }
-  return data?.readonly !== true
-    && (rawSvgUrl.startsWith("/output/") || rawSvgUrl.startsWith("/results/"));
-}
-
-function rawSvgEditorEl() {
-  return els.outputPreview?.querySelector?.(".raw-svg-editor") || null;
-}
-
-function syncRawSvgEditorButton() {
-  const btn = els.rawSvgEditSaveButton;
-  if (!btn) return;
-  const visible = currentOutputView() === "raw_svg" && rawSvgViewEditable() && !!els.outputPreview;
-  btn.classList.toggle("hidden", !visible);
-  if (!visible) {
-    btn.disabled = false;
-    btn.textContent = "Edit";
-    btn.classList.remove("is-save-mode");
-    return;
-  }
-  btn.disabled = !!state.rawSvgSavePending;
-  btn.textContent = state.rawSvgSavePending ? "Saving..." : (state.rawSvgEditMode ? "Save" : "Edit");
-  btn.classList.toggle("is-save-mode", state.rawSvgEditMode && !state.rawSvgSavePending);
-}
-
-function setRawSvgEditMode(enabled) {
-  state.rawSvgEditMode = !!enabled && rawSvgViewEditable();
-  const editor = rawSvgEditorEl();
-  if (editor) {
-    editor.readOnly = !state.rawSvgEditMode;
-    editor.classList.toggle("is-editing", state.rawSvgEditMode);
-  }
-  syncRawSvgEditorButton();
 }
 
 function syncOutputTabState() {
@@ -654,7 +615,6 @@ function updateOutputTabLinks(payload) {
     els.linkRaw.href = href || "#";
     els.linkRaw.style.display = href ? "inline" : "none";
   }
-  syncRawSvgEditorButton();
   syncOutputTabState();
 }
 
@@ -1155,7 +1115,6 @@ async function openGeneratedHistoryItem(item) {
   if (isExperimentHistoryOutput(hydratedItem)) {
     state.outputView = "svg";
     syncOutputTabState();
-    syncRawSvgEditorButton();
   }
   try {
     await restoreHistorySample(hydratedItem, sourceRestoreToken);
@@ -1213,8 +1172,6 @@ function isStaleOutputRender(renderToken) {
 function prepareOutputPreviewDataView() {
   clearReplayTimerBucket("output");
   if (!els.outputPreview) return;
-  state.rawSvgEditMode = false;
-  state.rawSvgSavePending = false;
   clearPreviewInlineStyles(els.outputPreview);
   els.outputPreview.innerHTML = "";
   els.outputPreview.dataset.embeddedGrid = "0";
@@ -1230,7 +1187,6 @@ function prepareOutputPreviewDataView() {
   els.outputPreview.style.backgroundImage = "";
   els.outputPreview.style.overflow = "auto";
   els.outputPreview.style.position = "";
-  syncRawSvgEditorButton();
 }
 
 function primeOutputPreviewForLoading() {
@@ -1275,28 +1231,6 @@ function renderOutputJsonSplit(resultText) {
   renderOutputHtmlContent(wrap, "output-text-view");
 }
 
-function renderOutputRawSvgContent(rawText) {
-  prepareOutputPreviewDataView();
-  if (!els.outputPreview) return;
-  state.rawSvgDraft = String(rawText || "");
-  const editor = document.createElement("textarea");
-  editor.className = "raw-svg-editor";
-  editor.spellcheck = false;
-  editor.autocapitalize = "off";
-  editor.autocomplete = "off";
-  editor.autocorrect = "off";
-  editor.value = state.rawSvgDraft;
-  editor.readOnly = true;
-  editor.addEventListener("input", () => {
-    state.rawSvgDraft = editor.value;
-  });
-  els.outputPreview.appendChild(editor);
-  els.outputPreview.classList.add("output-text-view", "raw-svg-view");
-  state.outputLastAnimDuration = 0;
-  setRawSvgEditMode(false);
-  applyOutputGridState();
-}
-
 function seedOutputPaperBg(data) {
   const style = (data && typeof data.style === "object" && data.style) ? data.style : {};
   const paperBg = String(style.paper_bg || "").trim();
@@ -1322,6 +1256,40 @@ async function fetchOutputText(url, options = {}) {
     rememberOutputText(key, text);
   }
   return text;
+}
+
+function renderInkPalette(colors = []) {
+  const panel = document.getElementById("inkPalette");
+  const multi = colors.length > 1;
+  els.textColor.closest("label").classList.toggle("hidden", multi);
+  panel.classList.toggle("hidden", !multi);
+  panel.replaceChildren();
+  if (!multi) return;
+  const title = document.createElement("span");
+  title.textContent = "Stroke Colors";
+  panel.append(title);
+  for (const color of colors) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "color";
+    input.value = input.dataset.original = color;
+    label.append(color, input);
+    panel.append(label);
+    input.addEventListener("change", () => flushTypographyRefreshForCurrentApplication("ink_colors"));
+  }
+}
+
+async function loadInkPalette(data) {
+  const prefix = currentEditableOutputPrefix(data);
+  if (!prefix) return;
+  try {
+    const res = await fetch("/api/output/ink-colors?" + new URLSearchParams({out_prefix: prefix}), {cache: "no-store"});
+    if (!res.ok) return;
+    const colors = await res.json();
+    if (state.lastOutputData === data) renderInkPalette(colors);
+  } catch (_) {
+    // Other output controls remain available if this asset cannot be read.
+  }
 }
 
 async function syncSourceControlsFromGeneratedOutput(data, force = false) {
@@ -1430,7 +1398,7 @@ async function renderSelectedOutputView(data, options = {}, renderToken = null) 
     }
     const rawSvgText = await fetchOutputText(url);
     if (isStaleOutputRender(renderToken)) return;
-    renderOutputRawSvgContent(rawSvgText);
+    renderOutputTextContent(rawSvgText);
     return;
   }
 
@@ -1476,7 +1444,6 @@ async function setOutputView(view, options = {}) {
   const renderToken = ++state.outputRenderToken;
   state.outputView = allowed.has(String(view || "")) ? String(view) : "svg";
   syncOutputTabState();
-  syncRawSvgEditorButton();
   if (options.render === false) return;
   if (!state.lastOutputData) {
     prepareOutputPreviewDataView();
@@ -1560,6 +1527,8 @@ function restoreOriginalPathStyle(path) {
     if (String(ds.origStrokeWidth || "").trim()) path.setAttribute("stroke-width", ds.origStrokeWidth);
     else path.removeAttribute("stroke-width");
   }
+  if (ds.origDasharray !== undefined) path.style.strokeDasharray = ds.origDasharray;
+  if (ds.origDashoffset !== undefined) path.style.strokeDashoffset = ds.origDashoffset;
   if (ds.origLinecap !== undefined) path.style.strokeLinecap = ds.origLinecap;
   if (ds.origLinejoin !== undefined) path.style.strokeLinejoin = ds.origLinejoin;
 }
@@ -1567,7 +1536,6 @@ function restoreOriginalPathStyle(path) {
 function effectiveSvgPresentationValue(node, attrName, cssName = attrName) {
   if (!node) return "";
   const direct = String(node.getAttribute?.(attrName) || "").trim();
-  if (direct) return direct;
   try {
     const computed = window.getComputedStyle(node);
     const computedValue = String(computed?.getPropertyValue?.(cssName) || "").trim();
@@ -1575,8 +1543,9 @@ function effectiveSvgPresentationValue(node, attrName, cssName = attrName) {
   } catch (_err) {
     // Fall through to inherited SVG presentation attributes.
   }
+  if (direct) return direct;
   let cur = node.parentElement;
-  while (cur && String(cur.tagName || "").toLowerCase() !== "svg") {
+  while (cur) {
     const inherited = String(cur.getAttribute?.(attrName) || "").trim();
     if (inherited) return inherited;
     cur = cur.parentElement;
@@ -1589,10 +1558,12 @@ function prepareReplayPath(path, filledOnly, len) {
   path.style.transition = "none";
   path.style.clipPath = "";
   path.style.webkitClipPath = "";
-  if (filledOnly) {
+  if (filledOnly || path.dataset.replayClip === "1") {
     restoreOriginalPathStyle(path);
-    path.style.strokeDasharray = "none";
-    path.style.strokeDashoffset = "0";
+    if (filledOnly) {
+      path.style.strokeDasharray = "none";
+      path.style.strokeDashoffset = "0";
+    }
     path.style.clipPath = "inset(0 100% 0 0)";
     path.style.webkitClipPath = "inset(0 100% 0 0)";
     return;
@@ -1604,13 +1575,6 @@ function prepareReplayPath(path, filledOnly, len) {
 
 function shouldReplayAsFilledPath(path, fillAttr = "", strokeAttr = "") {
   if (String(path?.getAttribute?.("data-replay-fill-only") || "").trim() === "1") return true;
-  const directFill = String(path?.getAttribute?.("fill") || "").trim().toLowerCase();
-  const directStroke = String(path?.getAttribute?.("stroke") || "").trim().toLowerCase();
-  if (directFill && directFill !== "none" && (!directStroke || directStroke === "none")) return true;
-  const directStyle = String(path?.getAttribute?.("style") || "");
-  const styleFill = String((directStyle.match(/\bfill\s*:\s*([^;]+)/i) || [])[1] || "").trim().toLowerCase();
-  const styleStroke = String((directStyle.match(/\bstroke\s*:\s*([^;]+)/i) || [])[1] || "").trim().toLowerCase();
-  if (styleFill && styleFill !== "none" && (!styleStroke || styleStroke === "none") && (!directStroke || directStroke === "none")) return true;
   return (!!fillAttr && fillAttr !== "none") && (!strokeAttr || strokeAttr === "none");
 }
 
@@ -1637,18 +1601,9 @@ function isSvgInkBackgroundNode(node) {
 function isSvgFillOnlyInkNode(node) {
   if (!node || String(node.tagName || "").toLowerCase() === "text") return false;
   if (String(node.getAttribute?.("data-replay-fill-only") || "").trim() === "1") return true;
-  const fill = String(node.getAttribute?.("fill") || "").trim().toLowerCase();
-  const stroke = String(node.getAttribute?.("stroke") || "").trim().toLowerCase();
-  const styleText = String(node.getAttribute?.("style") || "");
-  const styleFill = svgStyleDeclValue(styleText, "fill").toLowerCase();
-  const styleStroke = svgStyleDeclValue(styleText, "stroke").toLowerCase();
-  const paintOrder = svgStyleDeclValue(styleText, "paint-order").toLowerCase();
-  const visibleFill = (fill && fill !== "none") || (styleFill && styleFill !== "none");
-  const visibleStroke = (stroke && stroke !== "none") || (styleStroke && styleStroke !== "none");
-  const fillColor = fill && fill !== "none" ? fill : styleFill;
-  const strokeColor = stroke && stroke !== "none" ? stroke : styleStroke;
-  if (visibleFill && !visibleStroke) return true;
-  return !!(visibleFill && visibleStroke && fillColor && strokeColor === fillColor && paintOrder.includes("stroke fill"));
+  const fill = effectiveSvgPresentationValue(node, "fill");
+  const stroke = effectiveSvgPresentationValue(node, "stroke");
+  return Boolean(fill && fill !== "none" && (!stroke || stroke === "none"));
 }
 
 function applySvgFillOnlyStrokeWidth(node, widthText) {
@@ -1682,8 +1637,17 @@ function applyLiveSvgStrokeWidth(svgEl, value) {
       applySvgFillOnlyStrokeWidth(node, widthText);
       return;
     }
-    node.setAttribute("stroke-width", widthText);
-    node.style.setProperty("stroke-width", widthText);
+    const base = Number(svgEl.getAttribute("data-source-base-stroke-width"));
+    let pressure = Number(node.getAttribute("data-pressure-scale"));
+    if (!Number.isFinite(pressure) || pressure <= 0) {
+      const current = Number(node.getAttribute("stroke-width"));
+      pressure = Number.isFinite(base) && base > 0 && Number.isFinite(current) ? current / base : 1;
+      pressure = Math.max(0.1, Math.min(3, pressure));
+      node.setAttribute("data-pressure-scale", String(pressure));
+    }
+    const adjusted = String(width * pressure);
+    node.setAttribute("stroke-width", adjusted);
+    node.style.setProperty("stroke-width", adjusted);
   });
 }
 
@@ -1706,6 +1670,9 @@ function svgTransformSetFunction(transformText = "", functionName = "", function
 function applyLiveSvgSkew(svgEl, value) {
   const skew = Number(value);
   if (!svgEl || !Number.isFinite(skew)) return;
+  // The saved SVG expands its bounds; keep the immediate preview from clipping
+  // while the debounced save is still pending.
+  svgEl.style.setProperty("overflow", "visible");
   const skewText = `skewX(${skew}deg)`;
   let containerCssBlocks = 0;
   svgEl.querySelectorAll("style").forEach((styleEl) => {
@@ -1781,15 +1748,16 @@ function normalizeSourceStyle(value = {}) {
   return style;
 }
 
-function svgTransformRemoveSourceSpacing(transformText = "", previousDx = Number.NaN) {
+function svgTransformRemoveSourceSpacing(transformText = "", previousDx = Number.NaN, previousDy = Number.NaN) {
   const dx = Number(previousDx);
-  if (!Number.isFinite(dx)) return String(transformText || "").trim();
+  const dy = Number(previousDy);
+  if (!Number.isFinite(dx) || !Number.isFinite(dy)) return String(transformText || "").trim();
   return String(transformText || "")
     .replace(/translate\(\s*([^)]+)\)/gi, (match, body) => {
       const nums = String(body || "").match(/[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?/g) || [];
       const tx = Number(nums[0]);
       const ty = nums.length > 1 ? Number(nums[1]) : 0;
-      if (Number.isFinite(tx) && Math.abs(tx - dx) <= 0.0001 && Math.abs(ty || 0) <= 0.0001) return " ";
+      if (Number.isFinite(tx) && Math.abs(tx - dx) <= 0.0001 && Math.abs(ty - dy) <= 0.0001) return " ";
       return match;
     })
     .replace(/\s+/g, " ")
@@ -1798,38 +1766,42 @@ function svgTransformRemoveSourceSpacing(transformText = "", previousDx = Number
 
 function stripLiveSourceSpacingTransform(node) {
   const previousDx = Number(node?.dataset?.sourceSpacingDx);
-  if (!node || !Number.isFinite(previousDx)) return;
-  const nextTransform = svgTransformRemoveSourceSpacing(node.getAttribute("transform") || "", previousDx);
+  const previousDy = Number(node?.dataset?.sourceSpacingDy);
+  if (!node || !Number.isFinite(previousDx) || !Number.isFinite(previousDy)) return;
+  const nextTransform = svgTransformRemoveSourceSpacing(node.getAttribute("transform") || "", previousDx, previousDy);
   if (nextTransform) node.setAttribute("transform", nextTransform);
   else node.removeAttribute("transform");
   delete node.dataset.sourceSpacingDx;
+  delete node.dataset.sourceSpacingDy;
 }
 
-function setLiveSourceSpacingTransform(node, dx) {
+function setLiveSourceSpacingTransform(node, dx, dy = 0) {
   if (!node) return;
   const previousDx = Number(node.dataset.sourceSpacingDx);
-  let transform = svgTransformRemoveSourceSpacing(node.getAttribute("transform") || "", previousDx);
+  const previousDy = Number(node.dataset.sourceSpacingDy);
+  let transform = svgTransformRemoveSourceSpacing(node.getAttribute("transform") || "", previousDx, previousDy);
   const nextDx = Number(dx);
-  if (Number.isFinite(nextDx) && Math.abs(nextDx) > 0.000001) {
-    transform = `${transform} translate(${Number(nextDx.toFixed(4))} 0)`.trim();
+  const nextDy = Number(dy);
+  if (Number.isFinite(nextDx) && Number.isFinite(nextDy) && (Math.abs(nextDx) > 0.000001 || Math.abs(nextDy) > 0.000001)) {
+    transform = `${transform} translate(${Number(nextDx.toFixed(4))} ${Number(nextDy.toFixed(4))})`.trim();
     node.dataset.sourceSpacingDx = String(Number(nextDx.toFixed(4)));
+    node.dataset.sourceSpacingDy = String(Number(nextDy.toFixed(4)));
   } else {
     delete node.dataset.sourceSpacingDx;
+    delete node.dataset.sourceSpacingDy;
   }
   if (transform) node.setAttribute("transform", transform);
   else node.removeAttribute("transform");
 }
 
 function applyLiveSvgGroupSpacing(svgEl, style = {}) {
-  if (!svgEl || (!Object.prototype.hasOwnProperty.call(style || {}, "letter_spacing") && !Object.prototype.hasOwnProperty.call(style || {}, "word_spacing"))) return;
-  const words = Array.from(svgEl.querySelectorAll("g.word"));
-  const chars = words.length ? [] : Array.from(svgEl.querySelectorAll("g.char"));
-  const indexed = (words.length || chars.length) ? [] : Array.from(svgEl.querySelectorAll(
-    "path[data-char-index],circle[data-char-index],ellipse[data-char-index],line[data-char-index],polyline[data-char-index],polygon[data-char-index]",
-  ));
-  const groups = words.length ? words : (chars.length ? chars : indexed);
+  if (!svgEl || !["letter_spacing", "word_spacing", "line_height"].some((key) => Object.prototype.hasOwnProperty.call(style || {}, key))) return;
+  const groups = Array.from(svgEl.querySelectorAll(
+    "g.word,g.char,:is(path,circle,ellipse,line,polyline,polygon):is([data-char-index],[data-word-index])",
+  )).filter((node) => !node.closest("defs, .debug-overlay") && !isSvgInkBackgroundNode(node) && !node.parentElement?.closest("g.word,g.char"));
   if (groups.length < 2) return;
 
+  const wordMode = groups.some((node) => node.matches("g.word"));
   groups.forEach(stripLiveSourceSpacingTransform);
 
   const outputStyle = state.lastOutputData?.style || {};
@@ -1842,6 +1814,10 @@ function applyLiveSvgGroupSpacing(svgEl, style = {}) {
   const targetWord = Object.prototype.hasOwnProperty.call(style || {}, "word_spacing")
     ? firstFiniteNumber(style.word_spacing, sourceWord)
     : (firstFiniteNumber(outputStyle.word_spacing, sourceWord) ?? sourceWord);
+  const sourceLine = firstFiniteNumber(sourceStyle.line_height, outputStyle.source_original_line_height, outputStyle.line_height, 1) ?? 1;
+  const targetLine = Object.prototype.hasOwnProperty.call(style || {}, "line_height")
+    ? firstFiniteNumber(style.line_height, sourceLine)
+    : (firstFiniteNumber(outputStyle.line_height, sourceLine) ?? sourceLine);
   const fontSize = firstFiniteNumber(style.font_size, outputStyle.font_size, sourceStyle.font_size, 60) ?? 60;
   const letterDelta = Number(targetLetter) - Number(sourceLetter);
   const wordDelta = Number(targetWord) - Number(sourceWord);
@@ -1850,10 +1826,11 @@ function applyLiveSvgGroupSpacing(svgEl, style = {}) {
     try {
       const box = node.getBBox();
       if (!box || !Number.isFinite(box.x) || !Number.isFinite(box.width) || !Number.isFinite(box.height)) return;
-      const rawIndex = words.length ? node.getAttribute("data-word-index") : node.getAttribute("data-char-index");
-      const parsedIndex = Number(rawIndex);
+      const rawIndex = node.getAttribute("data-word-index") ?? node.getAttribute("data-char-index");
+      const parsedIndex = rawIndex === null ? NaN : Number(rawIndex);
       entries.push({
-        node,
+        nodes: [node],
+        key: Number.isFinite(parsedIndex) ? parsedIndex : node,
         order,
         index: Number.isFinite(parsedIndex) ? parsedIndex : order,
         x0: box.x,
@@ -1865,6 +1842,18 @@ function applyLiveSvgGroupSpacing(svgEl, style = {}) {
       // Detached or hidden SVG nodes can fail getBBox(); skip them.
     }
   });
+  if (!wordMode) {
+    const merged = new Map();
+    entries.forEach((entry) => {
+      const current = merged.get(entry.key);
+      if (!current) return void merged.set(entry.key, entry);
+      current.nodes.push(...entry.nodes);
+      current.x0 = Math.min(current.x0, entry.x0);
+      current.x1 = Math.max(current.x1, entry.x1);
+      current.height = Math.max(current.height, entry.height);
+    });
+    entries.splice(0, entries.length, ...merged.values());
+  }
   if (entries.length < 2) return;
   const heights = entries.map((entry) => entry.height).sort((a, b) => a - b);
   const medianHeight = heights[Math.floor(heights.length / 2)] || fontSize;
@@ -1876,24 +1865,28 @@ function applyLiveSvgGroupSpacing(svgEl, style = {}) {
     if (!line || Math.abs(entry.cy - avgCy) > threshold) lines.push([entry]);
     else line.push(entry);
   });
-  const letterUnit = Math.max(2, Number(fontSize) * (words.length ? 0.18 : 0.16));
+  const letterUnit = Math.max(2, Number(fontSize) * (wordMode ? 0.18 : 0.16));
   const wordUnit = Math.max(letterUnit * 1.8, Number(fontSize) * 0.65);
   const textValue = String(state.lastOutputData?.text || state.lastOutputData?.prompt || "");
-  lines.forEach((line) => {
+  lines.forEach((line, lineIndex) => {
     let cumulativeDx = 0;
     let prev = null;
     line
       .sort((a, b) => (a.index - b.index) || (a.x0 - b.x0))
       .forEach((entry) => {
         if (prev) {
-          let hasSpace = !!words.length;
-          if (!words.length && textValue && entry.index > prev.index) {
+          let hasSpace = wordMode;
+          if (!wordMode && textValue && entry.index > prev.index) {
             hasSpace = textValue.slice(prev.index + 1, entry.index).includes(" ");
           }
           cumulativeDx += letterDelta * letterUnit;
           if (hasSpace) cumulativeDx += wordDelta * wordUnit;
         }
-        setLiveSourceSpacingTransform(entry.node, cumulativeDx);
+        entry.nodes.forEach((node) => setLiveSourceSpacingTransform(
+          node,
+          cumulativeDx,
+          lineIndex * (Number(targetLine) - Number(sourceLine)) * Number(fontSize),
+        ));
         prev = entry;
       });
   });
@@ -1997,8 +1990,8 @@ function expandReplayCompoundPaths(svgEl) {
     const d = String(path.getAttribute("d") || "");
     const segments = splitSvgPathDataByMove(d);
     if (segments.length <= 1) return;
-    const strokeAttr = String(path.getAttribute("stroke") || "").trim().toLowerCase();
-    const fillAttr = String(path.getAttribute("fill") || "").trim().toLowerCase();
+    const strokeAttr = effectiveSvgPresentationValue(path, "stroke");
+    const fillAttr = effectiveSvgPresentationValue(path, "fill");
     if (shouldReplayAsFilledPath(path, fillAttr, strokeAttr)) return;
     const parent = path.parentNode;
     if (!parent) return;
@@ -2098,6 +2091,15 @@ function orderedSvgRenderableNodes(svgEl) {
     .map((item) => item.node);
 }
 
+function orderedReplayNodes(svgEl) {
+  // Expand compound paths first, then include every visible ink primitive.
+  orderedSvgPaths(svgEl);
+  return orderedSvgRenderableNodes(svgEl).filter((node) => {
+    const tag = String(node?.tagName || "").toLowerCase();
+    return tag !== "image" && node.getAttribute("data-replay-shadow-original") !== "1";
+  });
+}
+
 function prepareRevealNode(node) {
   if (!node) return;
   node.style.animation = "none";
@@ -2179,9 +2181,12 @@ function queueReplayPath(path, delay, duration, filledOnly, bucket) {
     path.style.animation = "none";
     void path.getBoundingClientRect();
     path.style.opacity = "1";
-    if (filledOnly) {
-      path.style.strokeDasharray = "none";
-      path.style.strokeDashoffset = "0";
+    const clipReveal = filledOnly || path.dataset.replayClip === "1";
+    if (clipReveal) {
+      if (filledOnly) {
+        path.style.strokeDasharray = "none";
+        path.style.strokeDashoffset = "0";
+      }
       path.style.transition = "none";
       path.style.clipPath = "inset(0 100% 0 0)";
       path.style.webkitClipPath = "inset(0 100% 0 0)";
@@ -2199,16 +2204,14 @@ function queueReplayPath(path, delay, duration, filledOnly, bucket) {
     path.style.visibility = "visible";
     path.style.opacity = "1";
     path.style.animation = "none";
-    path.style.strokeDasharray = "none";
-    path.style.strokeDashoffset = "0";
+    const clipReveal = filledOnly || path.dataset.replayClip === "1";
     path.style.transition = "none";
     path.style.clipPath = "";
     path.style.webkitClipPath = "";
-    if (filledOnly) {
-      restoreOriginalPathStyle(path);
-    } else {
-      path.style.strokeLinecap = "round";
-    }
+    // Remove the temporary draw dash once this stroke is complete. Leaving it
+    // at its full offset makes the completed stroke disappear.
+    restoreOriginalPathStyle(path);
+    path.style.strokeLinecap = "round";
     scheduleOutputAutoScroll(path);
   }, endMs);
   bucket.push(startId, endId);
@@ -2223,16 +2226,12 @@ function queueRevealPath(path, delay, filledOnly, bucket) {
     path.style.visibility = "visible";
     path.style.opacity = "1";
     path.style.animation = "none";
-    path.style.strokeDasharray = "none";
-    path.style.strokeDashoffset = "0";
+    const clipReveal = filledOnly || path.dataset.replayClip === "1";
     path.style.transition = "none";
     path.style.clipPath = "";
     path.style.webkitClipPath = "";
-    if (filledOnly) {
-      restoreOriginalPathStyle(path);
-    } else {
-      path.style.strokeLinecap = "round";
-    }
+    restoreOriginalPathStyle(path);
+    path.style.strokeLinecap = "round";
     scheduleOutputAutoScroll(path);
   }, atMs);
   bucket.push(timerId);
@@ -2287,9 +2286,8 @@ function replayAnimationPlan(paths) {
 }
 
 function setReplayPathStatic(path, visible = true) {
+  restoreOriginalPathStyle(path);
   path.style.animation = "none";
-  path.style.strokeDasharray = "none";
-  path.style.strokeDashoffset = "0";
   path.style.opacity = visible ? "1" : "0";
   path.style.visibility = visible ? "visible" : "hidden";
   if (visible) path.style.strokeLinecap = "round";
@@ -2301,18 +2299,18 @@ function prepareReplayEntry(entry) {
   const fill = effectiveSvgPresentationValue(path, "fill");
   const stroke = effectiveSvgPresentationValue(path, "stroke");
   const filledOnly = shouldReplayAsFilledPath(path, fill.toLowerCase(), stroke.toLowerCase());
+  const dasharray = effectiveSvgPresentationValue(path, "stroke-dasharray");
   Object.assign(path.dataset, {
-    origFill: fill,
-    origStroke: stroke,
+    origFill: path.getAttribute("fill") || "",
+    origStroke: path.getAttribute("stroke") || "",
     origStrokeWidth: (path.getAttribute("stroke-width") || "").trim(),
     origLinecap: path.style.strokeLinecap || "",
     origLinejoin: path.style.strokeLinejoin || "",
+    origDasharray: dasharray && dasharray !== "none" ? dasharray : "",
+    origDashoffset: effectiveSvgPresentationValue(path, "stroke-dashoffset"),
   });
-  if (!filledOnly && (!stroke || stroke.toLowerCase() === "none")) {
-    path.setAttribute("stroke", "black");
-    path.setAttribute("stroke-width", effectiveSvgPresentationValue(path, "stroke-width") || "1.8");
-    if (!fill || fill.toLowerCase() === "none") path.setAttribute("fill", "none");
-  }
+  const clipReveal = filledOnly || (dasharray && dasharray !== "none");
+  path.dataset.replayClip = clipReveal ? "1" : "";
   prepareReplayPath(path, filledOnly, Math.max(12, Number(entry.len || 0) || 120));
   return filledOnly;
 }
@@ -2351,7 +2349,7 @@ function runStrokeReplay(paths, bucket, charStartDelayMap = null) {
 function playStrokeSequence(svgEl) {
   if (!svgEl) return 0;
   clearReplayTimerBucket();
-  const paths = orderedSvgPaths(svgEl);
+  const paths = orderedReplayNodes(svgEl);
   const images = orderedSvgRenderableNodes(svgEl).filter((node) => String(node?.tagName || "").toLowerCase() === "image");
   const charStartDelayMap = new Map();
   const delay = runStrokeReplay(paths, state.replayTimers, charStartDelayMap);
@@ -2403,7 +2401,7 @@ function isBlankSeedSvg(svgEl) {
 
 async function renderSvgPreviewWithMode(svgUrl, mode = "all", completedChars = null) {
   const prevSvg = els.outputPreview.querySelector("svg");
-  const prevPathCount = prevSvg ? orderedSvgPaths(prevSvg).length : 0;
+  const prevPathCount = prevSvg ? orderedReplayNodes(prevSvg).length : 0;
   const res = await fetch(outputCacheBustUrl(svgUrl));
   if (!res.ok) {
     throw new Error(`Preview fetch failed (${res.status})`);
@@ -2427,10 +2425,8 @@ async function renderSvgPreviewWithMode(svgUrl, mode = "all", completedChars = n
   const debugAssetShown = shouldUseEmbeddedDebugOutput(svgUrl);
   const useBasedReplay = false;
   if (mode === "all" || mode === "new") {
-    orderedSvgPaths(svgEl).forEach((path) => {
+    orderedReplayNodes(svgEl).forEach((path) => {
       path.style.animation = "none";
-      path.style.strokeDasharray = "none";
-      path.style.strokeDashoffset = "0";
       path.style.opacity = "0";
       path.style.visibility = "hidden";
     });
@@ -2479,7 +2475,7 @@ async function renderSvgPreviewWithMode(svgUrl, mode = "all", completedChars = n
       return;
     }
     clearReplayTimerBucket();
-    const paths = orderedSvgPaths(svgEl);
+    const paths = orderedReplayNodes(svgEl);
     const start = Math.max(0, Math.min(paths.length, prevPathCount));
     paths.slice(0, start).forEach((path) => setReplayPathStatic(path));
     const delay = runStrokeReplay(paths.slice(start), state.replayTimers);
@@ -2501,8 +2497,6 @@ function setSvgStatic(svgEl) {
   paths.forEach((path) => {
     restoreOriginalPathStyle(path);
     path.style.animation = "none";
-    path.style.strokeDasharray = "none";
-    path.style.strokeDashoffset = "0";
     path.style.transition = "none";
     path.style.clipPath = "";
     path.style.webkitClipPath = "";
@@ -2883,6 +2877,8 @@ async function setOutput(data, options = {}) {
   const shouldSyncSourceControls = true;
   updateCachedHistoryItem(data);
   state.lastOutputData = data || null;
+  renderInkPalette();
+  if (data) void loadInkPalette(data);
   syncGenerateButtonLabel();
   state.lastOutputCompletedChars = completedChars;
   state.outputAssetRevision = String(data?.asset_version || data?.updated_at || Date.now());
@@ -3706,6 +3702,10 @@ async function monitorRun(statusUrl, initialData = null, monitorToken = 0) {
         setStatus(run.message || "Generation complete.");
       }
       return;
+    } else if (run.status === "cancelled") {
+      setGenerationLoading(false, "");
+      setStatus(run.message || "Generation stopped.");
+      return;
     } else if (run.status === "failed") {
       setGenerationLoading(false, "");
       throw new Error(run.error || run.message || "Generation failed.");
@@ -3768,15 +3768,17 @@ async function refreshTypography() {
   state.typographyRefreshRunning = true;
   const token = ++state.monitorToken;
   const editRevision = state.typographyEditRevision;
+  const keys = new Set(state.typographyEditKeys);
   try {
     setStatus("Updating generated handwriting...");
-    const style = buildSourceTypographyRestyleStyle();
+    const style = buildSourceTypographyRestyleStyle(keys);
     if (!style) return;
     const result = await apiPost("/api/output/restyle", {
       out_prefix: currentEditableOutputPrefix(),
       style,
     });
     if (token !== state.monitorToken || editRevision !== state.typographyEditRevision) return;
+    state.typographyEditKeys.clear();
     await setOutput(result, {
       replayMode: "none",
       completedChars: state.lastOutputCompletedChars,
@@ -3794,9 +3796,10 @@ async function refreshTypography() {
   }
 }
 
-function scheduleTypographyRefreshForCurrentApplication() {
+function scheduleTypographyRefreshForCurrentApplication(key = "") {
+  if (key) state.typographyEditKeys.add(key);
   state.typographyEditRevision += 1;
-  applyLiveSourceTypographyPreview(buildSourceTypographyRestyleStyle() || {});
+  applyLiveSourceTypographyPreview(buildSourceTypographyRestyleStyle(state.typographyEditKeys) || {});
   if (!canAutoRefreshSourceOutput()) return;
   if (state.liveTypographyTimer) clearTimeout(state.liveTypographyTimer);
   state.liveTypographyTimer = setTimeout(() => {
@@ -3805,13 +3808,14 @@ function scheduleTypographyRefreshForCurrentApplication() {
   }, 350);
 }
 
-function flushTypographyRefreshForCurrentApplication() {
+function flushTypographyRefreshForCurrentApplication(key = "") {
+  if (key) state.typographyEditKeys.add(key);
   if (state.liveTypographyTimer) {
     clearTimeout(state.liveTypographyTimer);
     state.liveTypographyTimer = null;
   }
   state.typographyEditRevision += 1;
-  applyLiveSourceTypographyPreview(buildSourceTypographyRestyleStyle() || {});
+  applyLiveSourceTypographyPreview(buildSourceTypographyRestyleStyle(state.typographyEditKeys) || {});
   void refreshTypography();
 }
 
@@ -3861,11 +3865,11 @@ function providerThinkingLevel() {
 function setThinkingOptions(levels) {
   if (!els.thinkingEnabled) return;
   const options = [...new Set(Array.isArray(levels) ? levels.map((level) => String(level).toLowerCase()) : [])];
-  const previous = String(els.thinkingEnabled.dataset.savedValue || els.thinkingEnabled.value || "medium").toLowerCase();
+  const previous = String(els.thinkingEnabled.dataset.savedValue || els.thinkingEnabled.value || "low").toLowerCase();
   delete els.thinkingEnabled.dataset.savedValue;
   els.thinkingEnabled.replaceChildren(new Option("OFF", "off"));
   options.forEach((level) => els.thinkingEnabled.add(new Option(level.toUpperCase(), level)));
-  const fallback = options.includes("medium") ? "medium" : options[0] || "off";
+  const fallback = options.includes("low") ? "low" : options[0] || "off";
   els.thinkingEnabled.value = options.includes(previous) || previous === "off" ? previous : fallback;
   state.thinkingOptions = options;
 }
@@ -3938,16 +3942,6 @@ function applyOutputGridState() {
   btn.title = isOn ? "Turn output grid off" : "Turn output grid on";
 }
 
-function syncGenerateTextPlaceholder() {
-  if (!els.generateText) return;
-  const sampleLabel = isSourceCanvasSource()
-    ? "drawn sample"
-    : (isSourceFontSource() ? "font sample" : "sampled handwriting");
-  els.generateText.placeholder = isConversationalMode()
-    ? `Describe what to write in the ${sampleLabel} style. Example: "Write a short note in this handwriting about spring."`
-    : `Type a prompt and the agent will answer it in the ${sampleLabel} style.`;
-}
-
 function toggleControlVisibility(controlEl, hidden) {
   const label = controlEl?.closest?.("label");
   if (label) label.classList.toggle("hidden", !!hidden);
@@ -3997,14 +3991,14 @@ function setSourceInputSource(source, options = {}) {
 
 function syncSourceUi() {
   const source = sourceInputSourceValue();
-  toggleControlVisibility(els.diagramMode, false);
+  toggleControlVisibility(els.diagramMode, interactionModeValue() !== "conversational");
   syncSourceInputSourceTabs();
   if (els.myHandwritingInputCard) els.myHandwritingInputCard.classList.toggle("hidden", source !== "canvas");
   if (els.imageHandwritingInputCard) els.imageHandwritingInputCard.classList.toggle("hidden", source !== "image");
   if (els.fontHandwritingInputCard) els.fontHandwritingInputCard.classList.toggle("hidden", source !== "font");
   if (els.styleTextField) els.styleTextField.classList.toggle("hidden", source !== "font");
   applyOutputGridState();
-  syncGenerateTextPlaceholder();
+  els.generateText.placeholder = isConversationalMode() ? (els.generateText.dataset.conversationalPlaceholder || "Describe what you want the agent to write or draw") : literalPlaceholder;
 }
 
 function parseNumeric(inputEl) {
@@ -4076,42 +4070,47 @@ function buildGenerateStyle() {
   return Object.keys(style).length ? style : null;
 }
 
-function buildRawSvgSaveStyle() {
-  const style = buildSourceTypographyRestyleStyle() || {};
-  const markNumericUserSet = (inputEl, key) => {
-    if (parseNumeric(inputEl) !== null && inputEl?.dataset.userSet === "1") style[`${key}_user_set`] = 1;
-  };
-  markNumericUserSet(els.generateStrokeWidth, "stroke_width");
-  markNumericUserSet(els.letterSpacing, "letter_spacing");
-  markNumericUserSet(els.wordSpacing, "word_spacing");
-  markNumericUserSet(els.lineHeight, "line_height");
-  markNumericUserSet(els.skewX, "skew_x");
-  markNumericUserSet(els.fontSize, "font_size");
-  if (els.textColor?.dataset.userSet === "1" && /^#[0-9a-fA-F]{6}$/.test(String(els.textColor?.value || "").trim())) {
-    style.text_color_user_set = 1;
-  }
-  if (els.paperBgColor?.dataset.userSet === "1" && /^#[0-9a-fA-F]{6}$/.test(String(els.paperBgColor?.value || "").trim())) {
-    style.paper_bg_user_set = 1;
-  }
-  return Object.keys(style).length ? style : null;
-}
-
-function buildSourceTypographyRestyleStyle() {
+function buildSourceTypographyRestyleStyle(keys = null) {
   const style = {};
-  const strokeWidth = parseNumeric(els.generateStrokeWidth);
-  if (strokeWidth !== null) {
-    style.stroke_width = Math.max(0.01, strokeWidth);
-    style.stroke_width_user_set = 1;
+  const changed = keys instanceof Set ? keys : null;
+  if (changed?.has("ink_colors")) {
+    style.ink_colors = Object.fromEntries(
+      [...document.querySelectorAll("#inkPalette input")]
+        .filter(input => input.value !== input.dataset.original)
+        .map(input => [input.dataset.original, input.value])
+    );
   }
-  addTypographyFields(style, true);
-  addOutputColors(style, true);
+  const addEditedNumber = (input, key, normalize = (value) => value) => {
+    const value = parseNumeric(input);
+    if (value === null || input?.dataset.userSet !== "1" || (changed && !changed.has(key))) return;
+    style[key] = normalize(value);
+    style[`${key}_user_set`] = 1;
+  };
+  addEditedNumber(els.generateStrokeWidth, "stroke_width", (value) => Math.max(0.01, value));
+  addEditedNumber(els.letterSpacing, "letter_spacing");
+  addEditedNumber(els.wordSpacing, "word_spacing");
+  addEditedNumber(els.lineHeight, "line_height", (value) => Math.max(0.1, value));
+  addEditedNumber(els.skewX, "skew_x");
+  addEditedNumber(els.fontSize, "font_size", (value) => Math.max(1, value));
+  if ((!changed || changed.has("text_color")) && els.textColor?.dataset.userSet === "1") {
+    addOutputColors(style, false);
+    delete style.paper_bg;
+    delete style.paper_bg_user_set;
+  }
+  if ((!changed || changed.has("paper_bg")) && els.paperBgColor?.dataset.userSet === "1") {
+    const paper = String(els.paperBgColor.value || "").trim();
+    if (HEX_COLOR.test(paper)) {
+      style.paper_bg = paper;
+      style.paper_bg_user_set = 1;
+    }
+  }
   return Object.keys(style).length ? style : null;
 }
 
 function buildSharedStyle() {
   const style = { thinking_enabled: providerThinkingEnabled(), thinking_level: providerThinkingLevel() };
   addTypographyFields(style);
-  style.diagram_mode = String(els.diagramMode?.value || "no").trim().toLowerCase() === "yes" ? "yes" : "no";
+  style.diagram_mode = interactionModeValue() === "conversational" && String(els.diagramMode?.value || "no").trim().toLowerCase() === "yes" ? "yes" : "no";
   const speed = parseNumeric(els.generateSpeed);
   if (speed !== null) style.speed = normalizedSpeedValue(speed, DEFAULT_REPLAY_SPEED);
   addOutputColors(style, false, true);
@@ -4119,7 +4118,7 @@ function buildSharedStyle() {
 }
 
 function fontSampleText() {
-  return String(els.styleText?.value || "").trim() || FONT_SAMPLE_DEFAULT_TEXT;
+  return String(els.styleText?.value || "").trim();
 }
 
 function fontSampleFamily() {
@@ -4168,7 +4167,7 @@ async function redrawFontSample() {
 
 async function buildFontImagePayload() {
   const canvas = els.fontSampleCanvas;
-  if (!canvas) return null;
+  if (!canvas || !fontSampleText()) return null;
   await redrawFontSample();
   return {
     name: `font-${String(els.sampleFont?.value || "einstein")}.png`,
@@ -4480,55 +4479,31 @@ function setupActions() {
       });
     }
   });
-  els.rawSvgEditSaveButton?.addEventListener("click", async () => {
-    if (currentOutputView() !== "raw_svg") return;
-    if (!rawSvgViewEditable()) return;
-    const editor = rawSvgEditorEl();
-    if (!editor) return;
-    if (!state.rawSvgEditMode) {
-      setRawSvgEditMode(true);
-      editor.focus();
-      editor.setSelectionRange?.(editor.value.length, editor.value.length);
-      return;
-    }
-    const outPrefix = currentEditableOutputPrefix();
-    if (!outPrefix) {
-      setStatus("Raw SVG save failed: no generated output is loaded.", true);
-      return;
-    }
-    try {
-      state.rawSvgSavePending = true;
-      syncRawSvgEditorButton();
-      editor.readOnly = true;
-      setStatus("Saving edited raw SVG...");
-      const result = await apiPost("/api/output/raw-svg-save", {
-        out_prefix: outPrefix,
-        history_source: normalizeHistorySource(state.lastOutputData?.history_source || state.historySource),
-        raw_svg: editor.value,
-        style: buildRawSvgSaveStyle(),
-      });
-      state.rawSvgDraft = String(editor.value || "");
-      state.rawSvgEditMode = false;
-      state.rawSvgSavePending = false;
-      await setOutput(result, {
-        replayMode: "none",
-        completedChars: state.lastOutputCompletedChars,
-        refreshHistory: false,
-      });
-      await syncSourceControlsFromGeneratedOutput(result, true);
-      await setOutputView("raw_svg", { replayMode: "none", completedChars: state.lastOutputCompletedChars });
-      setStatus(result.summary || "Updated generated assets from edited raw SVG.");
-    } catch (err) {
-      state.rawSvgSavePending = false;
-      editor.readOnly = false;
-      setStatus(`Raw SVG save failed: ${err.message}`, true);
-      syncRawSvgEditorButton();
-    }
-  });
   els.inputImageFile?.addEventListener("change", syncInputImagePreview);
   els.generateButton.addEventListener("click", async () => {
+    if (state.generationPending) {
+      const runId = state.activeRunId;
+      ++state.monitorToken;
+      state.generationPending = false;
+      state.activeRunId = "";
+      setGenerationLoading(false, "");
+      syncGenerateButtonLabel();
+      if (runId) {
+        try {
+          await apiPost(`/api/runs/${encodeURIComponent(runId)}/cancel`, {});
+        } catch (err) {
+          setStatus(`Could not stop generation: ${err.message}`, true);
+          return;
+        }
+      }
+      setStatus("Generation stopped.");
+      return;
+    }
     const thisMonitorToken = ++state.monitorToken;
     const regenerationPrefix = currentRegenerationPrefix();
+    state.generationPending = true;
+    state.activeRunId = "";
+    syncGenerateButtonLabel();
     try {
       setStatus("Queueing generation...");
       clearPreviewLoading();
@@ -4591,10 +4566,17 @@ function setupActions() {
         ...backendSettings("generate"),
       });
       if (thisMonitorToken !== state.monitorToken) return;
+      state.activeRunId = String(start.run_id || "");
       await monitorRun(start.status_url, start, thisMonitorToken);
     } catch (err) {
       if (thisMonitorToken !== state.monitorToken) return;
       showOutputError(err);
+    } finally {
+      if (thisMonitorToken === state.monitorToken) {
+        state.generationPending = false;
+        state.activeRunId = "";
+        syncGenerateButtonLabel();
+      }
     }
   });
 }
@@ -4605,13 +4587,6 @@ async function loadProviderDefaults() {
     const data = await res.json();
     const defaults = data.defaults || {};
     state.providerDefaults = defaults;
-    if (data.default_provider && els.providerName.querySelector(`option[value="${data.default_provider}"]`)) {
-      els.providerName.value = data.default_provider;
-    } else if (els.providerName.querySelector('option[value="openai"]')) {
-      els.providerName.value = "openai";
-    } else if (els.providerName.querySelector('option[value="anthropic"]')) {
-      els.providerName.value = "anthropic";
-    }
     syncProviderModel(els.providerName.value);
     setThinkingOptions(data.thinking_options);
 
@@ -4640,7 +4615,7 @@ function bindTypographyControl(el, options = {}) {
   const update = (flush = false) => {
     el.dataset.userSet = "1";
     options.before?.();
-    (flush ? flushTypographyRefreshForCurrentApplication : scheduleTypographyRefreshForCurrentApplication)();
+    (flush ? flushTypographyRefreshForCurrentApplication : scheduleTypographyRefreshForCurrentApplication)(options.key);
   };
   el.dataset.userSet = "0";
   el.addEventListener(event, () => update());
@@ -4658,6 +4633,7 @@ function bindTypographyControl(el, options = {}) {
   setupActions();
   setupInputCanvas();
   bindTypographyControl(els.generateStrokeWidth, {
+    key: "stroke_width",
     flushOnChange: true,
     before: () => {
       state.typographyEditRevision += 1;
@@ -4665,9 +4641,11 @@ function bindTypographyControl(el, options = {}) {
       applyLiveSourceTypographyPreview({ stroke_width: parseNumeric(els.generateStrokeWidth) });
     },
   });
-  [els.letterSpacing, els.wordSpacing, els.skewX].forEach((el) => bindTypographyControl(el));
-  bindTypographyControl(els.lineHeight, { before: unlockOutputGuides });
+  [[els.letterSpacing, "letter_spacing"], [els.wordSpacing, "word_spacing"], [els.skewX, "skew_x"]]
+    .forEach(([el, key]) => bindTypographyControl(el, { key }));
+  bindTypographyControl(els.lineHeight, { key: "line_height", before: unlockOutputGuides });
   bindTypographyControl(els.fontSize, {
+    key: "font_size",
     flushOnChange: true,
     before: unlockOutputGuides,
   });
@@ -4679,6 +4657,7 @@ function bindTypographyControl(el, options = {}) {
     });
   });
   bindTypographyControl(els.textColor, {
+    key: "text_color",
     before: () => {
       _syncStrokeColorHex();
       redrawInputCanvas();
@@ -4686,6 +4665,7 @@ function bindTypographyControl(el, options = {}) {
     },
   });
   bindTypographyControl(els.paperBgColor, {
+    key: "paper_bg",
     flushOnChange: true,
     before: () => {
       state.sourcePaperBg = els.paperBgColor.value;
@@ -4737,7 +4717,7 @@ function bindTypographyControl(el, options = {}) {
   refreshAllGridGuideLines(true);
   void redrawFontSample();
   void loadGeneratedHistory({ silent: true });
-  if (isSourceImageSource() && els.inputImageFile && !els.inputImageFile.files?.length) {
+  if (new URLSearchParams(location.search).get("sample") !== "new" && isSourceImageSource() && els.inputImageFile && !els.inputImageFile.files?.length) {
     void loadDefaultSampleImage();
   }
 })();

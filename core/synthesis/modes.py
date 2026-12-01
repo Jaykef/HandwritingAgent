@@ -19,7 +19,7 @@ def infer_mode(
     explicit: Any = None, *, prompt: Any = None, text: Any = None, source_text: Any = None, target_text: Any = None
 ) -> str:
     mode = mode_value(explicit)
-    if mode == CONVERSATIONAL:
+    if mode:
         return mode
 
     def clean(value: Any) -> str:
@@ -34,8 +34,6 @@ def infer_mode(
 
 _THINKING = {
     "openai": ("minimal", "low", "medium", "high", "xhigh"),
-    "gemini": ("minimal", "low", "medium", "high"),
-    "anthropic": ("low", "medium", "high", "xhigh", "max"),
 }
 _OFF = {"", "0", "false", "no", "none", "off", "skip", "disable", "disabled"}
 
@@ -44,10 +42,8 @@ def thinking_options(provider: Any, model: Any = None) -> tuple[str, ...]:
     provider = str(provider or "").strip().lower()
     model = str(model or "").strip().lower()
     options = _THINKING.get(provider, ())
-    if provider == "gemini" and model.startswith("gemini-3") and "pro" in model:
-        return tuple(level for level in options if level != "minimal")
-    if provider == "anthropic" and model and not model.startswith("claude-opus-4-7"):
-        return ()
+    if provider == "openai" and model.startswith(("gpt-5.6", "gpt-6.2")):
+        return ("low", "medium", "high", "xhigh", "max")
     return options
 
 

@@ -18,12 +18,7 @@ from dotenv import load_dotenv
 
 from .synthesis.agent import HandwritingAgent
 from .synthesis.modes import normalize_mode, thinking_state
-from .utils.providers import (
-    supported_providers,
-    available,
-    clear_trace,
-    take_trace,
-)
+from .utils.providers import clear_trace, take_trace
 from .pre_synthesis.context_synth import svg_tracer_version
 from .utils.helpers import rasterize
 
@@ -162,13 +157,6 @@ def sample(data_dir: Path, manifest_path: Path, index: int, need_text: bool = Tr
         "line_id": str(row.get("line_id") or ""),
         "manifest": str(manifest_path),
     }
-
-
-def ensure_provider(provider: str) -> None:
-    if provider not in supported_providers:
-        raise ValueError(f"Provider must be one of: {', '.join(sorted(supported_providers))}.")
-    if not available(provider):
-        raise RuntimeError(f"Provider key is not available for '{provider}'.")
 
 
 def _bundle(output: Path) -> Path:

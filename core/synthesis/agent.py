@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-import tempfile
 from contextlib import suppress
 from datetime import datetime
 from pathlib import Path
@@ -12,18 +11,16 @@ from .prompts import SYSTEM_PROMPT
 from ..post_synthesis.persist import HandwritingAgentHelpers
 from ..pre_synthesis.context_synth import image_metrics, source_bundle
 from .modes import normalize_mode, thinking_state
-from ..utils.svgio import convert_svg_to_document, extract_svg, inline_attrs, strip_namespaces, style_hints, svg_text
+from ..utils.svgio import convert_grid_to_document, convert_svg_to_document, extract_grid_answer, extract_svg, fit_svg_canvas, inline_attrs, strip_namespaces
 from ..utils.tools import render_font_sample, to_svg, wrap_font_source_text
-from ..utils.providers import complete_image, complete_text, get_default_provider
+from ..utils.providers import complete_image, complete_text, get_provider
 from ..post_synthesis.render import save_svg_text
 from .configs import merge_style, strict_bezier_style_from_meta as bezier_style
 from ..utils.helpers import (
     _build_source_image_prompt as source_image_prompt,
-    _extract_thinking_text,
-    _reference_trace_copy_ratio as trace_copy_ratio,
+    diagram_raw_output_xml,
     _safe_float,
     rasterize,
-    restyle_svg,
 )
 
 Progress = Optional[Callable[[dict[str, Any]], None]]
@@ -37,16 +34,8 @@ class HandwritingAgent(HandwritingAgentHelpers):
     _render_preset_font_sample_image = staticmethod(render_font_sample)
 
     @staticmethod
-    def _provider(provider: str | None, model: str | None) -> str:
-        """Use an explicit provider, otherwise infer it from the requested model."""
-        if provider:
-            return str(provider).strip().lower()
-        name = str(model or "").strip().lower()
-        if name.startswith("gemini"):
-            return "gemini"
-        if name.startswith("claude"):
-            return "anthropic"
-        return str(get_default_provider() or "openai").lower()
+    def _diagram_request(text: str) -> bool:
+        return bool(re.search(r"\b(diagram|free[ -]?body|sketch|spring|force|wall|arrow|axis|circuit)\b", text, re.I))
 
     @staticmethod
     def _source_sample_svg_bundle(
@@ -85,7 +74,7 @@ class HandwritingAgent(HandwritingAgentHelpers):
         )
         request = complete_image if input_image else complete_text
         kwargs = dict(
-            provider=provider or get_default_provider(),
+            provider=get_provider(provider),
             model=model,
             prompt=prompt,
             max_tokens=900,
@@ -169,18 +158,20 @@ class HandwritingAgent(HandwritingAgentHelpers):
         requested = str(text or "").strip()
         if not requested or image is None:
             raise ValueError("`text` and `input_image` are required for handwriting imitation.")
-        provider = self._provider(provider, model)
+        provider = get_provider(provider)
         if not provider:
             raise ValueError("No configured provider found for handwriting imitation.")
         style = self._source_style_settings(style)
         sample_hint = str(style.pop("sample_reference_text_hint", "") or "").strip()
-        diagram = self._diagram_mode_enabled(style)
+        mode = normalize_mode(mode)
+        diagram = self._diagram_mode_enabled(style) or (mode == "conversational" and self._diagram_request(requested))
+        if diagram:
+            style["diagram_mode"] = "yes"
         expression = self._expression_mode_enabled(style)
         requested_latex = self._expression_latex_value(style) if expression else ""
         thinking_level, thinking_enabled = thinking_state(
             provider, style.get("thinking_level"), style.get("thinking_enabled"), model
         )
-        mode = normalize_mode(mode)
         target = requested_latex or requested
         if mode == "conversational" and not diagram and not expression:
             target = self._resolve_conversational_text(
@@ -215,9 +206,8 @@ class HandwritingAgent(HandwritingAgentHelpers):
         job = self._target(**kwargs)
         metrics = image_metrics(job["image"])
         bundle = (
-            job["sample_override"]
-            if isinstance(job["sample_override"], dict)
-            else source_bundle(
+            job["sample_override"] if isinstance(job["sample_override"], dict) else
+            {"raw_svg": "", "glyph_bank_xml": "", "glyph_bank_svg": ""} if job["diagram_prompt"] else source_bundle(
                 job["image"],
                 job["target"],
                 job["sample_hint"],
@@ -232,7 +222,6 @@ class HandwritingAgent(HandwritingAgentHelpers):
             sample_bundle=bundle,
             sample_text=str(bundle.get("sample_text", "")),
             sample_svg=str(bundle.get("prompt_svg") or bundle.get("raw_svg") or ""),
-            sample_xml=str(bundle.get("attachment_xml") or bundle.get("raw_svg") or ""),
         )
         job["exact"] = self._grounding_texts_match(job["target"], job["sample_text"])
         style = job["style"]
@@ -243,8 +232,8 @@ class HandwritingAgent(HandwritingAgentHelpers):
         for key in ("stroke_width", "skew_x"):
             if _safe_float(style.get(f"{key}_user_set"), 0) < 0.5 and metrics.get(key) is not None:
                 style[key] = style[f"sample_{key}"] = float(metrics[key])
-        if job["exact"] and _safe_float(style.get("font_size_user_set"), 0) < 0.5:
-            style["font_size"] = max(8, _safe_float(metrics.get("font_size"), 60))
+        if not style["font_size_user_set"]:
+            style["font_size"] = metrics.get("font_size") or max(1, metrics["height"] / 4)
         if job["exact"]:
             canvas = {"width": metrics["width"], "height": metrics["height"]}
         elif job["diagram"]:
@@ -264,115 +253,98 @@ class HandwritingAgent(HandwritingAgentHelpers):
             total=sum(not char.isspace() for char in job["target"]),
             output_text=job["latex"] or job["target"],
             smooth_style=bezier_style(style=style, preset_font_meta=None),
-            max_tokens=None if job["provider"] == "gemini" else max(3200, min(16000, 3200 + len(job["target"]) * 140)),
+            max_tokens=max(3200, min(16000, 3200 + len(job["target"]) * 140)),
             attempts=max(2, int(style.get("source_generation_attempts", 3) or 3)),
         )
         return job
 
-    @staticmethod
-    def _source_attachment(job: dict[str, Any]) -> tuple[Path | None, str, str, list[dict[str, Any]]]:
-        if job["provider"] != "gemini" or job["diagram_prompt"] or not job["sample_xml"]:
-            return None, job["sample_svg"], "", []
-        handle = tempfile.NamedTemporaryFile(prefix="context-", suffix=".xml", delete=False)
-        path = Path(handle.name)
-        handle.write(job["sample_xml"].encode())
-        handle.close()
-        return path, "", path.name, [{"path": str(path), "mime_type": "text/plain", "display_name": path.name}]
-
     def _request(self, job: dict[str, Any], retry_feedback: str) -> Any:
-        path, sample_svg, attachment_name, attachments = self._source_attachment(job)
-        try:
-            prompt = source_image_prompt(
-                full_input_text=job["target"].replace("\n", "\\n"),
-                canvas_width=job["canvas"]["width"],
-                canvas_height=job["canvas"]["height"],
-                grid_cols=job["grid_cols"],
-                grid_rows=job["grid_rows"],
-                svg_style_block=self._source_svg_style_block(
-                    job["style"], grid_cols=job["grid_cols"], grid_rows=job["grid_rows"]
-                ),
-                retry_feedback=retry_feedback,
-                conversational_instruction=job["instruction"],
-                diagram_mode=job["diagram_prompt"],
-                sample_reference_text=job["sample_text"],
-                sample_reference_svg=sample_svg,
-                sample_reference_attachment_name=attachment_name,
-                sample_reference_exact_match=job["exact"],
-                suppress_reasoning=not job["thinking_enabled"],
-            )
-            return complete_image(
-                provider=job["provider"],
-                model=job["model"],
-                prompt=prompt,
-                image=job["image"],
-                attachments=attachments,
-                max_tokens=job["max_tokens"],
-                temperature=0.2,
-                retries=1,
-                response_mime_type="text/plain",
-                thinking_level=job["thinking_level"],
-                thinking_enabled=job["thinking_enabled"],
-                suppress_reasoning=not job["thinking_enabled"],
-                system=SYSTEM_PROMPT,
-            )
-        finally:
-            if path:
-                path.unlink(missing_ok=True)
+        prompt = source_image_prompt(
+            full_input_text=job["target"].replace("\n", "\\n"),
+            canvas_width=job["canvas"]["width"],
+            canvas_height=job["canvas"]["height"],
+            grid_cols=job["grid_cols"],
+            grid_rows=job["grid_rows"],
+            sample_width=job["metrics"]["width"],
+            sample_height=job["metrics"]["height"],
+            measured_size=job["metrics"].get("font_size"),
+            requested_size=job["style"]["font_size"] if job["style"]["font_size_user_set"] else None,
+            retry_feedback=retry_feedback,
+            conversational_instruction=job["instruction"],
+            diagram_mode=job["diagram_prompt"],
+            sample_reference_text=job["sample_text"],
+            sample_reference_svg="" if job["diagram_prompt"] else job["sample_svg"],
+            sample_reference_exact_match=job["exact"],
+            suppress_reasoning=not job["thinking_enabled"],
+            mode=job["mode"],
+        )
+        return complete_image(
+            provider=job["provider"],
+            model=job["model"],
+            prompt=prompt,
+            image=job["image"],
+            max_tokens=job["max_tokens"],
+            temperature=0.2,
+            retries=1,
+            response_mime_type="text/plain",
+            thinking_level=job["thinking_level"],
+            thinking_enabled=job["thinking_enabled"],
+            suppress_reasoning=not job["thinking_enabled"],
+            system=SYSTEM_PROMPT.format(mode=job["mode"]),
+        )
 
     @staticmethod
-    def _parse_svg_response(job: dict[str, Any], response: Any) -> tuple[str, str, str, str]:
+    def _parse_grid_response(job: dict[str, Any], response: Any) -> tuple[str, str, str, str]:
         response_text = str(response.text or "")
-        parsed, svg = extract_svg(response_text)
-        thinking = str(
-            _extract_thinking_text(response_text) or getattr(response, "thinking", "") or parsed or ""
-        ).strip()
-        if job["thinking_enabled"] and not thinking:
-            raise ValueError("model response is missing the required <thinking> block")
-        if trace_copy_ratio(svg, job["sample_xml"] or job["sample_svg"]) >= 0.35:
-            raise ValueError("model copied reference trace path data; write fresh organic SVG paths")
-        return thinking, svg, str(response.provider or job["provider"]), str(response.model or job["model"] or "")
+        summary, answer = extract_grid_answer(response_text)
+        thinking = summary if job["thinking_enabled"] else ""
+        return thinking, answer, str(response.provider or job["provider"]), str(response.model or job["model"] or "")
 
-    def _convert_svg(self, job: dict[str, Any], response: Any) -> dict[str, Any]:
-        thinking, raw_svg, provider, model = self._parse_svg_response(job, response)
-        text = job["target"]
-        diagram_text = ""
-        if job["diagram_prompt"]:
-            diagram_text = self._diagram_label_text_from_svg(raw_svg) or svg_text(raw_svg) or "•"
-            text = diagram_text
-        style = self._source_merge_llm_style_hints(job["style"], raw_svg)
-        measured = {
-            key: style[key]
-            for key in ("stroke_width", "skew_x")
-            if style.get(f"sample_{key}") is not None and _safe_float(style.get(f"{key}_user_set"), 0) < 0.5
-        }
-        if measured:
-            raw_svg = restyle_svg(raw_svg, style_overrides=measured, saved_style=style_hints(raw_svg))
-        source_style = self._source_style_settings(style_hints(raw_svg))
-        chars, doc, final = convert_svg_to_document(
-            svg_text=raw_svg,
-            text=text,
+    def _convert_grid(self, job: dict[str, Any], response: Any) -> dict[str, Any]:
+        thinking, answer_xml, provider, model = self._parse_grid_response(job, response)
+        style = self._source_style_settings(job["style"])
+        chars, doc, final = convert_grid_to_document(
+            answer_xml=answer_xml,
+            text=job["target"],
             style={**style, "synthesis_method": "source_style_adaptation_llm"},
             smooth_overrides=job["smooth_style"],
             canvas=job["canvas"],
             grid={"cols": job["grid_cols"], "rows": job["grid_rows"]},
-            extra={"source_style": source_style, "synthesis_method": "source_style_adaptation_llm"},
-            base_style=source_style,
+            extra={"synthesis_method": "source_style_adaptation_llm"},
         )
         job["style"] = style
         return {
             "thinking": thinking,
-            "raw_svg": raw_svg,
+            "raw_svg": to_svg(doc, bg=str(style.get("paper_bg") or "white")),
             "provider": provider,
             "model": model,
             "chars": chars,
             "doc": doc,
             "final_text": job["output_text"] if job["expression"] else final,
-            "diagram_text": diagram_text,
+            "diagram_text": job["requested"] if job["diagram_prompt"] else "",
+            "answer_xml": answer_xml,
+        }
+
+    def _convert_diagram_svg(self, job: dict[str, Any], response: Any) -> dict[str, Any]:
+        response_text = str(response.text or "")
+        thinking, raw_svg = extract_svg(response_text)
+        style = self._source_style_settings(job["style"])
+        raw_svg = fit_svg_canvas(raw_svg, job["canvas"]["width"], job["canvas"]["height"], str(style.get("paper_bg") or ""))
+        chars, doc, final = convert_svg_to_document(
+            svg_text=raw_svg, text=job["requested"], style=style, smooth_overrides=job["smooth_style"],
+            canvas=job["canvas"], grid={"cols": job["grid_cols"], "rows": job["grid_rows"]},
+            extra={"synthesis_method": "source_style_adaptation_llm"}, diagram=True,
+        )
+        job["style"] = style
+        return {
+            "thinking": thinking, "raw_svg": raw_svg, "provider": str(response.provider or job["provider"]),
+            "model": str(response.model or job["model"] or ""), "chars": chars, "doc": doc,
+            "final_text": final, "diagram_text": job["requested"], "raw_output": response_text,
         }
 
     def _request_and_convert(self, job: dict[str, Any], progress: Progress) -> dict[str, Any]:
         feedback = job["quality_feedback"] or "Retry feedback: none."
-        converter, kind = self._convert_svg, "SVG"
+        converter, kind = (self._convert_diagram_svg, "diagram SVG") if job["diagram_prompt"] else (self._convert_grid, "grid XML")
         attempts = max(2, int(job.get("attempts", 2)))
         for attempt in range(attempts):
             self._progress(
@@ -401,6 +373,11 @@ class HandwritingAgent(HandwritingAgentHelpers):
         ]
 
     def _source_raw_output(self, job: dict[str, Any], run: dict[str, Any], doc: InkDocument, thinking: str) -> str:
+        if job["diagram_prompt"]:
+            return diagram_raw_output_xml(
+                provider=run["provider"], model=run["model"], thinking_level=job["thinking_level"], mode=job["mode"],
+                prompt=job["requested"], thinking=thinking if job["thinking_enabled"] else "", svg=run["raw_svg"],
+            )
         del doc
         return self._charwise_raw_output_from_items(
             text=run["final_text"],
@@ -409,14 +386,15 @@ class HandwritingAgent(HandwritingAgentHelpers):
             model=run["model"],
             mode=job["mode"],
             thinking=thinking,
-            include_thinking=bool(thinking and job["thinking_enabled"]),
-            prompt_text=job["requested"],
+            include_thinking=job["thinking_enabled"],
+            prompt_text=job["instruction"],
             diagram_text=job["requested"] if job["diagram_prompt"] else "",
             thinking_level=job["thinking_level"],
+            answer_xml=run.get("answer_xml", ""),
         )
 
     def _finish_source(self, job: dict[str, Any], run: dict[str, Any], progress: Progress) -> Generation:
-        thinking = re.sub(r"\brender(?:ing|ed)?\b", "writing", run["thinking"], flags=re.I)
+        thinking = run["thinking"]
         raw = self._source_raw_output(job, run, run["doc"], thinking)
         svg = inline_attrs(strip_namespaces(run["raw_svg"]))
         run["doc"].style["source_svg_text"] = svg
@@ -485,7 +463,7 @@ class HandwritingAgent(HandwritingAgentHelpers):
         if planning_mode != "svg_source" or not use_agent:
             raise ValueError("Only agent SVG generation is supported.")
         style = merge_style(style)
-        provider, mode = str(provider or get_default_provider() or "").lower(), normalize_mode(interaction_mode)
+        provider, mode = get_provider(provider), normalize_mode(interaction_mode)
         return self._generate_handwriting(
             text=text,
             style=style,

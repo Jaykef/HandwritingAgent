@@ -222,7 +222,7 @@ class HandwritingAgentHelpers:
         source_size = max(1.0, float(source.get("font_size", ink_height) or ink_height))
         scale = size / source_size if float((style or {}).get("font_size_user_set", 0) or 0) >= 0.5 else 1.0
         line_height = max(0.2, float((style or {}).get("line_height", 1) or 1))
-        ink_height *= scale
+        ink_height = source_size * scale
         padding = max(2.0, (measured_height - float(source.get("ink_height", 0) or 0)) * scale)
         line_box = ink_height + padding
         height = max(1, round(line_box + max(0, len(lines) - 1) * ink_height * line_height))
@@ -246,19 +246,17 @@ class HandwritingAgentHelpers:
     ) -> dict[str, int]:
         try:
             image = _read_image(input_image)
-            width, height = max(240, min(4096, image.width)), max(120, min(4096, image.height))
+            width, height = max(1, image.width), max(1, image.height)
         except Exception:
             return self._source_prompt_canvas("", style)
-        cols = max(60, min(6000, round(float((style or {}).get("context_cols", width) or width))))
-        rows = max(60, min(4000, round(float((style or {}).get("context_rows", height) or height))))
         return {
             "width": width,
             "height": height,
             "guide_top_y": round(height * 0.34),
             "guide_mid_y": round(height * 0.5),
             "guide_bottom_y": round(height * 0.68),
-            "grid_cols": cols,
-            "grid_rows": rows,
+            "grid_cols": width,
+            "grid_rows": height,
         }
 
     @classmethod
@@ -275,25 +273,6 @@ class HandwritingAgentHelpers:
             if value and value != "none" and float(merged.get(f"{key}_user_set", 0) or 0) < 0.5:
                 merged[key] = value
         return merged
-
-    @staticmethod
-    def _source_svg_style_block(style: dict[str, Any], *, grid_cols: int, grid_rows: int) -> str:
-        color = str(style.get("text_color", "#000000") or "#000000")
-        width = max(0.1, float(style.get("stroke_width", 2.2) or 2.2))
-        size = max(8, float(style.get("font_size", 60) or 60))
-        letter = float(style.get("letter_spacing", 1) or 1)
-        word = float(style.get("word_spacing", 0) or 0)
-        line = float(style.get("line_height", 1) or 1)
-        skew = float(style.get("skew_x", 0) or 0)
-        guide = str(style.get("guideline_color", "#9fb7d5") or "#9fb7d5")
-        return (
-            "<style>\n.handwriting {\n"
-            f"  --font-size: {size:.1f}; --letter-spacing: {letter:.2f}; --word-spacing: {word:.2f}; --line-height: {line:.2f};\n"
-            f"  fill: none; stroke: {color}; stroke-width: {width:.2f}; stroke-linecap: round; stroke-linejoin: round; transform: skewX({skew:.2f}deg);\n"
-            "}\n.guideline {\n"
-            f"  --grid-cols: {grid_cols}; --grid-rows: {grid_rows}; stroke: {guide}; stroke-width: 1.2; stroke-dasharray: 8 6; fill: none;\n"
-            "}\n</style>"
-        )
 
     @staticmethod
     def _stroke_answer_xml(index: int, ch: str, strokes: list[dict[str, Any]], label: str = "") -> str:
@@ -330,6 +309,7 @@ class HandwritingAgentHelpers:
         diagram_text: str = "",
         diagram_elements: list[dict[str, Any]] | None = None,
         thinking_level: str | None = None,
+        answer_xml: str = "",
     ) -> str:
         answers = []
         for position, item in enumerate(accepted_chars):
@@ -361,6 +341,7 @@ class HandwritingAgentHelpers:
             diagram_text=diagram_text,
             diagram_elements=list(diagram_elements or []),
             thinking_level=str(thinking_level or "").lower() or None,
+            answer_xml=answer_xml,
         )
 
     _raw_output_from_char_strokes = _charwise_raw_output_from_items

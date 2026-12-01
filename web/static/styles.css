@@ -148,6 +148,17 @@ body {
   grid-column: 1 / -1;
 }
 
+#inkPalette:not(.hidden) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+  gap: 4px 8px;
+}
+
+#inkPalette > span {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
 .color-control-pair label {
   margin-bottom: 0;
 }
@@ -355,6 +366,12 @@ button:hover {
   gap: 12px;
 }
 
+.sample-header button {
+  width: auto;
+  border-radius: 30px;
+}
+
+.sample-header,
 .history-panel-header {
   display: flex;
   align-items: center;
@@ -362,6 +379,7 @@ button:hover {
   gap: 12px;
 }
 
+.sample-header h3,
 .history-panel-header h3 {
   margin: 0;
   min-width: 0;
@@ -841,6 +859,11 @@ justify-content: center;
   cursor: pointer;
   font-weight: 700;
 }
+
+#generateButton.is-generating {
+  background: #b42318;
+  border-color: #b42318;
+}
 /* Pre-synthesis edit stage intentionally has no tile grid (plain paper only). */
 #outputPreview.output-grid-bg {
   background-color: var(--paper);
@@ -1158,61 +1181,6 @@ justify-content: center;
   overflow-wrap: anywhere;
 }
 
-.raw-svg-editor {
-  display: block;
-  width: 100%;
-  min-height: calc(100vh - 380px);
-  height: 100%;
-  resize: vertical;
-  margin: 0;
-  padding: 14px;
-  box-sizing: border-box;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #1a2433;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  white-space: pre;
-  overflow: auto;
-}
-
-.raw-svg-editor[readonly] {
-  background: rgba(251, 248, 241, 0.92);
-}
-
-.raw-svg-edit-button {
-  position: absolute;
-  right: 22px;
-  bottom: 22px;
-  z-index: 3;
-  width: auto !important;
-  max-width: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 84px;
-  border-radius: 999px;
-  padding: 10px 16px;
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(24, 32, 46, 0.16);
-}
-
-.raw-svg-edit-button.is-save-mode {
-  background: var(--accent);
-  color: #fff;
-}
-
-.raw-svg-edit-button[disabled] {
-  opacity: 0.7;
-  cursor: wait;
-}
-
 .output-data-view {
   margin: 0;
   padding: 14px;
@@ -1264,7 +1232,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 ) {
@@ -1279,7 +1246,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 )::-webkit-scrollbar {
@@ -1294,7 +1260,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 ):hover,
@@ -1305,7 +1270,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 ):focus,
@@ -1316,7 +1280,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 ):focus-within {
@@ -1331,7 +1294,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 ):hover::-webkit-scrollbar,
@@ -1342,7 +1304,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 ):focus::-webkit-scrollbar,
@@ -1353,7 +1314,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 ):focus-within::-webkit-scrollbar {
@@ -1368,7 +1328,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 )::-webkit-scrollbar-thumb {
@@ -1385,7 +1344,6 @@ justify-content: center;
   .svg-preview,
   .edit-stage-preview,
   #outputPreview,
-  .raw-svg-editor,
   .output-data-view,
   .output-json-split
 )::-webkit-scrollbar-track {

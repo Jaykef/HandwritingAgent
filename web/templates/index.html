@@ -22,12 +22,17 @@
       <main class="content-grid">
         <section class="controls">
           <section id="panel-generate">
-            <h3>Text-to-Handwriting</h3>
+            <form class="sample-header" method="get" action="{{ url_for('index') }}">
+              <h3>HandwritingAgent</h3>
+              <input type="hidden" name="sample" value="new" />
+              <button id="resetSampleButton" type="submit">Reset</button>
+            </form>
             <label>Prompt
-              <textarea id="generateText" rows="5" placeholder="Type text to synthesize as handwriting."></textarea>
+              <textarea id="generateText" rows="5" placeholder="Type text to synthesize as handwriting."
+                data-conversational-placeholder="Describe what you want the agent to write or draw"></textarea>
             </label>
             <label id="styleTextField" class="hidden">Style Text
-              <input id="styleText" type="text" value="Einstein" />
+              <input id="styleText" type="text" value="{{ '' if request.args.get('sample') == 'new' else 'Einstein' }}" />
             </label>
 
             <div class="interaction-mode-tabs" role="radiogroup" aria-label="Generation interaction mode">
@@ -66,10 +71,8 @@
           <div class="provider-card">
             <div id="withLlmControls" class="provider-grid">
               <label>Provider
-                <select id="providerName">
+                <select id="providerName" disabled>
                   <option value="openai" selected>OpenAI</option>
-                  <option value="gemini">Gemini</option>
-                  <option value="anthropic">Anthropic</option>
                 </select>
               </label>
               <label>Model
@@ -78,7 +81,7 @@
               <label>Thinking
                 <select id="thinkingEnabled">
                   <option value="off">OFF</option>
-                  <option value="medium" selected>Medium</option>
+                  <option value="low" selected>Low</option>
                 </select>
               </label>
             </div>
@@ -112,6 +115,7 @@
                 <label>Stroke Color <span id="strokeColorHex" style="font-weight:400;opacity:0.7;font-size:0.85em;">(#000000)</span>
                   <input id="textColor" type="color" value="#000000" />
                 </label>
+                <div id="inkPalette" class="hidden" aria-label="Stroke colors"></div>
                 <label>Background Color <span id="paperBgHex" style="font-weight:400;opacity:0.7;font-size:0.85em;">(#ffffff)</span>
                   <input id="paperBgColor" type="color" value="#ffffff" />
                 </label>
@@ -205,7 +209,6 @@
             </div>
             <div class="output-preview-shell">
               <div id="outputPreview" class="svg-preview" aria-label="Generated handwriting SVG preview"></div>
-              <button id="rawSvgEditSaveButton" class="raw-svg-edit-button hidden" type="button">Edit</button>
             </div>
           </div>
 

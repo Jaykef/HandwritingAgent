@@ -148,11 +148,14 @@ def image_metrics(value: Any) -> dict[str, Any]:
     result = {"width": width, "height": height, "paper_bg": _hex(paper)}
     if mask.any():
         ys, xs = np.nonzero(mask)
+        # Separate rows of handwriting before estimating the reference letter height.
+        edges = np.flatnonzero(np.diff(mask.any(axis=1).astype(int), prepend=0, append=0))
+        band_heights = edges[1::2] - edges[::2]
         result.update(
             ink_bbox=[int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1],
             ink_width=float(np.ptp(xs) + 1),
             ink_height=float(np.ptp(ys) + 1),
-            font_size=float(np.ptp(ys) + 1),
+            font_size=float(np.median(band_heights[band_heights >= 0.25 * max(band_heights)])),
             text_color=_hex(np.percentile(pixels[mask], 5, axis=0)),
         )
         stroke_width, skew_x = _stroke_width(mask), _skew(mask)

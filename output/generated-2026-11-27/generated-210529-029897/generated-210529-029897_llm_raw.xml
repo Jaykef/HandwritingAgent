@@ -1,0 +1,163 @@
+<llm provider="openai" model="gpt-6.2-astra" thinking="low" mode="non_conversational">
+  <text>我叫苏杰</text>
+  <prompt>我叫苏杰</prompt>
+  <thinking>The sample has rising crossbars, compact angular enclosures, and substantial changes in weight: 一 thickens near its right end, while the long descending stroke in 可 turns into a fine leftward tip. The four new forms use those features in a vertical column, with a compressed mouth in 叫, a sweeping crossing stroke in 我, and separately weighted dots in 苏 and 杰.</thinking>
+  <answer>
+    <text>我叫苏杰</text>
+    <char i="0" ch="我" label="我">
+      <target i="0" ch="我" />
+      <strokes>
+        <s1>
+          <points>x132y173 x129y171 x122y169 x115y168 x109y167</points>
+          <t_values>0 .2 .48 .76 1</t_values>
+          <p_values>.63 .91 .74 .45 .15</p_values>
+        </s1>
+        <s2>
+          <points>x101y158 x106y157 x116y159 x134y162 x151y165 x157y164</points>
+          <t_values>0 .12 .32 .57 .85 1</t_values>
+          <p_values>.15 .59 .76 .67 .93 .41</p_values>
+        </s2>
+        <s3>
+          <points>x121y169 x124y167 x124y161 x123y151 x122y141 x120y137 x116y138 x112y141</points>
+          <t_values>0 .11 .25 .46 .67 .78 .89 1</t_values>
+          <p_values>.35 .82 .68 .65 .87 .96 .55 .12</p_values>
+        </s3>
+        <s4>
+          <points>x103y145 x107y145 x116y149 x126y153 x133y156</points>
+          <t_values>0 .15 .46 .77 1</t_values>
+          <p_values>.36 .91 .74 .43 .12</p_values>
+        </s4>
+        <s5>
+          <points>x133y176 x137y174 x138y169 x140y160 x144y151 x150y144 x157y139 x162y138 x162y138 x161y145</points>
+          <t_values>0 .09 .19 .36 .52 .66 .79 .87 .9 1</t_values>
+          <p_values>.27 .76 .65 .59 .72 .83 .96 .84 .65 .12</p_values>
+        </s5>
+        <s6>
+          <points>x153y157 x154y155 x149y150 x141y144 x132y139 x126y137</points>
+          <t_values>0 .12 .36 .61 .85 1</t_values>
+          <p_values>.49 .9 .73 .59 .34 .1</p_values>
+        </s6>
+        <s7>
+          <points>x148y173 x154y169</points>
+          <t_values>0 1</t_values>
+          <p_values>.26 .92</p_values>
+        </s7>
+      </strokes>
+    </char>
+    <char i="1" ch="叫" label="叫">
+      <target i="1" ch="叫" />
+      <strokes>
+        <s1>
+          <points>x103y119 x106y117 x108y112 x109y106 x111y105</points>
+          <t_values>0 .2 .49 .84 1</t_values>
+          <p_values>.23 .67 .72 .84 .46</p_values>
+        </s1>
+        <s2>
+          <points>x106y117 x113y118 x121y121 x125y120 x125y120 x123y116 x119y109</points>
+          <t_values>0 .21 .43 .53 .56 .72 1</t_values>
+          <p_values>.24 .59 .87 .78 .73 .68 .51</p_values>
+        </s2>
+        <s3>
+          <points>x110y107 x115y108 x120y109 x123y109</points>
+          <t_values>0 .32 .73 1</t_values>
+          <p_values>.35 .74 .86 .48</p_values>
+        </s3>
+        <s4>
+          <points>x133y125 x136y123 x135y116 x132y109 x132y107 x132y107 x140y109 x151y113</points>
+          <t_values>0 .11 .32 .52 .59 .62 .79 1</t_values>
+          <p_values>.24 .74 .54 .67 .86 .8 .56 .24</p_values>
+        </s4>
+        <s5>
+          <points>x152y132 x156y130 x156y124 x154y115 x154y104 x153y96 x151y92 x148y90</points>
+          <t_values>0 .09 .22 .44 .66 .83 .93 1</t_values>
+          <p_values>.29 .86 .73 .57 .65 .86 .61 .13</p_values>
+        </s5>
+      </strokes>
+    </char>
+    <char i="2" ch="苏" label="苏">
+      <target i="2" ch="苏" />
+      <strokes>
+        <s1>
+          <points>x102y80 x109y79 x119y80 x138y83 x153y85 x159y84</points>
+          <t_values>0 .12 .32 .63 .88 1</t_values>
+          <p_values>.14 .58 .68 .63 .96 .48</p_values>
+        </s1>
+        <s2>
+          <points>x116y87 x121y85 x123y81 x124y76</points>
+          <t_values>0 .27 .6 1</t_values>
+          <p_values>.25 .85 .69 .26</p_values>
+        </s2>
+        <s3>
+          <points>x142y90 x146y88 x144y84 x140y79 x137y76</points>
+          <t_values>0 .18 .45 .77 1</t_values>
+          <p_values>.33 .91 .75 .47 .13</p_values>
+        </s3>
+        <s4>
+          <points>x113y68 x118y68 x133y71 x146y74 x150y72 x150y72 x147y64 x143y56 x139y51 x135y50 x128y54</points>
+          <t_values>0 .08 .23 .38 .45 .48 .62 .76 .86 .91 1</t_values>
+          <p_values>.15 .61 .67 .85 .91 .77 .67 .79 .94 .74 .13</p_values>
+        </s4>
+        <s5>
+          <points>x130y78 x134y76 x132y71 x128y65 x122y59 x114y54 x105y51</points>
+          <t_values>0 .12 .26 .45 .65 .85 1</t_values>
+          <p_values>.29 .86 .73 .71 .62 .43 .12</p_values>
+        </s5>
+        <s6>
+          <points>x109y65 x103y60</points>
+          <t_values>0 1</t_values>
+          <p_values>.24 .8</p_values>
+        </s6>
+        <s7>
+          <points>x152y66 x160y61</points>
+          <t_values>0 1</t_values>
+          <p_values>.22 .92</p_values>
+        </s7>
+      </strokes>
+    </char>
+    <char i="3" ch="杰" label="杰">
+      <target i="3" ch="杰" />
+      <strokes>
+        <s1>
+          <points>x107y35 x112y34 x125y36 x140y38 x149y39 x153y38</points>
+          <t_values>0 .12 .39 .68 .89 1</t_values>
+          <p_values>.17 .61 .67 .59 .93 .46</p_values>
+        </s1>
+        <s2>
+          <points>x129y46 x134y44 x134y39 x132y31 x132y23 x131y17 x129y16</points>
+          <t_values>0 .13 .29 .51 .74 .93 1</t_values>
+          <p_values>.29 .86 .72 .58 .7 .84 .33</p_values>
+        </s2>
+        <s3>
+          <points>x130y36 x127y32 x119y26 x110y21 x101y18</points>
+          <t_values>0 .19 .48 .77 1</t_values>
+          <p_values>.47 .8 .69 .44 .11</p_values>
+        </s3>
+        <s4>
+          <points>x134y35 x139y32 x147y27 x156y23 x163y21 x166y21</points>
+          <t_values>0 .17 .43 .7 .9 1</t_values>
+          <p_values>.28 .55 .71 .89 .76 .19</p_values>
+        </s4>
+        <s5>
+          <points>x111y15 x104y9</points>
+          <t_values>0 1</t_values>
+          <p_values>.21 .87</p_values>
+        </s5>
+        <s6>
+          <points>x121y14 x124y9</points>
+          <t_values>0 1</t_values>
+          <p_values>.27 .79</p_values>
+        </s6>
+        <s7>
+          <points>x134y15 x139y10</points>
+          <t_values>0 1</t_values>
+          <p_values>.23 .86</p_values>
+        </s7>
+        <s8>
+          <points>x147y16 x157y10</points>
+          <t_values>0 1</t_values>
+          <p_values>.26 .95</p_values>
+        </s8>
+      </strokes>
+    </char>
+  </answer>
+</llm>

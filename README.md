@@ -6,7 +6,7 @@ Official code implementation of [**HandwritingAgent: Language-Driven Handwriting
 
 ## Installation
 
-Python 3.10 or newer is recommended. 
+Python 3.10 or later is recommended.
 
 ```bash
 git clone https://github.com/Jaykef/HandwritingAgent.git
@@ -33,7 +33,7 @@ python3 web/app.py
 
 Access the app at [http://127.0.0.1:8090](http://127.0.0.1:8090) in your browser which should appear as shown in the gif below. The app allows for easy use of the underlying framework providing user-friendly features for generating and previewing diverse handwriting styles.
 
-![demo](assets/hwagent.gif)
+![demo](assets/demo.gif)
 
 
 ## Generate Via code
@@ -84,9 +84,9 @@ All experiments were done in one notebook: [`experiments/experiments.ipynb`](exp
 
 - Experiment 1: Evaluates the agent's synthesis capability on IAM-WORDS and IAM-LINES datasets.
 - Experiment 2: Multilingual synthesis evaluation on CASIA-HWDB dataset.
-- Experiment 3: Evaluates how well the agent generalizes to handwritten mathematics (CROHME 2014), chemistry (EDU-CHEM), and physics (handwritten lecture notes) expressions.
+- Experiment 3: Evaluates how well the agent generalize to handwritten mathematics (CROHME 2014), chemistry (EDU-CHEM), and physics (handwritten lecture notes) expressions.
 
-All experiments were done on GPU (in colab) for evaluating and reproducing results. We evaluate with a fixed 250-sample subsets for each experiment. Dataset archives and derived samples remain subject to their original licenses and access terms:
+All experiments require GPU for evaluating and reproducing results. We evaluate with a fixed 250-sample subsets for each experiment. Dataset archives and derived samples remain subject to their original licenses and access terms:
 
 - [IAM Handwriting Database 3.0](https://fki.tic.heia-fr.ch/databases/download-the-iam-handwriting-database) Database (words and lines) for RQ1 
 - [CASIA-HWDB1.1](https://nlpr.ia.ac.cn/databases/Download/Offline/CharData/Gnt1.1Test.zip) for Chinese handwriting in RQ2

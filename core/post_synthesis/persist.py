@@ -186,34 +186,16 @@ class HandwritingAgentHelpers(_Compose):
 
     @staticmethod
     def _restyle_source(payload: dict[str, Any], svg_path: Path) -> str:
-        style = dict(payload.get("style") or {})
-        direct = style.get("source_raw_svg_edit_mode")
-        keys = (
-            ("source_edit_svg_text", "source_svg_text")
-            if direct
-            else ("source_edit_svg_text", "source_model_svg_text", "source_svg_text")
-        )
-        return next(
-            (str(style[key]) for key in keys if str(style.get(key, "")).lstrip().startswith("<svg")),
-            svg_path.read_text(encoding="utf-8"),
-        )
+        # The saved SVG is authoritative after every edit. Reusing an older model
+        # response re-applies stale transforms when an unrelated control changes.
+        del payload
+        return svg_path.read_text(encoding="utf-8")
 
     @staticmethod
     def _typography(style: dict[str, Any], overrides: dict[str, Any]) -> dict[str, Any]:
-        keys = (
-            "stroke_width",
-            "text_color",
-            "paper_bg",
-            "font_size",
-            "letter_spacing",
-            "word_spacing",
-            "line_height",
-            "skew_x",
-        )
-        return {
-            **{key: style[key] for key in keys if style.get(key) is not None},
-            **{key: value for key, value in overrides.items() if value is not None},
-        }
+        # Apply only controls from this edit; the current SVG already carries prior edits.
+        del style
+        return {key: value for key, value in overrides.items() if value is not None}
 
     @staticmethod
     def _svg_size(root: ET.Element) -> tuple[int, int]:
@@ -291,7 +273,7 @@ class HandwritingAgentHelpers(_Compose):
             payload = {}
         saved_style = dict(payload.get("style") or {})
         overrides = {key: value for key, value in dict(style_overrides or {}).items() if value is not None}
-        saved_style.update(overrides)
+        saved_style.update({k: v for k, v in overrides.items() if k != "ink_colors"})
         payload["style"] = saved_style
         svg_path = Path(f"{out_prefix}.svg")
         if not svg_path.exists():
@@ -305,39 +287,6 @@ class HandwritingAgentHelpers(_Compose):
             saved_payload=payload,
             raw_output_path=self._raw_output_path_for_prefix(out_prefix),
             summary="Updated typography and regenerated matching SVG/PNG assets.",
-        )
-
-    def update_saved_source_raw_svg(
-        self,
-        *,
-        out_prefix: str,
-        raw_svg_text: str,
-        style_overrides: dict[str, Any] | None = None,
-    ) -> AgentResult:
-        json_path = Path(f"{out_prefix}.json")
-        try:
-            payload = json.loads(json_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            payload = {}
-        style = dict(payload.get("style") or {})
-        overrides = dict(style_overrides or {})
-        style.update({key: value for key, value in overrides.items() if value is not None})
-        style.update(
-            source_edit_svg_text=raw_svg_text,
-            source_raw_svg_edit_mode="direct_svg_sync",
-            source_raw_svg_direct_sync=True,
-        )
-        payload["style"] = style
-        effective = self._typography(style, overrides)
-        svg = restyle_svg(
-            raw_svg_text, style_overrides=effective, saved_style={**style, "text": str(payload.get("text", "") or "")}
-        )
-        return self._direct_sync_saved_output_from_svg(
-            out_prefix=out_prefix,
-            raw_svg_text=svg,
-            saved_payload=payload,
-            raw_output_path=self._raw_output_path_for_prefix(out_prefix),
-            summary="Updated generated assets directly from edited raw SVG.",
         )
 
     def _load_saved_context_bundle(

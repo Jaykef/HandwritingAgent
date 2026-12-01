@@ -21,7 +21,17 @@ Grounding evidence:
 
 Output canvas: {canvas_width}x{canvas_height}; discrete grid: {grid_cols}x{grid_rows}.
 
-{response_contract}
+RESPONSE FORMAT:
+<answer>
+  <text>{text_xml}</text>
+{optional_prompt_xml}  <char i="0" ch="A" label="A">
+    <target i="0" ch="A"/>
+    <strokes><s1><points>x6y75 x12y20 x18y75</points><t_values>0 0.5 1</t_values></s1></strokes>
+  </char>
+</answer>
+Return no Markdown, prose, or tags outside this format.
+
+Grid: {grid_instructions}
 
 Use fresh discrete stroke geometry that preserves the sample's construction, joins, terminals, slant, spacing, baseline, pressure, colour, thickness, proportions, and natural variation.
 
@@ -35,14 +45,9 @@ DATASETS = {
 }
 THINKING = {
     "openai": {"none", "minimal", "low", "medium", "high", "xhigh", "skip"},
-    "gemini": {"minimal", "low", "medium", "high"},
-    "kingsoft": {"none", "low", "medium", "high"},
 }
 PROVIDER_KEYS = {
     "openai": ("OPENAI_API_KEY",),
-    "anthropic": ("ANTHROPIC_API_KEY",),
-    "gemini": ("GEMINI_API_KEY", "GOOGLE_API_KEY"),
-    "kingsoft": ("KSC_API_KEY", "KINGSOFT_API_KEY"),
 }
 
 
@@ -60,7 +65,7 @@ def _level(provider: str, value: Any) -> str:
 
 def suppresses_reasoning(provider: str, thinking: Any) -> bool:
     level = str(thinking or "").strip().lower()
-    return level in ({"none", "skip", "minimal", "low"} if provider in {"openai", "gemini"} else {"none", "low"})
+    return level in {"none", "skip", "minimal", "low"}
 
 
 def run_folder_name(provider: str, model: str, thinking: Any) -> str:

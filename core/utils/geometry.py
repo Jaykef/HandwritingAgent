@@ -162,6 +162,7 @@ def _prepare_render_strokes(strokes: list[Any], style: dict[str, Any]) -> list[d
     """Serialize valid strokes without merging or changing their writing order."""
     ranges = {}
     metadata = {}
+    stroke_metadata = {}
     for fallback, item in enumerate(style.get("char_ranges", []) or []):
         if not isinstance(item, dict):
             continue
@@ -172,6 +173,14 @@ def _prepare_render_strokes(strokes: list[Any], style: dict[str, Any]) -> list[d
             continue
         metadata[char] = item
         ranges.update({stroke: char for stroke in range(start, end + 1)})
+    for item in style.get("diagram_ranges", []) or []:
+        if not isinstance(item, dict):
+            continue
+        try:
+            start, end = int(item.get("start", -1)), int(item.get("end", -1))
+        except (TypeError, ValueError):
+            continue
+        stroke_metadata.update({stroke: item for stroke in range(start, end + 1)})
 
     output = []
     for index, stroke in enumerate(strokes):
@@ -183,16 +192,18 @@ def _prepare_render_strokes(strokes: list[Any], style: dict[str, Any]) -> list[d
         if len(points) < 2:
             continue
         char = ranges.get(index, -1)
-        meta = metadata.get(char, {})
+        meta = {**metadata.get(char, {}), **stroke_metadata.get(index, {})}
         output.append(
             {
                 "points": points,
                 "xy": [(point["x"], point["y"]) for point in points],
-                "width": max(0.1, float(stroke.width)),
+                "width": max(0.1, float(meta.get("width") or stroke.width)),
                 "char_idx": char,
                 "stroke_idx": index,
                 "color": str(meta.get("color", "") or ""),
                 "kind": str(meta.get("kind", "") or ""),
+                "dasharray": str(meta.get("dasharray", "") or ""),
+                "dashoffset": str(meta.get("dashoffset", "") or ""),
             }
         )
     return output
