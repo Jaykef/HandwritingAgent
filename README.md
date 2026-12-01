@@ -84,9 +84,9 @@ All experiments were done in one notebook: [`experiments/experiments.ipynb`](exp
 
 - Experiment 1: Evaluates the agent's synthesis capability on IAM-WORDS and IAM-LINES datasets.
 - Experiment 2: Multilingual synthesis evaluation on CASIA-HWDB dataset.
-- Experiment 3: Evaluates how well the agent generalize to handwritten mathematics (CROHME 2014), chemistry (EDU-CHEM), and physics (handwritten lecture notes) expressions.
+- Experiment 3: Evaluates how well the agent generalizes to handwritten mathematics (CROHME 2014), chemistry (EDU-CHEM), and physics (handwritten lecture notes) expressions.
 
-All experiments require GPU for evaluating and reproducing results. We evaluate with a fixed 250-sample subsets for each experiment. Dataset archives and derived samples remain subject to their original licenses and access terms:
+All experiments were done on GPU (in colab) for evaluating and reproducing results. We evaluate with a fixed 250-sample subsets for each experiment. Dataset archives and derived samples remain subject to their original licenses and access terms:
 
 - [IAM Handwriting Database 3.0](https://fki.tic.heia-fr.ch/databases/download-the-iam-handwriting-database) Database (words and lines) for RQ1 
 - [CASIA-HWDB1.1](https://nlpr.ia.ac.cn/databases/Download/Offline/CharData/Gnt1.1Test.zip) for Chinese handwriting in RQ2
