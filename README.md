@@ -84,7 +84,7 @@ All experiments were done in one notebook: [`experiments/experiments.ipynb`](exp
 
 - Experiment 1: Evaluates the agent's synthesis capability on IAM-WORDS and IAM-LINES datasets.
 - Experiment 2: Multilingual synthesis evaluation on CASIA-HWDB dataset.
-- Experiment 3: Evaluates how well the agent generalize to handwritten mathematics (CROHME 2014), chemistry (EDU-CHEM), and physics (handwritten lecture notes) expressions.
+- Experiment 3: Evaluates how well the agent generalizes to handwritten mathematics (CROHME 2014), chemistry (EDU-CHEM), and physics (handwritten lecture notes) expressions.
 
 All experiments require GPU for evaluating and reproducing results. We evaluate with a fixed 250-sample subsets for each experiment. Dataset archives and derived samples remain subject to their original licenses and access terms:
 
