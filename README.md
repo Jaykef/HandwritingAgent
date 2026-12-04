@@ -134,9 +134,13 @@ experiments/
   Experiment-3/        Math, chemistry, and physics generation
   ablations/           Script and data for ablation on reasoning
 assets/fonts/          Local handwriting and math font assets
-output/                Frontend generated samples go here
+output/                Data for generated samples go here
 hwagent.py             Supporting HandwritingAgent batch generator
 ```
+
+## For Ethical Use Only
+
+HandwritingAgent is intended to advance research in handwriting synthesis and support legitimate applications in education, accessibility, and creative tasks. Do not use the framework for forgery, impersonation, signature replication, academic dishonesty, or other fraudulent activities. You are are expected to obtain appropriate consent when imitating an individual's handwriting and disclose the synthetic nature of generated content where authenticity matters. You are solely responsible for ensuring that your use of the code complies with applicable laws and ethical standards.
 
 ## Citation
 
