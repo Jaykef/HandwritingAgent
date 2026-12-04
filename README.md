@@ -140,7 +140,7 @@ hwagent.py             Main runner and launcher of the app
 
 ## For Ethical Use Only
 
-HandwritingAgent is intended to advance research in handwriting synthesis and support legitimate applications in education, accessibility, and creative tasks. Do not use the framework for forgery, impersonation, signature replication, academic dishonesty, or other fraudulent activities. You are are expected to obtain appropriate consent when imitating an individual's handwriting and disclose the synthetic nature of generated content where authenticity matters. You are solely responsible for ensuring that your use of the code complies with applicable laws and ethical standards.
+HandwritingAgent is intended to advance research in handwriting synthesis and support legitimate applications in education, accessibility, and creative tasks. Do not use the agent for forgery, impersonation, signature replication, academic dishonesty, or other fraudulent activities. You are are expected to obtain appropriate consent when imitating an individual's handwriting and disclose the synthetic nature of generated content where authenticity matters. You are solely responsible for ensuring that your use of the code complies with applicable laws and ethical standards.
 
 ## Citation
 
