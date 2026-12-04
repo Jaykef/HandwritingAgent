@@ -135,7 +135,7 @@ experiments/
   ablations/           Script and data for ablation on reasoning
 assets/fonts/          Local handwriting and math font assets
 output/                Data for generated samples go here
-hwagent.py             Supporting HandwritingAgent batch generator
+hwagent.py             Main runner and launcher of the app
 ```
 
 ## For Ethical Use Only
